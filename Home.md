@@ -1,1 +1,97 @@
-Welcome to the MicroPython_ESP32_psRAM_LoBo wiki!
+
+## Welcome to the LoBo MicroPython for ESP32
+<br>
+
+> This repository can be used to build MicroPython for modules with **psRAM** as well as for regular ESP32 modules **without psRAM.**<br>
+> **As of Sep 18, 2017 full support for psRAM is included into esp-idf and xtensa toolchain**<br>
+> *Building on* **Linux**, **MacOS** *and* **Windows** *is supported*.<br>
+> MicroPython works great on ESP32, but the most serious issue is still (as on most other MicroPython boards) limited amount of free memory.<br>
+> This repository contains all the tools and sources necessary to **build working MicroPython firmware** which can fully use the advantages of **4MB** (or more) of **psRAM**.<br>
+> It is **huge difference** between MicroPython running with **less than 100KB** of free memory and running with **4MB** of free memory.
+
+<br>
+
+ESP32 can use external **SPIRAM** (psRAM) to expand available RAM up to 16MB.
+
+Currently, there are several modules & development boards which incorporates **4MB** of psRAM:<br>
+
+* **ESP-WROVER-KIT boards** from Espressif or [AnalogLamb](https://www.analoglamb.com/product/esp-wrover-kit-esp32-wrover-module/).
+* **Lolin32 Pro board** from [Wemos](https://wiki.wemos.cc/products:lolin32:lolin32_pro) - **recommended**.
+* **WiPy 3.0 board** from [Pycom](https://pycom.io/product/wipy-3/).
+* **ESP-WROVER** from Espressif or [ElecrtoDragon](http://www.electrodragon.com/product/esp32-wrover-v4-module-based-esp32/).
+* **ALB32-WROVER** (4 MB SPIRAM & 4/8/16 MB Flash) from [AnalogLamb](https://www.analoglamb.com/product/alb32-wrover-esp32-module-with-64mb-flash-and-32mb-psram/).
+* **S01**, **L01** and G01 OEM modules from [Pycom](https://pycom.io/webshop#oem-products).
+
+---
+
+### Features
+
+* MicroPython core based on latest build from [main Micropython repository](https://github.com/micropython/micropython)
+* added changes needed to build on ESP32 with psRAM
+* Default configuration has **2MB** of MicroPython heap, **20KB** of MicroPython stack, **~200KB** of free DRAM heap for C modules and functions
+* MicroPython can be built in **unicore** (FreeRTOS & MicroPython task running only on the first ESP32 core, or **dualcore** configuration (MicroPython task running on ESP32 **App** core)
+* ESP32 Flash can be configured in any mode, **QIO**, **QOUT**, **DIO**, **DOUT**
+* **BUILD.sh** script is provided to make **building** MicroPython firmware as **easy** as possible
+* Internal filesystem is built with esp-idf **wear leveling** driver, so there is less danger of damaging the flash with frequent writes. File system parameters (start address, size, ...) can be set via **menuconfig**.
+* **SPIFFS** filesystem is supported and can be used instead of FatFS in SPI Flash. Configurable via **menuconfig**
+* **sdcard** support is included which uses esp-idf **sdmmc** driver and can work in **SD mode** (*1-bit* and *4-bit*) or in **SPI mode** (sd card can be connected to any pins). For imformation on how to connect sdcard see the documentation.
+* Files **timestamp** is correctly set to system time both on internal fat filesysten and on sdcard
+* **Native ESP32 VFS** support for spi Flash & sdcard filesystems.
+* **RTC Class** is added to machine module, including methods for synchronization of system time to **ntp** server, **deepsleep**, **wakeup** from deepsleep **on external pin** level, ...
+* **Time zone** can be configured via **menuconfig** and is used when syncronizing time from NTP server
+* Built-in **ymodem module** for fast transfer of text/binary files to/from host
+* Some additional frozen modules are added, like **pye** editor, **urequests**, **functools**, **logging**, ...
+* **Btree** module included, can be Enabled/Disabled via **menuconfig**
+* **_threads** module greatly improved, inter-thread **notifications** and **messaging** included
+* **Neopixel** module using ESP32 **RMT** peripheral with many new features
+* **DHT** module implemented using ESP32 RMT peripheral
+* **1-wire** module implemented using ESP32 RMT peripheral
+* **i2c** module uses ESP32 hardware i2c driver
+* **spi** module uses ESP32 hardware spi driver
+* **adc** module improved, new functions added
+* **curl** module added, many client protocols including FTP and eMAIL
+* **ssh** module added with sftp support
+* **display** module added with full support for spi TFT displays
+* **mqtt** module added, implemented in C, runs in separate task
+* **mDNS** module added, implemented in C, runs in separate task
+* **telnet** module added, connect to **REPL via WiFi** using telnet protocol
+* **ftp** server module added, runs as separate ESP32 task
+* **GSM/PPPoS** support, connect to the Internet via GSM module
+* **OTA Update** supported
+* **Eclipse** project files included. To include it into Eclipse goto File->Import->Existing Projects into Workspace->Select root directory->[select *MicroPython_BUILD* directory]->Finish. **Rebuild index**.
+
+---
+
+### ESP32 documentation not related to MicroPython
+
+[ESP-IDF Programming Guide](http://esp-idf.readthedocs.io/en/latest/index.html)
+
+---
+
+### MicroPython documentation not related to ESP32 port
+
+[MicroPython documentation - pyboard](http://docs.micropython.org/en/latest/pyboard/)
+
+[MicroPython documentation - ESP8266](https://docs.micropython.org/en/latest/esp8266/index.html)
+
+---
+
+```
+Internal FS (SPIFFS): Mounted on partition 'internalfs' [size: 2097152; Flash address: 0x1E0000]
+----------------
+Filesystem size: 1920256 B
+           Used: 512 B
+           Free: 1919744 B
+----------------
+
+FreeRTOS running on BOTH CORES, MicroPython task running on both cores.
+Running from partition at 10000, type 0 [MicroPython].
+
+ Reset reason: Power on reset
+    uPY stack: 19456 bytes
+     uPY heap: 2049088/5536/2043552 bytes (in SPIRAM using malloc)
+
+MicroPython ESP32_LoBo_v3.1.0 - 2018-01-01 on ESP32-WROVER-KIT with ESP32
+Type "help()" for more information.
+>>> 
+```

@@ -1,0 +1,96 @@
+# **machine** Module
+
+## Class **RTC**
+
+---
+
+This class includes support for using ESP32 **RTC** peripherals and memory<br>
+
+The content of the RTC memory is preserved during the **deep sleep**.
+
+Up to 64 32-bit integers can be saved in RTC memory.
+
+One string of up to 2048 characters can be saved in RTC memory.<br>
+The string can be, for example, json string containing the parameters which has to be restored after deep sleep wake-up.
+
+Integers and string saved in RTC memory are protected by 16-bit CRC.
+
+---
+
+## Create the RTC instance object
+
+`rtc = machine.RTC()`
+
+<br>
+
+## Methods
+
+
+## rtc.init(date)
+
+Set the system time and date.
+
+**date** argumeent is the tuple containing the time and date information:<br>
+`(year, month, day [,hour [,minute [, second ]]])`<br>
+
+
+## rtc.now()
+
+Return the current time as tuple:<br>
+`(year, month, day, hour, minute, second)`<br>
+
+
+## rtc.ntp_sync(server [,update_period])
+
+**server**  the NTP server domain name or IP, for example "pool.ntp.org"<br>
+**update_period**  _optional_, time update interval in seconds; default: 3600
+
+
+## rtc.synced()
+
+Return **True** if the system time was synced from NTP server, **False** if not.
+
+
+## rtc.wake_on_ext0(pin [,level])
+
+Enable external interrupt **#0** on gpio **pin**.
+
+**level** is the pin state on which the interrupt wil be activated **0** | **1** <br>
+Valid pins are: 0, 2, 4, 12-15, 25-27, 32-39
+
+To disable external interrupt #0, execute `rtc.wake_on_ext0(None)`
+
+
+## rtc.wake_on_ext1(pin [,level])
+
+Enable external interrupt **#1** on gpio **pin**.
+
+**level** is the pin state on which the interrupt wil be activated **0** | **1** <br>
+Valid pins are: 0, 2, 4, 12-15, 25-27, 32-39
+
+To disable external interrupt #1, execute `rtc.wake_on_ext1(None)`
+
+
+## rtc.write(pos, value)
+
+Write integer (32-bit) **value** to the position **pos** in RTC memory.<br>
+Return **True** on success, **False** if failed.
+
+
+## rtc.read(pos)
+
+Read integer (32-bit) from the position **pos** in RTC memory.<br>
+Return **True** on success, **False** if failed.
+
+
+## rtc.write_string(text)
+
+Write the string **text** to RTC memory.<br>
+Return **True** on success, **False** if failed.
+
+
+## rtc.read_string()
+
+Read the string from RTC memory.<br>
+Return **True** on success, **False** if failed.
+

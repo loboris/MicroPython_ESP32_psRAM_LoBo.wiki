@@ -20,15 +20,21 @@ ESP32 ADC input voltage range depends on attenuation setting.
 
 ## Create the adc instance object
 
-`adc = machine.ADC(chan)`
+`adc = machine.ADC(pin)`
 
-**chan** argument defines the ESP32 ADC channel and gpio which will will be used as adc input.<br>
-
-**chan** 0-3 will use gpio 36-39 as adc input<br>
-**chan** 4-7 will use gpio 32-35 as adc input<br>
-**chan** 8 (`ADC.HALL`) will use ESP32 Hall sensor as input. If Hall sensor is used, gpio#36 and gpio#39 cannot be used as adc inputs at the same time<br>
+**pin** argument defines the gpio which will will be used as adc input.<br>
+It can be given as **integer** pin number, or machine.Pin(n) object.<br>
+Only GPIOs **32-39** can be used as ADC inputs.<br>
+use `machine.ADC.HALL` constant to select ESP32 Hall sensor as input. If Hall sensor is used, gpio#36 and gpio#39 cannot be used as adc inputs at the same time<br>
 
 Initially, the attenuation is set to 0 dB, and resolution to 12 bits.
+
+```python
+import machine
+adc=machine.ADC(36)
+adc
+# prints: ADC(Pin(36): width=12 bits, atten=0dB (1.1V), Vref=1100 mV)
+```
 
 
 ## adc.atten(value)
@@ -36,10 +42,16 @@ Initially, the attenuation is set to 0 dB, and resolution to 12 bits.
 Set the attenuation value.
 
 The following attenuation constants can be used for **value**:<br>
-`ATTN_0DB` - attenuation 0 dB (in / 1.0)<br>
-`ATTN_2_5DB` - attenuation 2.5 dB (in / 1.34)<br>
-`ATTN_6DB` - attenuation 6 dB (in / 2.0)<br>
-`ATTN_11DB` - attenuation 11 dB (in / 3.6)<br>
+`ATTN_0DB` - attenuation 0 dB (range: 0 - 1.1 V)<br>
+`ATTN_2_5DB` - attenuation 2.5 dB (range 0 - 1.5 V)<br>
+`ATTN_6DB` - attenuation 6 dB (range: 0 - 2.5 V)<br>
+`ATTN_11DB` - attenuation 11 dB (range: 0 - 3.9 V'<br>
+
+```python
+adc.atten(adc.ATTN_11DB)
+adc
+# prints: ADC(Pin(36): width=12 bits, atten=11dB (3.9V), Vref=1100 mV)
+```
 
 
 ## adc.width(value)
@@ -52,8 +64,14 @@ The following constants can be used for **value**:<br>
 `WIDTH_11BIT` - capture width is 11Bit<br>
 `WIDTH_12BIT` - capture width is 12Bit<br>
 
+```python
+adc.width(adc.WIDTH_10BIT)
+adc
+# prints: ADC(Pin(36): width=10 bits, atten=11dB (3.9V), Vref=1100 mV)
+```
 
-## adc.vref([refV], [pin])
+
+## machine.ADC.vref([vref=mv] [,] [vref_topin=25])
 
 Get or set ADC refference voltage and/or reference output pin.
 
@@ -65,6 +83,21 @@ The internal ESP32 reference can be roted to gpio to be measured and the value u
 To route the reference voltage to the gpio set the argument **pin** to the gpio pin number.<br>
 Valid gpios are only **25**, **26** and **27**.
 
+Returns tuple containing the current refference voltage in mV and selected output pin.<br>
+
+```python
+# Get the reference voltage
+machine.ADC.vref()
+(1100, 0)
+# Route the internal reference voltage to GPIO#25
+machine.ADC.vref(vref_topin=25)
+# You can now measure the voltage on GPIO#25 with the voltmeter
+
+# Set the reference voltage to measured value in mV
+# This value will be used to get more precise readings
+machine.ADC.vref(vref=1096)
+(1096, 0)
+```
 
 ## adc.read()
 

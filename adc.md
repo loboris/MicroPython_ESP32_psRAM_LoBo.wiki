@@ -76,12 +76,12 @@ adc
 
 Get or set ADC refference voltage and/or reference output pin.
 
-The gain and offset factors of an ESP32 module's ADC are calculated using the reference voltage and the Gain and Offset curves provided in the lookup tables.<br>
-Nominal voltage refernce is 1100 mV, and can be adjusted to compensate for ESP32 chip differences.<br>
-The reference voltage can be set to any value in range 1000 ~ 1200 mV.
+> The gain and offset factors of an ESP32 module's ADC are calculated using the reference voltage and the Gain and Offset curves provided in the lookup tables.<br>
+> Nominal voltage refernce is 1100 mV, and can be adjusted to compensate for ESP32 chip differences.<br>
+> The reference voltage can be set to any value in range 1000 ~ 1200 mV.<br>
+> The internal ESP32 reference can be routed to gpio to be measured and the value used to set the reference voltage for the specific ESP32 chip.
 
-The internal ESP32 reference can be routed to gpio to be measured and the value used to set the reference voltage for the specific ESP32 chip.<br>
-To route the reference voltage to the gpio set the argument **pin** to the gpio pin number.<br>
+To route the reference voltage to the gpio set the argument **vref_topin** to the gpio pin number.<br>
 Valid gpios are only **25**, **26** and **27**.
 
 Returns tuple containing the current refference voltage in mV and selected output pin.<br>

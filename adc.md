@@ -72,7 +72,7 @@ adc
 ```
 
 
-## machine.ADC.vref([vref=mv] [,] [vref_topin=25])
+## machine.ADC.vref([vref=mv] [,] [vref_topin=pin])
 
 Get or set ADC refference voltage and/or reference output pin.
 
@@ -81,7 +81,7 @@ Get or set ADC refference voltage and/or reference output pin.
 > The reference voltage can be set to any value in range 1000 ~ 1200 mV.<br>
 > The internal ESP32 reference can be routed to gpio to be measured and the value used to set the reference voltage for the specific ESP32 chip.
 
-To route the reference voltage to the gpio set the argument **vref_topin** to the gpio pin number.<br>
+To route the reference voltage to the gpio set the argument **vref_topin** to the gpio pin number to be used as output.<br>
 Valid gpios are only **25**, **26** and **27**.
 
 Returns tuple containing the current refference voltage in mV and selected output pin.<br>

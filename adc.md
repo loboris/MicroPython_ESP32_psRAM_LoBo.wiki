@@ -23,7 +23,7 @@ ESP32 ADC input voltage range depends on attenuation setting.
 `adc = machine.ADC(pin)`
 
 **pin** argument defines the gpio which will will be used as adc input.<br>
-It can be given as **integer** pin number, or machine.Pin(n) object.<br>
+It can be given as **integer** pin number, or **machine.Pin(n)** object.<br>
 Only GPIOs **32-39** can be used as ADC inputs.<br>
 Use `machine.ADC.HALL` constant to select ESP32 Hall sensor as input.<br>
 If Hall sensor is used, gpio#**36** and gpio#**39** cannot be used as adc inputs at the same time.<br>

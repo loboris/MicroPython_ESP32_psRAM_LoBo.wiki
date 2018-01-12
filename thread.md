@@ -34,6 +34,18 @@ Threads can comunicate with each other or the main thread (repl) using **notific
 | _thread.list([print]) | Print the status of all created threads.<br>If the optional *print* argument is set to *False*, returns the tuple with created threads information.<br>Thread info tuple has *th_id*, *type*, *name*, *suspended state*, *stack size* and *max stack used* items |
 <br>
 
+## Constants
+
+### For use in thread notification functions:
+
+`PAUSE`, `SUSPEND`, `RESUME`, `STOP`, `EXIT`
+
+### For use in thread status:
+
+`RUNNING`, `SUSPENDED`, `WAITING`, `TERMINATED`
+<br><br>
+
+
 ## Recommended thread function template
 ```python
 def th_func(arg):

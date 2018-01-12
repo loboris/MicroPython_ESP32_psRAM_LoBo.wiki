@@ -18,20 +18,141 @@ Threads can comunicate with each other or the main thread (repl) using **notific
 | - | - |
 | _thread.start_new_thread("th_name", th_func, args[, kwargs]) | Start a new thread and return its identifier.<br>The thread executes the function with the argument list args (which must be a tuple).<br>The optional kwargs argument specifies a dictionary of keyword arguments. |
 | _thread.stack_size([size]) | Return the thread stack size (in bytes) used when creating new threads.<br>The optional size argument specifies the stack size to be used for subsequently created threads.<br>The maximum stack size used by the thread can be checked with `_thread.list()` |
-| _thread.allowsuspend(allow) | The thread can be suspended if *allow* is True.<br>When created, thread does not allow suspension until explicitly set by this function. **The method must be called from the thread function**. |
+| _thread.allowsuspend(allow) | The thread can be suspended if *allow* is True.<br>When created, thread does not allow suspension until explicitly set by this function.<br>**The method must be called from the thread function**. |
 | _thread.suspend(th_id) | Suspend the execution of the thread function. |
 | _thread.resume(th_id) | Resume the execution of the thread function previously suspended with *_thread.suspend()*. |
-| _thread.kill(th_id) | Terminate the thread, free all allocated memory. |
+| _thread.stop(th_id) | Terminate the thread, free all allocated memory.<br>The thread function must handle `_thread.EXIT` notification, see the thread function template |
 | _thread.getThreadName(th_id) | Get the name of the thread whose id is *th_id*. |
 | _thread.getSelfName() | Get the name of the thread executing this method. |
 | _thread.getReplID() | Get the thread id of the main (repl) thread. Can be uset to send notifications/messages to the main thread. |
-| _thread.getnotification() | Check if any notification was sent to the thread executing this method. Returns integer >0 if there was pending notification or 0 if not |
-| _thread.getmsg() | Check if any message was sent to the thread executing this method. Returns 3-items tuple containing message type, sender thread id and message itself (integer or string). |
+| _thread.wait([timeout]) | Suspend the execution of the thread function until some **notification** is received or timeout expires. If the optional argument `timeout` is not given, the function will wait indefinitely.<br>**The method must be called from the thread function**. |
+| _thread.getnotification() | Check if any notification was sent to the thread executing this method. Returns integer >0 if there was pending notification or 0 if not.<br>**The method must be called from the thread function**. |
+| _thread.getmsg() | Check if any message was sent to the thread executing this method. Returns 3-items tuple containing message type, sender thread id and message itself (integer or string).<br>**The method must be called from the thread function**. |
 | _thread.notify(th_id, value) | Send notification to the thread with id *th_id*. *value* is integer >0. |
 | _thread.sendmsg(th_id, msg) | Send message to the thread with id *th_id*. *msg* can be integer or string. |
-| _thread.replAcceptMsg([flag]) | Return True if the main thread (repl) is allowed to accept messages.<br>If executed from the main thread, optional *flag* (True|False) argument can be given to allow/dissallow accepting messages in the main thread |
+| _thread.replAcceptMsg([flag]) | Return True if the main thread (repl) is allowed to accept messages.<br>If executed from the main thread, optional *flag* (True/False) argument can be given to allow/dissallow accepting messages in the main thread |
 | _thread.list([print]) | Print the status of all created threads.<br>If the optional *print* argument is set to *False*, returns the tuple with created threads information.<br>Thread info tuple has *th_id*, *type*, *name*, *suspended state*, *stack size* and *max stack used* items |
 <br>
+
+## Recommended thread function template
+```python
+def th_func(arg):
+    #print("TH_FUNC: started")
+    # ------------------------------------------------------------
+    # Allow suspending this thread from other threads using
+    # _thread.suspend(th_id) / _thread.resume(th_id) functions.
+    # If not set, the thread connot be suspended.
+    # Still, "soft" suspend handling via notifications can be used
+    # ------------------------------------------------------------
+    _thread.allowsuspend(True)
+
+    # ---------------------------------------------
+    # Thread function usually runs in infinite loop
+    # ---------------------------------------------
+    while True:
+        # ================================================
+        # It is recommended to handle thread notifications
+        # ================================================
+        ntf = _thread.getnotification()
+        if ntf:
+            # some notification received
+            if ntf == _thread.EXIT
+                # -------------------------------------------------
+                # Return from thread function terminates the thread
+                # -------------------------------------------------
+                #print("TH_FUNC: terminated")
+                return
+            elif ntf == _thread.SUSPEND
+                # -------------------------------------------------------------------
+                # The thread can be suspended using _thread.suspend(th_id) function,
+                # but sometimes it is more convenient to implement the "soft" suspend
+                # -------------------------------------------------------------------
+                #print("TH_FUNC: suspended")
+                # wait for RESUME notification indefinitely, some other thread must
+                # send the resume notification: _thread.notify(th_id, _thread.RESUME)
+                while _thread.wait() != _thread.RESUME:
+                    pass
+            # ---------------------------------------------
+            # Handle the application specific notifications
+            # ---------------------------------------------
+            elif ntf == 1234:
+                # Your notification handling code
+                pass
+            else:
+                # -----------------------------
+                # Default notification handling
+                # -----------------------------
+                pass
+
+        # ----------------------------------
+        # Put your thread function code here
+        # ----------------------------------
+        x1 = 23.45
+
+        # ---------------------------------------------------------------------------
+        # Thread function execution can be suspended until a notification is received
+        # Without argument '_thread.wait' will wait for notification indefinitely
+        # If the timeout argument is given, the function will return even if
+        # no notification is received after the timeout expires with result 'None'
+        # ---------------------------------------------------------------------------
+        ntf = _thread.wait(30000)
+        if ntf:
+            # --------------------------------------------
+            # Check if terminate notification was received
+            # --------------------------------------------
+            if ntf == _thread.EXIT:
+                return
+            #print("TH_FUNC: Notification received: ", ntf)
+
+            # ---------------------------------------------
+            # Execute some code based on notification value
+            # ---------------------------------------------
+            if ntf == 77:
+                print("Notification 77 received"
+            elif ntf == 8888:
+                myvar += 100
+        else:
+            # ---------------------------------
+            # Execute some code on wait timeout
+            # ---------------------------------
+            print("TH_FUNC: Wait notification timeout")
+
+        # ---------------------------------------------------------------
+        # - Using sleep in thread function                              -
+        # ---------------------------------------------------------------
+        # 'utime.sleep(sec)' & 'utime.sleep_ms(ms)' functions returns the
+        # actual ellapsed sleep time. The sleep will be interrupted if
+        # a notification is received and the returned value will be less
+        # than the requested one
+        # ---------------------------------------------------------------
+        # Example:
+        print("TH_FUNC: Loop started")
+        for i in range(0, 5):
+            print("TH_FUNC: Loop no:", i)
+            sleep_time = utime.sleep_ms(10000)
+            if sleep_time < 10000:
+                # Notification received while sleeping 
+                print("TH_FUNC: Notification while sleeping", st)
+                # Sleep for the remaining interval if needed
+                utime.sleep_ms(10000 - sleep_time)
+        print("TH_FUNC: Loop ended")
+
+        # ===================================================================================
+        # Handle inter thread message
+        # Sender thread ID, message type (string or integer) and message itself are available
+        # ===================================================================================
+        typ, sender, msg = _thread.getmsg()
+        if msg:
+            # -------------------------------------
+            # message received from 'sender' thread
+            # -------------------------------------
+
+            # Reply to sender, we can analyze the message first
+            _thread.sendmsg(sender, "[%s] Hi %s, received your message." % (_thread.getSelfName(), _thread.getThreadName(sender)))
+
+            # We can inform the main MicroPython thread (REPL) about received message
+            _thread.sendmsg(_thread.getReplID(), "[%s] Received message from '%s'\n'%s'" % (_thread.getSelfName(), _thread.getThreadName(sender), msg))
+```
 
 ## Example:
 ```python

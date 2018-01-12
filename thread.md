@@ -132,7 +132,7 @@ def th_func(arg):
         # ---------------------------------------------------------------
         # - Using sleep in thread function                              -
         # ---------------------------------------------------------------
-        # 'utime.sleep(sec)' & 'utime.sleep_ms(ms)' functions returns the
+        # 'utime.sleep(sec, True)' & 'utime.sleep_ms(ms, True)' functions returns the
         # actual ellapsed sleep time. The sleep will be interrupted if
         # a notification is received and the returned value will be less
         # than the requested one
@@ -141,7 +141,7 @@ def th_func(arg):
         print("TH_FUNC: Loop started")
         for i in range(0, 5):
             print("TH_FUNC: Loop no:", i)
-            sleep_time = utime.sleep_ms(10000)
+            sleep_time = utime.sleep_ms(10000, True)
             if sleep_time < 10000:
                 # Notification received while sleeping 
                 print("TH_FUNC: Notification while sleeping", st)

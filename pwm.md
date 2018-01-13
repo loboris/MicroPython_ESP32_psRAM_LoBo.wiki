@@ -38,7 +38,7 @@ PWM(pin: 26, freq=10000 Hz, duty=75% [3072], duty resolution=12 bits, channel=7,
 | pin | esp32 GPIO number to be used as pwm output<br>can be given as integer value or machine.Pin object |
 | freq | **optional**, default 5 kHz; pwm frequeny in Hz |
 | duty | **optional**, default 50% kHz; pwm duty cycle in % (0 - 100) |
-| timer | **optional**, default **0**; pwm timer |
+| timer | **optional**, default **0**; pwm timer (0 - 3) |
 
 PWM channel is selected automaticall from 8 available pwm channels.
 <br><br>

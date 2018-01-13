@@ -55,3 +55,9 @@ Reinitialize the pwm channel
 
 Changing the **frequency** or **timer** will affect **all** pwm channels using the same timer.
 <br><br>
+
+## pwm.deinit()
+
+Deinitialize and free the pwm channel, stop pwm output.
+
+Th echannel can be reinitiated using `pwm.init()`.

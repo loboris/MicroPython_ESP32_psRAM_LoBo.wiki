@@ -14,7 +14,7 @@ This class includes PWM support using ESP32 **LEDC** peripheral<br>
 * maximum pwm frequency is 40 MHz
 * pwm **duty resolution** can be 1-15 bits and is automatically set to maximum value for requested frequency.<br>The frequency and the duty resolution are interdependent. The higher the PWM frequency, the lower duty resolution is available and vice versa.
 
-```
+```python
 >>> PWM.list()
 PWM(pin: 21, freq=10000 Hz, duty=25% [1024], duty resolution=12 bits, channel=0, timer=0)
 PWM(pin: 23, freq=10000 Hz, duty=9% [409], duty resolution=12 bits, channel=1, timer=0)

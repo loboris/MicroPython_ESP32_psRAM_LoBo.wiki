@@ -13,6 +13,7 @@
 * [[Machine module|machine]]
   * [[Neopixel|neopixel]]
   * [[ADC|adc]]
+  * [[PWM|pwm]]
   * [[RTC|rtc]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -30,6 +31,7 @@
 [machine]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/machine
 [neopixel]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/neopixel
 [adc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/adc
+[pwm]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pwm
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread

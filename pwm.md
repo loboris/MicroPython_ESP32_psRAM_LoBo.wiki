@@ -45,6 +45,8 @@ PWM channel is selected automaticall from 8 available pwm channels.
 
 ## pwm.init([ freq=f] [, duty=d] [, timer=tm])`
 
+Reinitialize the pwm channel
+
 | Arg | Description |
 | - | - |
 | freq | **optional**, if not given, the frequency is not changed |

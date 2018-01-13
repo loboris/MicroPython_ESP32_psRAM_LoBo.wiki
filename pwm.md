@@ -60,4 +60,4 @@ Changing the **frequency** or **timer** will affect **all** pwm channels using t
 
 Deinitialize and free the pwm channel, stop pwm output.
 
-Th echannel can be reinitiated using `pwm.init()`.
+Th echannel can be reinitializeded using `pwm.init()`.

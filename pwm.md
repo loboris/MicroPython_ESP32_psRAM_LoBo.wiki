@@ -147,7 +147,7 @@ PWM(pin: 26, freq=1000000 Hz, duty=78% [50], duty resolution=6 bits, channel=7, 
 ```
 
 ![pwm1](images/pwm1.png) Image 1
-![pwm2](images/pwm2.png)
-![pwm3](images/pwm3.png)
-![pwm4](images/pwm4.png)
-![pwm5](images/pwm5.png)
+![pwm2](images/pwm2.png) Image 2
+![pwm3](images/pwm3.png) Image 3
+![pwm4](images/pwm4.png) Image 4
+![pwm5](images/pwm5.png) Image 5

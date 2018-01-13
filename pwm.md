@@ -6,6 +6,10 @@
 
 This class includes PWM support using ESP32 **LEDC** peripheral<br>
 
+_Pending changes:_<br>
+ - Enable dudy percentage argument as float value
+<br><br>
+
 ### Features
 
 * up to **8** pwm channels can be used

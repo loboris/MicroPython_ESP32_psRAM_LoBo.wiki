@@ -91,6 +91,59 @@ Resume the pwm channel timer, pwm output will be present on pwm pin.<br>
 ## machine.PWM.list()
 
 List the characteristics of all active pwm channels.
+<br><br><br>
+
+## Example
+
+```python
+from machine import PWM
+
+# Init all 8 pwm channels to the defaults
+pwm1=PWM(21)
+pwm2=PWM(23)
+pwm3=PWM(25)
+pwm4=PWM(27)
+pwm5=PWM(4)
+pwm6=PWM(19)
+pwm7=PWM(22)
+pwm8=PWM(26)
+# --> Image 1
+
+# Set duty cycles of all pwm channels
+pwm1.duty(10)
+pwm2.duty(20)
+pwm3.duty(30)
+pwm4.duty(40)
+pwm5.duty(50)
+pwm6.duty(60)
+pwm7.duty(70)
+pwm8.duty(80)
+# --> Image 2
+
+# Reinitialize pwm5 to use timer 1 with frequency of 20 kHz
+pwm5.init(freq=20000,timer=1)
+# --> Image 3
 
 
+# Set the frequency of pwm1 to 1 MHz
+# All channels using the same timer (0) will be affected
+# Duty cycles of all channels are preserved
+pwm1.freq(1000000)
+# --> Image 4
 
+# Set the frequency of pwm5 to 2 MHz
+pwm5.freq(2000000)
+# --> Image 5
+
+>>> PWM.list()
+PWM(pin: 21, freq=1000000 Hz, duty=7% [5], duty resolution=6 bits, channel=0, timer=0)
+PWM(pin: 23, freq=1000000 Hz, duty=18% [12], duty resolution=6 bits, channel=1, timer=0)
+PWM(pin: 25, freq=1000000 Hz, duty=28% [18], duty resolution=6 bits, channel=2, timer=0)
+PWM(pin: 27, freq=1000000 Hz, duty=37% [24], duty resolution=6 bits, channel=3, timer=0)
+PWM(pin: 4, freq=2000000 Hz, duty=50% [16], duty resolution=5 bits, channel=4, timer=1)
+PWM(pin: 19, freq=1000000 Hz, duty=57% [37], duty resolution=6 bits, channel=5, timer=0)
+PWM(pin: 22, freq=1000000 Hz, duty=68% [44], duty resolution=6 bits, channel=6, timer=0)
+PWM(pin: 26, freq=1000000 Hz, duty=78% [50], duty resolution=6 bits, channel=7, timer=0)
+```
+
+![pwm1](images/pwm1.png)

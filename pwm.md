@@ -60,4 +60,37 @@ Changing the **frequency** or **timer** will affect **all** pwm channels using t
 
 Deinitialize and free the pwm channel, stop pwm output.
 
-Th echannel can be reinitializeded using `pwm.init()`.
+The echannel can be reinitializeded using `pwm.init()`.
+<br><br>
+
+## pwm.freq([freq])
+
+With no argument, return the current pwm channel frequency.<br>
+Set the new pwm frequency to `ḟreq` Hz.<br>
+**All** pwm channels using the same timer will be affected.
+<br><br>
+
+## pwm.duty([duty_perc])
+
+With no argument, return the current pwm channel duty cycle.<br>
+Set the new pwm duty cycle to `duty_perc` %.
+<br><br>
+
+## pwm.pause()
+
+Pause the pwm channel timer, no pwm output will be present on pwm pin.<br>
+**All** pwm channels using the same timer will be affected.
+<br><br>
+
+## pwm.resume()
+
+Resume the pwm channel timer, pwm output will be present on pwm pin.<br>
+**All** pwm channels using the same timer will be affected.
+<br><br><br>
+
+## machine.PWM.list()
+
+List the characteristics of all active pwm channels.
+
+
+

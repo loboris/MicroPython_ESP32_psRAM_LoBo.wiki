@@ -31,7 +31,7 @@ PWM(pin: 26, freq=10000 Hz, duty=75% [3072], duty resolution=12 bits, channel=7,
 
 ## Create the pwm instance object
 
-`pwm = machine.PWM(pin [, freq=f] [, duty=d] [, timer=tm])`
+`pwm = machine.PWM(pin [, freq=f] [, duty=d] [, timer=tm])
 
 | Arg | Description |
 | - | - |

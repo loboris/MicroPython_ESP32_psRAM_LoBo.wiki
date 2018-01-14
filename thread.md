@@ -69,33 +69,97 @@ Resume the execution of the thread function previously suspended with *_thread.s
 
 Terminate the thread, free all allocated memory.<br>
 The thread function must handle `_thread.EXIT` notification, see the thread function template.
+<br><br>
 
-<br><br><br>
 
-| Method  | Notes |
-| - | - |
-| _thread.getThreadName(th_id) | Get the name of the thread whose id is *th_id*. |
-| _thread.getSelfName() | Get the name of the thread executing this method. |
-| _thread.getReplID() | Get the thread id of the main (repl) thread. Can be uset to send notifications/messages to the main thread. |
-| _thread.wait([timeout]) | Suspend the execution of the thread function until some **notification** is received or timeout expires. If the optional argument `timeout` is not given, the function will wait indefinitely.<br>**The method must be called from the thread function**. |
-| _thread.getnotification() | Check if any notification was sent to the thread executing this method. Returns integer >0 if there was pending notification or 0 if not.<br>**The method must be called from the thread function**. |
-| _thread.getmsg() | Check if any message was sent to the thread executing this method. Returns 3-items tuple containing message type, sender thread id and message itself (integer or string).<br>**The method must be called from the thread function**. |
-| _thread.notify(th_id, value) | Send notification to the thread with id *th_id*. *value* is integer >0. |
-| _thread.sendmsg(th_id, msg) | Send message to the thread with id *th_id*. *msg* can be integer or string. |
-| _thread.replAcceptMsg([flag]) | Return True if the main thread (repl) is allowed to accept messages.<br>If executed from the main thread, optional *flag* (True/False) argument can be given to allow/dissallow accepting messages in the main thread |
-| _thread.status(th_id) | Return the thread status |
-| _thread.list([print]) | Print the status of all created threads.<br>If the optional *print* argument is set to *False*, returns the tuple with created threads information.<br>Thread info tuple has *th_id*, *type*, *name*, *suspended state*, *stack size* and *max stack used* items |
-<br>
+### _thread.getThreadName(th_id)
+
+Get the name of the thread whose id is *th_id*.
+<br><br>
+
+
+### _thread.getSelfName()
+
+Get the name of the thread executing this method.<br>
+**The method must be called from the thread function**.
+<br><br>
+
+
+### _thread.getReplID()
+
+Get the thread id of the main (repl) thread.<br>
+Can be uset to send notifications/messages to the main thread. |
+**The method must be called from the thread function**.
+<br><br>
+
+
+### _thread.wait([timeout])
+
+Suspend the execution of the thread function until some **notification** is received or timeout expires.<br>
+If the optional argument `timeout` is not given, the function will wait indefinitely.<br>
+**The method must be called from the thread function**.
+<br><br>
+
+
+### _thread.getnotification()
+
+Check if any notification was sent to the thread executing this method.<br>
+Returns integer >0 if there was pending notification or 0 if not.<br>
+**The method must be called from the thread function**.
+<br><br>
+
+
+### _thread.getmsg()
+
+Check if any message was sent to the thread executing this method.<br>
+Returns 3-items tuple containing message type, sender thread id and message itself (integer or string).<br>
+**The method must be called from the thread function**. |
+<br><br>
+
+
+### _thread.notify(th_id, value)
+
+Send notification to the thread with id *th_id*.<br>
+***value* is integer >0.
+<br><br>
+
+
+### _thread.sendmsg(th_id, msg)
+
+Send message to the thread with id *th_id*.<br>
+
+*msg* can be integer or string.
+<br><br>
+
+
+### _thread.replAcceptMsg([flag])
+
+Returns True if the main thread (repl) is allowed to accept messages.<br>
+If executed from the main thread, optional *flag* (True | False) argument can be given to allow/dissallow accepting messages in the main thread.
+<br><br>
+
+
+### _thread.status(th_id)
+
+Returns the thread status.
+<br><br>
+
+### _thread.list([print])
+
+Print the status of all created threads.<br>
+If the optional *print* argument is set to *False*, returns the tuple with created threads information.br>
+Thread info tuple has *th_id*, *type*, *name*, *state*, *stack size* and *max stack used* items
+<br><br>
 
 ## Constants
 
 ### For use in thread notification functions:
 
-`PAUSE`, `SUSPEND`, `RESUME`, `STOP`, `EXIT`
+`_thread.PAUSE`, `_thread.SUSPEND`, `_thread.RESUME`, `_thread.STOP`, `_thread.EXIT`
 
 ### For use in thread status:
 
-`RUNNING`, `SUSPENDED`, `WAITING`, `TERMINATED`
+`_thread.RUNNING`, `_thread.SUSPENDED`, `_thread.WAITING`, `_thread.TERMINATED`
 <br><br>
 
 

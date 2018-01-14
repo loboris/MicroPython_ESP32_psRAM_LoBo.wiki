@@ -1,27 +1,78 @@
 # **_thread** Module
 
 Python functions can be run in thread.<br>
-It means the function execution runs in ESP32 task separate from the main MicroPython thread and apears as running in *background*.
+It means the function execution runs in a ESP32 FreeRTOS task separate from the main MicroPython thread and apears as running in *background*.
 
-Maximum number of threads that can be started is defined via **menuconfig**. As each thread needs some memory (for stack), creating large amount of threads can couse *stack overflow*.
+## Features
 
-Thread function is usualy defined as infinite loop.
-
-Threads can be **created**, **paused**, **resumed** and **stopped**.
-
-Threads can comunicate with each other or the main thread (repl) using **notifications** and **messages**.
+* Maximum number of threads that can be started is defined via **menuconfig**. As each thread needs some memory (for stack), creating large amount of threads can couse *stack overflow*.
+* The thread function can be any object of type **function** (defined with **def**) or **bound_method** (defined as class method).<br>The function can accept arguments, both positional and kw, which must be matched in `_thread.start_new_thread`
+* Thread function is usualy defined as infinite loop. See the _thread function template_ for more details.
+* Threads can be **created**, **suspended** (paused), **resumed** and **stopped**.
+* Threads can **comunicate** with each other or the main thread (repl) using **notifications** and **messages**.
+* Thread **terminates** when the thread function is finished, the **return** is executed or on exception in the thread function.
+<br><br>
 
 ## Methods
 <br>
 
+### _thread.start_new_thread("th_name", th_func, args[, kwargs])
+
+Start a new thread and return its identifier.<br>
+The returned thread ID is used with most methods to access the created thread.<br>
+
+| Argument  | Description |
+| - | - |
+| th_name | string, used to describe the thread |
+| th_func | MicroPython object of type **function** (defined with **def**) or **bound_method** (defined as class method).<br>This is the main thread function which usualy runs  in infinite loop. See the _thread function template_ for more details. |
+| args | the thread positional arguments given as tuple of objects.<br>If the thread function requires no arguments, an empty tuple must be given - **()**<br> |
+| kwargs | **optional**; if used, must be given as dictionary of keyword arguments |
+
+```python
+npth =_thread.start_new_thread("Neopixel", thrainbow, ())
+bmeth =_thread.start_new_thread("BME280", bmerun, (60,))
+testth = _thread.start_new_thread("Test", thread_entry, (10, 20), {'a2': 0, 'a3': 1})
+```
+<br>
+
+### _thread.stack_size([size])
+
+If executed without arguments returns the thread stack size (in bytes) used when creating new threads.<br>
+The optional size argument specifies the stack size to be used for subsequently created threads.<br>
+
+The maximum stack size used by the thread can be checked with `_thread.list()`
+```python
+_thread.stack_size(10*1024)
+testth = _thread.start_new_thread("Test",thread_entry, (10, 20), {'a2': 0, 'a3': 1})
+```
+<br>
+
+### _thread.allowsuspend(True | False)
+
+The default behavior of the thread after it is created is to **not allow** to be suspended.<br>
+This method can be used to explicitly allow the thread suspension.<br>
+**The method must be called from the thread function**.
+<br>
+
+### _thread.suspend(th_id)
+
+Suspend the execution of the thread function on FreeRTOS level.
+
+
+### _thread.resume(th_id)
+
+Resume the execution of the thread function previously suspended with *_thread.suspend()* on FreeRTOS level.
+
+
+### _thread.stop(th_id)
+
+Terminate the thread, free all allocated memory.<br>
+The thread function must handle `_thread.EXIT` notification, see the thread function template |
+
+<br><br><br>
+
 | Method  | Notes |
 | - | - |
-| _thread.start_new_thread("th_name", th_func, args[, kwargs]) | Start a new thread and return its identifier.<br>The thread executes the function with the argument list args (which must be a tuple).<br>The optional kwargs argument specifies a dictionary of keyword arguments. |
-| _thread.stack_size([size]) | Return the thread stack size (in bytes) used when creating new threads.<br>The optional size argument specifies the stack size to be used for subsequently created threads.<br>The maximum stack size used by the thread can be checked with `_thread.list()` |
-| _thread.allowsuspend(allow) | The thread can be suspended if *allow* is True.<br>When created, thread does not allow suspension until explicitly set by this function.<br>**The method must be called from the thread function**. |
-| _thread.suspend(th_id) | Suspend the execution of the thread function. |
-| _thread.resume(th_id) | Resume the execution of the thread function previously suspended with *_thread.suspend()*. |
-| _thread.stop(th_id) | Terminate the thread, free all allocated memory.<br>The thread function must handle `_thread.EXIT` notification, see the thread function template |
 | _thread.getThreadName(th_id) | Get the name of the thread whose id is *th_id*. |
 | _thread.getSelfName() | Get the name of the thread executing this method. |
 | _thread.getReplID() | Get the thread id of the main (repl) thread. Can be uset to send notifications/messages to the main thread. |
@@ -31,6 +82,7 @@ Threads can comunicate with each other or the main thread (repl) using **notific
 | _thread.notify(th_id, value) | Send notification to the thread with id *th_id*. *value* is integer >0. |
 | _thread.sendmsg(th_id, msg) | Send message to the thread with id *th_id*. *msg* can be integer or string. |
 | _thread.replAcceptMsg([flag]) | Return True if the main thread (repl) is allowed to accept messages.<br>If executed from the main thread, optional *flag* (True/False) argument can be given to allow/dissallow accepting messages in the main thread |
+| _thread.status(th_id) | Return the thread status |
 | _thread.list([print]) | Print the status of all created threads.<br>If the optional *print* argument is set to *False*, returns the tuple with created threads information.<br>Thread info tuple has *th_id*, *type*, *name*, *suspended state*, *stack size* and *max stack used* items |
 <br>
 

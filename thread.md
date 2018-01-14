@@ -11,6 +11,7 @@ It means the function execution runs in a ESP32 FreeRTOS task separate from the 
 * Threads can be **created**, **suspended** (paused), **resumed** and **stopped**.
 * Threads can **comunicate** with each other or the main thread (repl) using **notifications** and **messages**.
 * Thread **terminates** when the thread function is finished, the **return** is executed or on exception in the thread function.
+* If the thread function runs periodically, it is recomended to use `utime.sleep`, `utime.sleep__ms` or `_thread.wait` functions. While those function are executed, **no** CPU or MicroPython **resources are used**, the waiting is handled on FreeRTOS level.
 <br><br>
 
 ## Methods
@@ -67,7 +68,7 @@ Resume the execution of the thread function previously suspended with *_thread.s
 ### _thread.stop(th_id)
 
 Terminate the thread, free all allocated memory.<br>
-The thread function must handle `_thread.EXIT` notification, see the thread function template |
+The thread function must handle `_thread.EXIT` notification, see the thread function template.
 
 <br><br><br>
 

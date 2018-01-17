@@ -667,7 +667,7 @@ ESP32-WROVER-KIT v3, ST7789V controller, 240x320
 2.4" 240x320 ILI9341 conroller with Touch panel from eBay
 ![Tested on](https://raw.githubusercontent.com/loboris/MicroPython_ESP32_psRAM_LoBo/master/Documents/disp_ili9341.jpg)
 
-3.5" 320x480 ILI9844 controller with Touch panel from BuyDisplay
+3.5" 320x480 ILI9488 controller with Touch panel from BuyDisplay
 ![Tested on](https://raw.githubusercontent.com/loboris/MicroPython_ESP32_psRAM_LoBo/master/Documents/disp_9488.jpg)
 
 1.8" 128x160 ST7735 conroller from eBay

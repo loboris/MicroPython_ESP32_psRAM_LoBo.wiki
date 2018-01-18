@@ -63,12 +63,12 @@ Returns the status of mqtt client task.
 
 The status is returned as tuple: (num_stat, description).<br>
 Possible values are:<br>
-(0, "Connected")<br>
-(1, "Disconnected")<br>
+(0, "Disconnected")<br>
+(1, "Connected")<br>
 (2, "Stopping")<br>
 (3, "Stopped")<br>
 
-Note: Before issuing any other mqtt command always check the mqtt status.
+Note: Before issuing any other mqtt command it is recommended to check the mqtt status.
 <br>
 
 ## mqtt.subscribe(topic)

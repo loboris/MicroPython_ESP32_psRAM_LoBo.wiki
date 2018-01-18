@@ -141,3 +141,77 @@ Executed without argument, **disables** timer's callback.<br>
 Executed with `cb_func` argument, changes the timer's calback function to the new one.<br>
 **Only use for timers in ONE_SHOT or PERIODIC modes.**
 <br><br>
+
+
+## Example
+
+```python
+import machine
+
+tcounter = 0
+
+p1 = machine.Pin(27)
+p1.init(p1.OUT)
+p1.value(1)
+
+def tcb(timer):
+    global tcounter
+    if tcounter & 1:
+        p1.value(0)
+    else:
+        p1.value(1)
+    tcounter += 1
+    if (tcounter % 10000) == 0:
+        print("tcb", tcounter)
+
+t1 = machine.Timer(2)
+t1.init(period=20, mode=t1.PERIODIC, callback=tcb)
+
+# If period is less than 15 ms, some callbacks will be missed
+>>> t1.period(10)
+
+# After some time
+>>> t1
+Timer(2) Period: 10 ms; Repeat: True; Type: Periodic; Running: yes
+         Events: 251923; Callbacks: 251604; Missed: 319
+
+>>> t1.period(200)
+
+>>> t1.events()
+(261119, 260800)
+
+>>> t1.isrunning()
+True
+>>> t1.pause()
+>>> t1.isrunning()
+False
+>>> t1
+Timer(2) Period: 20 ms; Repeat: True; Type: Periodic; Running: no
+         Events: 265778; Callbacks: 265459; Missed: 319
+>>> t1.resume()
+>>> t1.isrunning()
+True
+
+>>> t2=machine.Timer(3)
+>>> t2.init(mode=t1.CHRONO)
+>>> t2
+Timer(3) Period: 1 us; Type: Chrono; Running: no
+
+>>> t2.start()
+>>> t2
+Timer(3) Period: 1 us; Type: Chrono; Running: yes
+
+>>> t2.value()
+10480001
+>>> t2.pause()
+>>> t2.value()
+139999882
+t2.value()
+139999882
+>>> t2.resume()
+>>> t2.value()
+142489205
+>>> t2.start(); t2.value()
+260
+>>> 
+```

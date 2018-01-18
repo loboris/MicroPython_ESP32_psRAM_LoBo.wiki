@@ -19,6 +19,7 @@ This class includes support for using ESP32 **hardware timer** peripheral<br>
 | CHRONO | Used for measuring the elapsed time with **&#181;s** precision.<br>Can be started, paused, resumed and stopped |
 | EXTBASE | Base timer for **extended** timers. Only timer **0** can be used for this type. |
 
+* Up to 4 **hardware timers** can be used.<br>
 * Up to 8 **extended timers** can be used if timer **0** is configured in EXTBASE mode.<br>
 That way total of 11 timers can be used.<br>
 * Extended timers can operate only in ONE_SHOT or PERIODIC modes.
@@ -136,5 +137,6 @@ Executed with `period` argument, changes the timer's period to the new value.
 
 Disable or change the timer's callback function.<br>
 Executed without argument, **disables** timer's callback.<br>
-Executed with `cb_func` argument, changes the timer's calback function to the new one.
+Executed with `cb_func` argument, changes the timer's calback function to the new one.<br>
+**Only use for timers in ONE_SHOT or PERIODIC modes.**
 <br><br>

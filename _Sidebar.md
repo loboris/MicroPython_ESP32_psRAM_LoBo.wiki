@@ -15,6 +15,7 @@
   * [[ADC|adc]]
   * [[PWM|pwm]]
   * [[RTC|rtc]]
+  * [[Timer|timer]]
 * [[Display module|display]]
 * [[Thread support|thread]]
 
@@ -33,5 +34,6 @@
 [adc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/adc
 [pwm]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pwm
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc
+[timer]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread

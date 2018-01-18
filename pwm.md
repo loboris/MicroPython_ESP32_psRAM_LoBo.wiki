@@ -5,9 +5,6 @@
 ---
 
 This class includes PWM support using ESP32 **LEDC** peripheral<br>
-
-_Pending changes:_<br>
- - Enable duty percentage argument as float value
 <br><br>
 
 ### Features
@@ -77,7 +74,7 @@ Set the new pwm frequency to `ḟreq` Hz.<br>
 ## pwm.duty([duty_perc])
 
 With no argument, return the current pwm channel duty cycle.<br>
-Set the new pwm duty cycle to `duty_perc` %.
+Set the new pwm duty cycle to `duty_perc` in **%**. The value can be given as float. 
 <br><br>
 
 ## pwm.pause()

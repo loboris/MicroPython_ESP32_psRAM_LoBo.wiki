@@ -17,7 +17,7 @@ This class includes support for using ESP32 **hardware timer** peripheral<br>
 | ONE_SHOT | When timer is started, it runs for defined time and stops.<br> If given, the callback function is executed when the defined time elapses. |
 | PERIODIC | Timer runs repeatedly until explicitly stopped.<br>When defined time elapses the callback function is executed, if given |
 | CHRONO | Used for measuring the elapsed time with **&#181;s** precision.<br>Can be started, paused, resumed and stopped |
-| EXTBASE | Base timer for **extended** timers. Only timer **0** can be used for this type. |
+| EXTBASE | Base timer for **extended** timers. Only timer **0** can be used in this mode. |
 
 * Up to 4 **hardware timers** can be used.<br>
 * Up to 8 **extended timers** can be used if timer **0** is configured in EXTBASE mode.<br>

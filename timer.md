@@ -162,7 +162,7 @@ def tcb(timer):
         p1.value(1)
     tcounter += 1
     if (tcounter % 10000) == 0:
-        print("tcb", tcounter)
+        print("[tcb] timer: {} counter: {}".format(timer.timernum(), tcounter))
 
 t1 = machine.Timer(2)
 t1.init(period=20, mode=t1.PERIODIC, callback=tcb)
@@ -214,4 +214,11 @@ t2.value()
 >>> t2.start(); t2.value()
 260
 >>> 
+
+tex = machine.Timer(0)
+tex.init(mode=tex.EXTBASE)
+
+tme1 = machine.Timer(6)
+tme1.init(period=100, mode=tme1.PERIODIC, callback=tcb)
+
 ```

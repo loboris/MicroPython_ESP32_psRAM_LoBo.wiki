@@ -28,8 +28,9 @@ That way total of 11 timers can be used.<br>
 * Each timer keeps track of number of timer events and number of executed callbacks
 
 **Warnng:**<br>
-Due to MicroPython callback latency, some callbacks may not be executed if the timer period is **less than 15 ms**.<br>
-The number of events and executed callbacks can be checkd using `tm.events()` method.
+> Due to MicroPython callback latency, some callbacks **may not be executed** if the timer period is **less than 15 ms**.<br>
+> The number of events and executed callbacks can be checked using `tm.events()` method.
+
 <br><br>
 
 

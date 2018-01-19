@@ -11,7 +11,7 @@ The **file system size** (**fs_size**) is by default calculated by BUILD.sh to f
 FS size can be explicitly given by BUILD.sh option `--fssize`. If that size does not fit the available Flash size, it will be automatically adjusted to the nearest smaller size.
 
 **Warning:**
-> If you flash the firmware with partition layout different from the currently flashed firmware, always **erase** the flash before flashing!<br>
+> If you flash the firmware with partition layout different from the currently flashed layout, always **erase the flash** before flashing!<br>
 > ```
 > ./BUILD.sh erase
 > ./BUILD.sh flash
@@ -157,7 +157,8 @@ Type "help()" for more information.
 Force boot from specific partition.
 
 The partition name must be given as argument (`"MicroPython"`, `"MicroPython_1"` or `"MicroPython_2"`).<br>
-`"MicroPython"` is the name of the **factory** partition and can be used only with 3-partition layout.
+`"MicroPython"` is the name of the **factory** partition and can be used only with 3-partition layout.<br>
+If the selected partition does not contain valid application (MicroPython firmware), `ota.set_bootpart()` will fail.
 
 ```
 >>> import ota, machine

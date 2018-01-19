@@ -9,16 +9,19 @@
 
 **mqtt** runs in separate thread (FreeRTOS task).
 
-**Note:** When using secure connection more memory is required. If not using psRAM, you may need to lower the MicroPython heap.
+**Note:**<br>
+When using **secure connection** (mbedTLS) more memory is required.<br>
+If not using psRAM, you may need to lower the MicroPython heap.<br>
+You may  try to set `→ Component config → mbedTLS → TLS maximum message content length` to a lower value than default 16 kB, for example to 4 kB. The TLS may fail if the server side does not support _TLS Maximum Fragment Length Negotiation Extension_.
 
 ---
 
-# Methods
+<br>
 
+## Create mqtt instance object:
 
-Create mqtt instance object:
+### mqtt = network.mqtt(name, server [, user, password, port, autoreconnect, clientid, cleansession, keepalive, qos, retain, secure, connected_cb, disconnected_cb, subscribed_cb, unsubscribed_cb, published_cb, data_cb])
 
-## mqtt = network.mqtt(name, server [, user, password, port, autoreconnect, clientid, cleansession, keepalive, qos, retain, secure, connected_cb, disconnected_cb, subscribed_cb, unsubscribed_cb, published_cb, data_cb])
 
 Creates the mqtt object and starts the mqtt client task.
 
@@ -49,6 +52,10 @@ Other arguments are **optional**, if entered they must be entered as **kw** argu
 | unsubscribed_cb | callback function executed when the topic is unsubscribed; arguments: (mqtt_name, topic) |
 | published_cb | callback function executed when the topic is published; arguments: (mqtt_name, publish_result) |
 | data_cb | callback function executed when new subscribed topic data arrives; arguments: (mqtt_name, topic_data_length, topic_data) |
+<br>
+
+# Methods
+
 <br>
 
 ## mqtt.config([clientid, autoreconnect, cleansession, keepalive, qos, retain, secure, connected_cb, disconnected_cb, subscribed_cb, unsubscribed_cb, published_cb, data_cb])

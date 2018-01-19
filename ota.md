@@ -4,10 +4,11 @@ Three different partition layouts can be used, depending on MicroPython configur
 
 The partition layout table is generated automaticaly by **BUILD.sh** script.
 
-The minimal size of the **application** (firmware) partition (**fw_size**) is 1 MB (can be owerwritten by BUILD.sh option *--appsize*).<br>
-If the built firmware is larger than 1 MB, the partition size will be automatically enlarged.
+The minimal size of the **application** (firmware) partition (**fw_size**) is 1 MB (can be owerwritten by BUILD.sh option `--appsize`).<br>
+If the built firmware is larger than 1 MB or the size given by `--appsize` argument, the partition size will be automatically **enlarged**.
 
-The **file system size** (**fs_size**) is by default calculated by BUILD.sh to fit the available Flash size (can be owerwritten by BUILD.sh option *--fssize*).
+The **file system size** (**fs_size**) is by default calculated by BUILD.sh to fit the available Flash size<br>
+FS size can be explicitly given by BUILD.sh option `--fssize`. If that size does not fit the available Flash size, it will be automatically adjusted to the nearest smaller size.
 
 
 ## Single partition layout, no OTA used

@@ -2,7 +2,7 @@
 
 * [[Home|home]]
 * [[Building MicroPython firmware|build]]
-* [[Building on Windows|winbuild]]
+* [[Building on Windows|winsetup]]
 * [[Partition layut & OTA Update|ota]]
 * [[File systems|filesystems]]
 * [[Network module|network]]
@@ -22,7 +22,7 @@
 
 [home]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/Home
 [build]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/build
-[winbuild]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/winsetup
+[winsetup]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/winsetup
 [ota]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/ota
 [filesystems]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/filesystems
 [network]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/network

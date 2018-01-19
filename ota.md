@@ -10,6 +10,14 @@ If the built firmware is larger than 1 MB or the size given by `--appsize` argum
 The **file system size** (**fs_size**) is by default calculated by BUILD.sh to fit the available Flash size<br>
 FS size can be explicitly given by BUILD.sh option `--fssize`. If that size does not fit the available Flash size, it will be automatically adjusted to the nearest smaller size.
 
+**Warning:**
+> If you flash the firmware with partition layout different from the currently flashed firmware, always **erase** the flash before flashing!<br>
+> ```
+> ./BUILD.sh erase
+> ./BUILD.sh flash
+> ```
+
+<br>
 
 ## Single partition layout, no OTA used
 
@@ -80,7 +88,7 @@ Arguments (all **kw**):
 | file         | optional; default: "/MicroPython.bin"; path to update file on server |
 | restart      | optional; default: False; restart the system after successful update |
 | md5          | optional; default: False; use **md5** file to validate the update.<br>The md5 file name must be the same as update file name + **.md5** extension. |
-| forceFactory | optional; default: False; force update of the **Factory** partition |
+| forceFactory | optional; default: False; force update of the **Factory** partition<br>Only possible if 3-partitions layout is used. |
 
 ```
 >>> import ota
@@ -114,7 +122,7 @@ Arguments:
 |     -        |     -    |
 | file         | update file name |
 | restart      | optional; default: False; restart the system after successful update |
-| forceFactory | optional; default: False; force update of the **Factory** partition |
+| forceFactory | optional; default: False; force update of the **Factory** partition<br>Only possible if 3-partitions layout is used. |
 
 ```
 >>> import ota
@@ -148,7 +156,8 @@ Type "help()" for more information.
 
 Force boot from specific partition.
 
-The partition name must be given as argument ("MicroPython", "MicroPython_1" or "MicroPython_2").
+The partition name must be given as argument (`"MicroPython"`, `"MicroPython_1"` or `"MicroPython_2"`).<br>
+`"MicroPython"` is the name of the **factory** partition and can be used only with 3-partition layout.
 
 ```
 >>> import ota, machine

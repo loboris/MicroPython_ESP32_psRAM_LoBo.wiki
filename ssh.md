@@ -64,7 +64,8 @@ If the public key authentication is used, `password` is the `key`'s password if 
 `key`, if used, is the path to the **private key** file on your MicroPython file system.<br>
 **public key** file with the same name and extension **.pub** must be available on the same location.<br><br>
 `port` is the ssh server's port. Defaults to **22** if not entered.<br><br>
-The method returns tuple of 3 items: `(res_code, msgs, response)`
+The method returns tuple of 3 items: `(res_code, msgs, response)`<br>
+On succes `res_code` will have the value **0**, on fail the error code.
 
 ```python
 >>> res = ssh.list('loboris.eu/home', 'usrname', 'password')

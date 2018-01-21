@@ -229,7 +229,7 @@ drwxr-xr-x    1 boris    boris        1240 Jan 21 18:09 ..
 
 ### ssh.exec(url, user, password, key, port)
 
-Login to the server, ececute any command, wait and return the rusult.
+Login to the server, execute any command, wait and return the rusult.
 
 If the command is not in the server's PATH, `url` must contain the full path to the program on theremote server<br><br>
 The working directory after login is the user's home directory.

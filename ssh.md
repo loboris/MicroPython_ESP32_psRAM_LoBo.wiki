@@ -91,6 +91,18 @@ D	24	ftpusers
 * Authentication by public key succeed.
 ```
 
+<br>
 
+### ssh.llist(url, user, password, key, port)
 
+List the files on the remote server directory in long format.<br>
+
+```python
+>>> res = ssh.llist('loboris.eu/home', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+drwxr-xr-x    1 root     root           26 Mar  5  2016 .
+drwxr-xr-x   26 root     root         4096 May 23  2015 ..
+drwxr-xr-x    1 boris    boris        1222 Jan 18 23:52 boris
+drwxr-xr-x    1 ftpuser  ftpgroup       24 Apr 26  2017 ftpusers
+```
 

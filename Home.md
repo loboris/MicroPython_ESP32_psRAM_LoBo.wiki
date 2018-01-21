@@ -14,12 +14,12 @@ ESP32 can use external **SPIRAM** (psRAM) to expand available RAM up to 16MB.
 
 Currently, there are several modules & development boards which incorporates **4MB** of psRAM:<br>
 
-* **ESP-WROVER-KIT boards** from Espressif or [AnalogLamb](https://www.analoglamb.com/product/esp-wrover-kit-esp32-wrover-module/).
-* **Lolin32 Pro board** from [Wemos](https://wiki.wemos.cc/products:lolin32:lolin32_pro) - **`recommended`** ([buy](https://www.aliexpress.com/store/product/LOLIN32-Pro-V1-0-0-wifi-bluetooth-board-based-ESP-32-esp32-Rev1-ESP32-WROVER-MicroPython/1331105_32843682537.html)).
-* **WiPy 3.0 board** from [Pycom](https://pycom.io/product/wipy-3/).
-* **ESP-WROVER** from Espressif or [ElectroDragon](http://www.electrodragon.com/product/esp32-wrover-v4-module-based-esp32/).
-* **ALB32-WROVER** (4 MB SPIRAM & 4/8/16 MB Flash) from [AnalogLamb](https://www.analoglamb.com/product/alb32-wrover-esp32-module-with-64mb-flash-and-32mb-psram/).
-* **S01**, **L01** and G01 OEM modules from [Pycom](https://pycom.io/webshop#oem-products).
+* **ESP-WROVER-KIT** _boards_ from Espressif or [AnalogLamb](https://www.analoglamb.com/product/esp-wrover-kit-esp32-wrover-module/).
+* **Lolin32 Pro** _board_ from [Wemos](https://wiki.wemos.cc/products:lolin32:lolin32_pro) - **`recommended`** ([buy](https://www.aliexpress.com/store/product/LOLIN32-Pro-V1-0-0-wifi-bluetooth-board-based-ESP-32-esp32-Rev1-ESP32-WROVER-MicroPython/1331105_32843682537.html)).
+* **WiPy 3.0** _board_ from [Pycom](https://pycom.io/product/wipy-3/).
+* **ESP-WROVER** _module_ from Espressif or [ElectroDragon](http://www.electrodragon.com/product/esp32-wrover-v4-module-based-esp32/).
+* **ALB32-WROVER** _module_ (4 MB SPIRAM & 4/8/16 MB Flash) from [AnalogLamb](https://www.analoglamb.com/product/alb32-wrover-esp32-module-with-64mb-flash-and-32mb-psram/).
+* **S01**, **L01** and **G01** _OEM modules_ from [Pycom](https://pycom.io/webshop#oem-products).
 
 ---
 

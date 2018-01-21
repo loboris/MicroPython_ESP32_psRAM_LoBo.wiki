@@ -224,3 +224,67 @@ drwxr-xr-x    1 boris    boris        1240 Jan 21 18:09 ..
 
 >>> 
 ```
+
+<br>
+
+### ssh.exec(url, user, password, key, port)
+
+Login to the server, ececute any command, wait and return the rusult.
+
+If the command is not in the server's PATH, `url` must contain the full path to the program on theremote server<br><br>
+The working directory after login is the user's home directory.
+
+```python
+>>> res = ssh.exec('loboris.eu/ls *.jpg', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+test1.jpg
+tiger.jpg
+
+>>> res = ssh.exec('loboris.eu/ls -l *.jpg', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+-rw-r--r-- 1 boris boris 97543 Kol 15 15:04 test1.jpg
+-r-xr-xr-x 1 boris boris 97543 Kol 16 18:20 tiger.jpg
+
+>>> res = ssh.exec('loboris.eu/uname -a', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+Linux loboris 3.16.0-37-generic #51~14.04.1-Ubuntu SMP Wed May 6 15:23:14 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
+
+>>> res = ssh.exec('loboris.eu/df', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+Filesystem     1K-blocks     Used Available Use% Mounted on
+udev             1013616       12   1013604   1% /dev
+tmpfs             204980      588    204392   1% /run
+/dev/vda1       51473020 26027264  22808036  54% /
+none                   4        0         4   0% /sys/fs/cgroup
+none                5120        0      5120   0% /run/lock
+none             1024896        0   1024896   0% /run/shm
+none              102400        0    102400   0% /run/user
+/dev/loop0      20480000  5040524  13520884  28% /.bdisk
+/dev/loop0      20480000  5040524  13520884  28% /home
+/dev/loop0      20480000  5040524  13520884  28% /Baze
+/dev/loop0      20480000  5040524  13520884  28% /Podaci
+/dev/loop0      20480000  5040524  13520884  28% /Backup
+/dev/loop0      20480000  5040524  13520884  28% /var/www
+
+>>> res = ssh.exec('loboris.eu/cat /var/www/ESP32/info.txt', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+================
+Welcome to ESP32
+================
+
+The ESP32 is a low cost, low power microcontroller
+with integrated Wi-Fi & dual-mode Bluetooth,
+which employs a dual-core
+Tensilica Xtensa LX6 microprocessor.
+
+ESP32 is created and developed by Espressif Systems,
+a Shanghai-based Chinese company,
+and is manufactured by TSMC using their 40 nm process.
+
+---------
+2017 LoBo
+---------
+
+>>> 
+```
+

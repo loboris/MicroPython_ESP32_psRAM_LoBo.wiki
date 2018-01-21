@@ -106,3 +106,65 @@ drwxr-xr-x    1 boris    boris        1222 Jan 18 23:52 boris
 drwxr-xr-x    1 ftpuser  ftpgroup       24 Apr 26  2017 ftpusers
 ```
 
+<br>
+
+### ssh.get(url, user, password, key, file, port)
+
+Download the file from remote ssh server.
+
+`file` argument is optional, if not used, the file will be downloaded into response buffer (and truncated to its size).<br>
+If used, the remote file will be downloaded to the `file` on MicroPython file system.
+
+```python
+>>> res = ssh.get('loboris.eu/var/www/ESP32/info.txt', 'usrname', None, key='id_rsa')
+>>> res[0]
+0
+>>> print(res[1])
+* DNS lookup succeeded. IP=82.196.4.208
+* Connected
+* SSH session created
+* SSH session established
+* Fingerprint (SHA256): [1880B86E21ECABD2C21DD039FA1C6FD01BEAE0C739CACB1DB32A8B51BAA1B553]
+* Authentication by public key succeed.
+* Received: 385 bytes in 0.0 sec (8.952 KB/s)
+
+>>> print(res[2])
+```
+```
+================
+Welcome to ESP32
+================
+
+The ESP32 is a low cost, low power microcontroller
+with integrated Wi-Fi & dual-mode Bluetooth,
+which employs a dual-core
+Tensilica Xtensa LX6 microprocessor.
+
+ESP32 is created and developed by Espressif Systems,
+a Shanghai-based Chinese company,
+and is manufactured by TSMC using their 40 nm process.
+
+---------
+2017 LoBo
+---------
+
+>>> 
+```
+
+```python
+>>> res = ssh.get('loboris.eu/var/www/ESP32/info.txt', 'boris', None, key='id_rsa', file='remote.txt')
+>>> print(res[1])
+* DNS lookup succeeded. IP=82.196.4.208
+* Connected
+* SSH session created
+* SSH session established
+* Fingerprint (SHA256): [1880B86E21ECABD2C21DD039FA1C6FD01BEAE0C739CACB1DB32A8B51BAA1B553]
+* Authentication by public key succeed.
+* Received: 385 bytes in 0.0 sec (7.673 KB/s)
+
+>>> os.listdir()
+['boot.py', 'main.py', 'id_rsa', 'id_rsa.pub', 'remote.txt']
+>>> os.stat('remote.txt')
+(33279, 0, 0, 0, 0, 0, 385, 0, 1516554118, 0)
+>>> 
+```

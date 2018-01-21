@@ -112,6 +112,7 @@ drwxr-xr-x    1 ftpuser  ftpgroup       24 Apr 26  2017 ftpusers
 
 Download the file from remote ssh server.
 
+`url` must contain the full path to the file on remore server to be downloaded<br><br>
 `file` argument is optional, if not used, the file will be downloaded into response buffer (and truncated to its size).<br>
 If used, the remote file will be downloaded to the `file` on MicroPython file system.
 

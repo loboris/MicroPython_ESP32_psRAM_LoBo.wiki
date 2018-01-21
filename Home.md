@@ -17,7 +17,7 @@ Currently, there are several modules & development boards which incorporates **4
 * **ESP-WROVER-KIT boards** from Espressif or [AnalogLamb](https://www.analoglamb.com/product/esp-wrover-kit-esp32-wrover-module/).
 * **Lolin32 Pro board** from [Wemos](https://wiki.wemos.cc/products:lolin32:lolin32_pro) - **recommended**.
 * **WiPy 3.0 board** from [Pycom](https://pycom.io/product/wipy-3/).
-* **ESP-WROVER** from Espressif or [ElecrtoDragon](http://www.electrodragon.com/product/esp32-wrover-v4-module-based-esp32/).
+* **ESP-WROVER** from Espressif or [ElectroDragon](http://www.electrodragon.com/product/esp32-wrover-v4-module-based-esp32/).
 * **ALB32-WROVER** (4 MB SPIRAM & 4/8/16 MB Flash) from [AnalogLamb](https://www.analoglamb.com/product/alb32-wrover-esp32-module-with-64mb-flash-and-32mb-psram/).
 * **S01**, **L01** and G01 OEM modules from [Pycom](https://pycom.io/webshop#oem-products).
 

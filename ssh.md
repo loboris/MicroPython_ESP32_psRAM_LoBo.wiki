@@ -160,7 +160,7 @@ and is manufactured by TSMC using their 40 nm process.
 ```
 
 ```python
->>> res = ssh.get('loboris.eu/var/www/ESP32/info.txt', 'boris', None, key='id_rsa', file='remote.txt')
+>>> res = ssh.get('loboris.eu/var/www/ESP32/info.txt', 'usrname', None, key='id_rsa', file='remote.txt')
 >>> print(res[1])
 * DNS lookup succeeded. IP=82.196.4.208
 * Connected

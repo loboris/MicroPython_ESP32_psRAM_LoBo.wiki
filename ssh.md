@@ -22,7 +22,7 @@ To use a public key authentication, you have to generate public/private key pair
 > **Note:**<br>
 > The module uses mbedTLS and more memory is required.<br>
 > If not using psRAM, you may need to lower the MicroPython heap (72 KB will usually be enough).<br>
-> You may  try to set `→ Component config → mbedTLS → TLS maximum message content length` to a lower value than default 16 kB, for example to 4 kB. It will usually work, but The TLS may fail if the server side does not support _TLS Maximum Fragment Length Negotiation Extension_.
+> You may  try to set<br>`→ Component config → mbedTLS → TLS maximum message content length`<br>to a lower value than default 16 kB, for example to 4 kB. It will usually work, but The TLS may fail if the server side does not support _TLS Maximum Fragment Length Negotiation Extension_.
 
 <br><br>
 

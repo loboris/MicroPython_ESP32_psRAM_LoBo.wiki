@@ -21,6 +21,7 @@
   * [[Timer|timer]]
 * [[Display module|display]]
 * [[Thread support|thread]]
+* [[SSH Module|ssh]]
 
 [home]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/Home
 [build]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/build
@@ -41,3 +42,4 @@
 [timer]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread
+[ssh]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/ssh

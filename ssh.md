@@ -112,7 +112,7 @@ drwxr-xr-x    1 ftpuser  ftpgroup       24 Apr 26  2017 ftpusers
 
 Download the file from remote ssh server.
 
-`url` must contain the full path to the file on remore server to be downloaded<br><br>
+`url` must contain the full path to the file on remote server to be downloaded<br><br>
 `file` argument is optional, if not used, the file will be downloaded into response buffer (and truncated to its size).<br>
 If used, the remote file will be downloaded to the `file` on MicroPython file system.
 
@@ -167,5 +167,53 @@ and is manufactured by TSMC using their 40 nm process.
 ['boot.py', 'main.py', 'id_rsa', 'id_rsa.pub', 'remote.txt']
 >>> os.stat('remote.txt')
 (33279, 0, 0, 0, 0, 0, 385, 0, 1516554118, 0)
+>>> 
+```
+
+<br>
+
+### ssh.put(url, user, password, key, file, port)
+
+Upload the file to remote ssh server.
+
+`url` must contain the full path to the file on remote server to which to upload the local file<br><br>
+`file` argument is mandatory, the file name on MicroPython file system to be uploaded.
+
+<br>
+
+### ssh.mkdir(url, user, password, key, port)
+
+Create the directory on remote server.
+
+`url` must contain the full path to the directory on remote server to be created<br><br>
+
+```python
+>>> res = ssh.llist('loboris.eu/home/boris/*.txt', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+
+>>> res = ssh.llist('loboris.eu/home/boris/esp32test', 'usrname', None, key='id_rsa')
+>>> print(res[1])
+* DNS lookup succeeded. IP=82.196.4.208
+* Connected
+* SSH session created
+* SSH session established
+* Fingerprint (SHA256): [1880B86E21ECABD2C21DD039FA1C6FD01BEAE0C739CACB1DB32A8B51BAA1B553]
+* Authentication by public key succeed.
+Unable to open dir with SFTP
+# !!! Directory not found on remote server
+
+>>> res = ssh.mkdir('loboris.eu/home/boris/esp32test', 'usrname', None, key='id_rsa')
+>>> res = ssh.llist('loboris.eu/home/boris/esp32test', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+drwxr-xr-x    1 boris    boris           0 Jan 21 18:09 .
+drwxr-xr-x    1 boris    boris        1240 Jan 21 18:09 ..
+
+>>> res = ssh.put('loboris.eu/home/boris/esp32test/main.py', 'usrname', None, key='id_rsa', file='main.py')
+>>> res = ssh.llist('loboris.eu/home/boris/esp32test', 'usrname', None, key='id_rsa')
+>>> print(res[2])
+drwxr-xr-x    1 boris    boris          32 Jan 21 18:12 .
+drwxr-xr-x    1 boris    boris        1240 Jan 21 18:09 ..
+-r-xr-xr-x    1 boris    boris        1880 Jan 21 18:12 main.py
+
 >>> 
 ```

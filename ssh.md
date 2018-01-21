@@ -44,7 +44,7 @@ All arguments are optional. All, except `ṗrint`, arguments are **kw* arguments
 | maxfsize | Default: 300000<br>Maximum download file size. If the requested file size is bigger, the whole file will be downloaded, but the file on filesystem will be truncated at that value. |
 | hdrlen | Default: 512 or 1024 if psRAM is used<br>The size of the header buffer. Header buffer is returned as the 2nd item in ssh operations result and contains the ssh operation messages |
 | bodylen | Default: 1024 or 4096 if psRAM is used<br>The size of  the body buffer. Body buffer is returned as 3rd item in ssh operations result and contains the response from the ssh server
-| trace | Enable individual **libssh2** trace messages.<br>The trace options can be combined (added or or-er)<br>The following constants can be used:<br>`ssh.TRACE_TRANS`, `ssh.TRACE_KEX`, `ssh.TRACE_AUTH`<br>`ssh.TRACE_CONN`, `ssh.TRACE_SCP`, `ssh.TRACE_SFTP`<br>`ssh.TRACE_ERROR`, `ssh.TRACE_PUBLICKEY`<br>`ssh.TRACE_NONE`, `ssh.TRACE_ALL` |
+| trace | Enable individual **libssh2** trace messages.<br>The trace options can be combined (added or or-ed)<br>The following constants can be used:<br>`ssh.TRACE_TRANS`, `ssh.TRACE_KEX`, `ssh.TRACE_AUTH`<br>`ssh.TRACE_CONN`, `ssh.TRACE_SCP`, `ssh.TRACE_SFTP`<br>`ssh.TRACE_ERROR`, `ssh.TRACE_PUBLICKEY`<br>`ssh.TRACE_NONE`, `ssh.TRACE_ALL` |
 ```python
 >>> import ssh
 >>> ssh.options()

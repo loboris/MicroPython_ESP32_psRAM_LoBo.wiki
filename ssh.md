@@ -186,6 +186,8 @@ Upload the file to remote ssh server.
 `url` must contain the full path to the file on remote server to which to upload the local file<br><br>
 `file` argument is mandatory, the file name on MicroPython file system to be uploaded.
 
+See the example below.
+
 <br>
 
 ### ssh.mkdir(url, user, password, key, port)
@@ -195,9 +197,6 @@ Create the directory on remote server.
 `url` must contain the full path to the directory on remote server to be created<br><br>
 
 ```python
->>> res = ssh.llist('loboris.eu/home/boris/*.txt', 'usrname', None, key='id_rsa')
->>> print(res[2])
-
 >>> res = ssh.llist('loboris.eu/home/boris/esp32test', 'usrname', None, key='id_rsa')
 >>> print(res[1])
 * DNS lookup succeeded. IP=82.196.4.208

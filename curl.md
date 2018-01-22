@@ -83,7 +83,7 @@ Curl Info (
 
 Send `GET` request to http/https server.
 
-`url` is the reference to the http resource<br>
+`url` is the reference to the http resource. It must start with `http://` or `https://`<br>
 It can contain the parameters to be passed to the server.
 
 `file` argument is optional, if not used, the file/request result will be downloaded into response buffer (and truncated to its size).<br>
@@ -195,7 +195,7 @@ LoBo test server, 2018/01/22 13:48:39
 
 Send `POST` request to http/https server.
 
-`url` is the reference to the http resource<br>
+`url` is the reference to the http resource. It must start with `http://` or `https://`<br>
 
 `params` is dictionary containing the data to be posted to the server.<br>
 The dictionary values can be integers, floats, strings or file names.
@@ -271,4 +271,172 @@ LoBo test server, 2018/01/22 14:21:57
 
 >>> 
 ```
+<br>
 
+### curl.ftp_list(url [, file])
+
+List files on FTP server
+
+`url` is the reference to the ftp resource. It must start with `ftp://`<br>
+
+`file` argument is optional, if not used, the list result will be saved into response buffer (and truncated to its size).<br>
+If used, the list will be saved to the `file` on MicroPython file system.<br>
+Special file name can be used: `simulate`. The list will be downloaded, but no actual saving to file will occur.
+
+The method returns tuple of 3 items: `(res_code, hdr, body)`<br>
+On succes `res_code` will have the value **0**, on fail the error code.
+
+```python
+>>> res=curl.ftp_list('ftp://loboris.eu','esp32','esp32user')
+>>> res[0]
+0
+>>> print(res[1])
+220 LoBo FTP Server
+500 AUTH not understood
+500 AUTH not understood
+331 Password required for esp32
+230 Anonymous access granted, restrictions apply
+257 "/" is the current directory
+227 Entering Passive Mode (82,196,4,208,192,20).
+200 Type set to A
+150 Opening ASCII mode data connection for file list
+226 Transfer complete
+221 Goodbye.
+
+>>> print(res[2])
+```
+```
+-rw-r--r--   1 esp32    esp32group  2427146 May  1  2017 big.jpg
+-rw-r--r--   1 esp32    esp32group  2427146 May  2  2017 bigimg.jpg
+-rw-r--r--   1 esp32    esp32group    97543 Sep 26 17:59 bmp.bmp
+-rw-r--r--   1 esp32    esp32group    23278 May 10  2017 door.php
+-rw-r--r--   1 root     root          609 May  5  2017 ftptest.txt
+-rw-r--r--   1 esp32    esp32group    97543 Sep 26 18:11 moujib.jpg
+-rw-r--r--   1 esp32    esp32group    97543 Jan 13 22:57 put_test.jpg
+-rw-r--r--   1 esp32    esp32group     4092 Jan  2 08:58 put_test.txt
+-rw-r--r--   1 esp32    esp32group    97543 Sep 23 17:47 put_test1.jpg
+-rw-r--r--   1 esp32    esp32group    97543 Sep 26 17:09 put_test2 .jpg
+-rw-r--r--   1 esp32    esp32group    97543 Sep 25 10:13 put_test2.jpg
+-rw-r--r--   1 esp32    esp32group    97543 Sep 26 17:13 put_test3.jpg
+-rw-r--r--   1 esp32    esp32group    97543 Sep 26 17:20 put_test6.jpg
+drwxr-xr-x   1 esp32    esp32group        0 Apr 26  2017 test
+-rw-r--r--   1 esp32    esp32group      583 May  1  2017 test.txt
+-rw-r--r--   1 esp32    esp32group   230456 Apr 30  2017 tiger.bmp
+-rw-r--r--   1 esp32    esp32group    97543 Jan 30  2017 tiger240.jpg
+
+>>> 
+```
+<br>
+
+### curl.ftp_get(url [, file])
+
+Download the file from FTP server
+
+`url` is the reference to the ftp resource. It must start with `ftp://`<br>
+The remote file name to download must be at the end of `url`.
+
+`file` argument is optional, if not used, the file content will be saved into response buffer (and truncated to its size).<br>
+If used, the file will be saved to the `file` on MicroPython file system.<br>
+Special file name can be used: `simulate`. The file will be downloaded, but no actual saving to file will occur.
+
+The method returns tuple of 3 items: `(res_code, hdr, body)`<br>
+On succes `res_code` will have the value **0**, on fail the error code.
+
+```python
+>>> res=curl.ftp_get('ftp://loboris.eu/ftptest.txt','esp32','esp32user')
+>>> print(res[1])
+220 LoBo FTP Server
+500 AUTH not understood
+500 AUTH not understood
+331 Password required for esp32
+230 Anonymous access granted, restrictions apply
+257 "/" is the current directory
+227 Entering Passive Mode (82,196,4,208,192,10).
+200 Type set to I
+213 609
+150 Opening BINARY mode data connection for ftptest.txt (609 bytes)
+226 Transfer complete
+221 Goodbye.
+
+>>> print(res[2])
+=== Do you speak Latin ?
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Nam rhoncus odio id venenatis volutpat.
+Vestibulum dapibus bibendum ullamcorper.
+Maecenas finibus elit augue, vel condimentum odio maximus nec.
+In hac habitasse platea dictumst.
+Vestibulum vel dolor et turpis rutrum finibus ac at nulla.
+Vivamus nec neque ac elit blandit pretium vitae maximus ipsum.
+Quisque sodales magna vel erat auctor, sed pellentesque nisi rhoncus.
+Donec vehicula maximus pretium.
+Aliquam eu tincidunt lorem.
+Ut placerat, sem eu pharetra mattis, ante lacus fringilla diam, a consequat quam eros eget erat.
+
+>>> 
+>>> 
+>>> os.listdir()
+['boot.py']
+>>> res=curl.ftp_get('ftp://loboris.eu/ftptest.txt','esp32','esp32user', 'ftptest.txt')
+>>> res[0]
+0
+>>> os.listdir()
+['boot.py', 'ftptest.txt']
+>>> 
+
+```
+<br>
+
+### curl.ftp_put(url, file)
+
+Upload the file to FTP server
+
+`url` is the reference to the ftp resource. It must start with `ftp://`<br>
+The remote file name must be at the end of `url`.
+
+`file` argument is mandatory, the file `file` on MicroPython file system wil be uploaded to the server.<br>
+Special file name can be used: `simulate` in which case the simulated file upload will be performed.
+
+The method returns tuple of 3 items: `(res_code, hdr, body)`<br>
+On succes `res_code` will have the value **0**, on fail the error code.
+
+```python
+>>> res=curl.ftp_list('ftp://loboris.eu/test/','esp32','esp32user')
+>>> print(res[1])
+220 LoBo FTP Server
+500 AUTH not understood
+500 AUTH not understood
+331 Password required for esp32
+230 Anonymous access granted, restrictions apply
+257 "/" is the current directory
+250 CWD command successful
+227 Entering Passive Mode (82,196,4,208,192,19).
+200 Type set to A
+150 Opening ASCII mode data connection for file list
+226 Transfer complete
+221 Goodbye.
+
+>>> print(res[2])
+
+>>> res=curl.ftp_put('ftp://loboris.eu/test/uploaded_boot.py','esp32','esp32user', 'boot.py')
+>>> print(res[1])
+220 LoBo FTP Server
+500 AUTH not understood
+500 AUTH not understood
+331 Password required for esp32
+230 Anonymous access granted, restrictions apply
+257 "/" is the current directory
+250 CWD command successful
+227 Entering Passive Mode (82,196,4,208,191,254).
+200 Type set to I
+150 Opening BINARY mode data connection for uploaded_boot.py
+226 Transfer complete
+221 Goodbye.
+
+>>> print(res[2])
+Uploaded file /_#!#_spiffs/boot.py, size=113
+>>> res=curl.ftp_list('ftp://loboris.eu/test/','esp32','esp32user')
+>>> print(res[2])
+-rw-r--r--   1 esp32    esp32group      113 Jan 22 15:10 uploaded_boot.py
+
+>>> 
+```

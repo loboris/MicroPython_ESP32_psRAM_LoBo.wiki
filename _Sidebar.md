@@ -8,6 +8,7 @@
 * [[Building on Windows|winsetup]]
 * [[Partition layut & OTA Update|ota]]
 * [[File systems|filesystems]]
+#### Downloads
 * [[Prebuilt firmwares|firmwares]]
 #### Modules
 * [[Network module|network]]

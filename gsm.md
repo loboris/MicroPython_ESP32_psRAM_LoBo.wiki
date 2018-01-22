@@ -176,7 +176,7 @@ Arguments:
 | printable | remove all non printable characters from the response, default: False |
 
 
-```
+```python
 >>> import gsm
 >>> gsm.start(tx=27, rx=21, apn='internet.ht.hr')
 D (54121) intr_alloc: Connected src 35 to int 13 (cpu 0)

@@ -50,6 +50,7 @@ Currently, there are several modules & development boards which incorporates **4
 * **spi** module uses ESP32 hardware spi driver
 * **adc** module improved, new functions added
 * **pwm** module, ESP32 hardware based
+* **timer** module improved, new timer types and features
 * **curl** module added, many client protocols including FTP and eMAIL
 * **ssh** module added with sftp/scp support and _exec_ function to execute program on server
 * **display** module added with full support for spi TFT displays

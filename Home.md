@@ -49,15 +49,16 @@ Currently, there are several modules & development boards which incorporates **4
 * **i2c** module uses ESP32 hardware i2c driver
 * **spi** module uses ESP32 hardware spi driver
 * **adc** module improved, new functions added
+* **pwm** module, ESP32 hardware based
 * **curl** module added, many client protocols including FTP and eMAIL
-* **ssh** module added with sftp support
+* **ssh** module added with sftp/scp support and _exec_ function to execute program on server
 * **display** module added with full support for spi TFT displays
 * **mqtt** module added, implemented in C, runs in separate task
 * **mDNS** module added, implemented in C, runs in separate task
 * **telnet** module added, connect to **REPL via WiFi** using telnet protocol
 * **ftp** server module added, runs as separate ESP32 task
 * **GSM/PPPoS** support, connect to the Internet via GSM module
-* **OTA Update** supported
+* **OTA Update** supported, various partitions layouts
 * **Eclipse** project files included. To include it into Eclipse goto File->Import->Existing Projects into Workspace->Select root directory->[select *MicroPython_BUILD* directory]->Finish. **Rebuild index**.
 
 ---

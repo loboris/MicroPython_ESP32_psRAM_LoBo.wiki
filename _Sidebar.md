@@ -3,11 +3,13 @@
 # Content
 
 * [[Home|home]]
+#### Building
 * [[Building MicroPython firmware|build]]
 * [[Building on Windows|winsetup]]
-* [[Prebuilt firmwares|firmwares]]
 * [[Partition layut & OTA Update|ota]]
 * [[File systems|filesystems]]
+* [[Prebuilt firmwares|firmwares]]
+#### Modules
 * [[Network module|network]]
   * [[FTP Server|ftpserver]]
   * [[Telnet Server|telnetserver]]

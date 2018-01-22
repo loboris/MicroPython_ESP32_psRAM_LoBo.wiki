@@ -30,7 +30,7 @@ Some [TFT examples](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree
 
 Before using the display, the **display** module must be imported and the instance of the TFT class has to be created:
 
-```
+```python
 import display
 tft = display.TFT()
 ```

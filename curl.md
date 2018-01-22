@@ -440,3 +440,84 @@ Uploaded file /_#!#_spiffs/boot.py, size=113
 
 >>> 
 ```
+<br>
+
+### curl.sendmail(user, password, to, subject, msg [, cc, attach, server, port, protocol])
+
+Send the email.<br>
+Arguments `cc`, `attach`, `server`, `port` and `protocol` are optional. They are **kw** arguments and must be entered in `arg=value` format.
+
+| Arg | Description |
+| - | - |
+| user | user name to login to SMTP server |
+| password | user's password |
+| to | the recipient's email address.<br>String argument can be entered to send to the single recipient.<br>Tuple of strings can be entered to send to multiple recipients. |
+| subject | String argument, the email _subject_ |
+| msg | String argument, the email _body_ |
+| cc | Optional; the _CC_ recipient's email address.<br>String argument can be entered to send to the single _CC_ recipient.<br>Tuple of strings can be entered to send to multiple __CC__ recipients. |
+| attach | Optional; name(s) of the file(s) to be attached to the email.<br>String argument can be entered to attach single file.<br>Tuple of file names can be entered to attach multiple files. |
+| server | Optional; Default: `smtp.gmail.com`, SMTP server domain name or IP address.
+| port | Optional; Default: `465`, SMTP server port.
+| protocol | Optional; Default: `SMTPS`, use secure or unsecure protocol<br>Constants `curl.MMTP` or `curl.MMTP` can be used |
+
+Returns `True` on success, `False` on error.
+
+```python
+>>> curl.options(verbose=True)
+Curl options(
+  Verbose: True, Progress: 0, Timeout: 60, Max fsize: 300000, Header len: 1024, Body len: 4096, Decode content: True
+)
+>>> curl.sendmail('myusername', 'mypassword', 'loboris@gmail.com', 'Test email', 'Hi from MicriPython, boot.py attached', attach='boot.py')
+* Rebuilt URL to: smtps://smtp.gmail.com:465/
+* timeout on name lookup is not supported
+*   Trying 108.177.15.108...
+* TCP_NODELAY set
+* Connected to smtp.gmail.com (108.177.15.108) port 465 (#0)
+* Error reading ca cert file /certs/ca-certificates.crt - mbedTLS: (-0x3E00) PK - Read/write of file failed
+* mbedTLS: Connecting to smtp.gmail.com:465
+* mbedTLS: Set min SSL version to TLS 1.0
+* mbedTLS: Handshake complete, cipher is TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256
+* Dumping cert info:
+* cert. version     : 3
+* serial number     : 63:62:47:2E:54:18:FE:13
+* issuer name       : C=US, O=Google Trust Services, CN=Google Internet Authority G3
+* subject name      : C=US, ST=California, L=Mountain View, O=Google Inc, CN=smtp.gmail.com
+* issued  on        : 2018-01-10 10:28:39
+* expires on        : 2018-04-04 09:41:00
+* signed using      : RSA with SHA-256
+* RSA key size      : 2048 bits
+* basic constraints : CA=false
+* subject alt name  : smtp.gmail.com
+* ext key usage     : TLS Web Server Authentication
+
+* SSL connected
+< 220 smtp.gmail.com ESMTP g64sm5972562wmf.20 - gsmtp
+> EHLO localhost
+< 250-smtp.gmail.com at your service, [94.253.205.23]
+< 250-SIZE 35882577
+< 250-8BITMIME
+< 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+< 250-ENHANCEDSTATUSCODES
+< 250-PIPELINING
+< 250-CHUNKING
+< 250 SMTPUTF8
+> AUTH LOGIN
+< 334 VXNlcm5hbWU6
+> bG9ib3Jpc0BnbWFpbC5jb20=
+< 334 UGFzc3dvcmQ6
+> MTQxMkxvQm85NTYzMzAwMDk=
+< 235 2.7.0 Accepted
+> MAIL FROM:<loboris@gmail.com>
+< 250 2.1.0 OK g64sm5972562wmf.20 - gsmtp
+> RCPT TO:<loboris@gmail.com>
+< 250 2.1.5 OK g64sm5972562wmf.20 - gsmtp
+> DATA
+< 354  Go ahead g64sm5972562wmf.20 - gsmtp
+< 250 2.0.0 OK 1516632622 g64sm5972562wmf.20 - gsmtp
+> QUIT
+< 221 2.0.0 closing connection g64sm5972562wmf.20 - gsmtp
+* Closing connection 0
+
+True
+>>> 
+```

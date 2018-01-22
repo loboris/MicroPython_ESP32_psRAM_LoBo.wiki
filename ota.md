@@ -90,7 +90,7 @@ Arguments (all **kw**):
 | md5          | optional; default: False; use **md5** file to validate the update.<br>The md5 file name must be the same as update file name + **.md5** extension. |
 | forceFactory | optional; default: False; force update of the **Factory** partition<br>Only possible if 3-partitions layout is used. |
 
-```
+```python
 >>> import ota
 >>> ota.start(server="loboris.eu", port=80, file="/ESP32/MicroPython.bin", md5=True)
 I (141279) OTA_UPDATE: Starting OTA update from 'MicroPython' to 'MicroPython_1' partition
@@ -124,7 +124,7 @@ Arguments:
 | restart      | optional; default: False; restart the system after successful update |
 | forceFactory | optional; default: False; force update of the **Factory** partition<br>Only possible if 3-partitions layout is used. |
 
-```
+```python
 >>> import ota
 >>> ota.fromfile('MicroPython.bin', restart=True)
 I (236099) OTA_UPDATE: Starting OTA update from 'MicroPython_1' to 'MicroPython_2' partition
@@ -160,7 +160,7 @@ The partition name must be given as argument (`"MicroPython"`, `"MicroPython_1"`
 `"MicroPython"` is the name of the **factory** partition and can be used only with 3-partition layout.<br>
 If the selected partition does not contain valid application (MicroPython firmware), `ota.set_bootpart()` will fail.
 
-```
+```python
 >>> import ota, machine
 >>> ota.set_bootpart('MicroPython')
 W (727602) OTA_UPDATE: On next reboot the system will be started from 'MicroPython' partition

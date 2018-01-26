@@ -185,13 +185,13 @@ def th_func(arg):
         ntf = _thread.getnotification()
         if ntf:
             # some notification received
-            if ntf == _thread.EXIT
+            if ntf == _thread.EXIT:
                 # -------------------------------------------------
                 # Return from thread function terminates the thread
                 # -------------------------------------------------
                 #print("TH_FUNC: terminated")
                 return
-            elif ntf == _thread.SUSPEND
+            elif ntf == _thread.SUSPEND:
                 # -------------------------------------------------------------------
                 # The thread can be suspended using _thread.suspend(th_id) function,
                 # but sometimes it is more convenient to implement the "soft" suspend

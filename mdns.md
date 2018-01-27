@@ -18,80 +18,103 @@ while not sta_if.isconnected():
         break
 
 if sta_if.isconnected():
-    mdns = network.mDNS(sta_if)
-    _ = mdns.start("mPy","MicroPython with mDNS")
-    _ = mdns.addService('_ftp', '_tcp', 21, "MicroPython", ("board=ESP32", "service=mPy FTP File transfer", "passive=True"))
-    _ = mdns.addService('_telnet', '_tcp', 23, "MicroPython", ("board=ESP32", "service=mPy Telnet REPL"))
-    _ = mdns.addService('_http', '_tcp', 80, "MicroPython", ("board=ESP32", "service=mPy Web server"))
-
+    mdns = network.mDNS()
+    _ = mdns.addService('_ftp', '_tcp', 21, "MicroPython", {"board": "ESP32", "service": "mPy FTP File transfer", "passive": "True"})
+    _ = mdns.addService('_telnet', '_tcp', 23, "MicroPython", {"board": "ESP32", "service": "mPy Telnet REPL"})
+    _ = mdns.addService('_http', '_tcp', 80, "MicroPython", {"board": "ESP32", "service": "mPy Web server"))
 ```
 
 ## Create mDNS instance
 
-### mdns = network.mDNS(wifi_if)
+### `mdns = network.mDNS()`
 
-*wifi_if* is the network.WLAN object (network.STA_IF or network.AP_IF)
-
+<br>
 
 ## Methods
 
-### start(name, instance)
+<br>
 
-**name** string, server host name<br>
-**instance** string, mDNS instance description<br>
+### `mdns.start(name, instance)`
+
+**`name`** string, server host name<br>
+**`instance`** string, mDNS instance description<br>
 
 Returns True on success, False on fail.
 
 After the mdns is started, the MicroPython host will be visible in local network as **name.local**
 
+<br>
 
-### stop()
+### `mdns.stop()`
 
 stop the mdns server, free the resources
 
 Returns True on success, False on fail.
 
+<br>
 
-### addService(service, protocol, port, instance, txdata)
+### `mdns.addService(service, protocol, port, instance, txdata)`
 
 Add service to mdns server.
 
-**service** string, service type, use names like '_http', '_ftp', _telnet', '_mytcp'<br>
-**protocol** string, protocol type, '_tcp' or '_udp'<br>
-**port** integer, the port on which the service runs<br>
-**instance** string, service instance name<br>
-**txdata** *optional*, string or tuple of strings (max 8 items), describe the service characteristics
+**`service`** string, service type, use names like '_http', '_ftp', _telnet', '_mytcp'<br>
+**`protocol`** string, protocol type, `_tcp` or `_udp`<br>
+**`port`** integer, the port on which the service runs<br>
+**`instance`** string, service instance name<br>
+**`txdata`** *optional*, distionary (max 8 items), describe the service characteristics
 
 Returns True on success, False on fail.
 
+<br>
 
-### removeService(service, protocol, port, instance, txdata)
+### `mdns.removeService(service, protocol, port, instance, txdata)`
 
 Remove the previously added service from mdns server.
 
-**service** string, service type<br>
-**protocol** string, protocol type<br>
+**`service`** string, service type<br>
+**`protocol`** string, protocol type<br>
 
 Returns True on success, False on fail.
 
+<br>
 
-### queryHost(hostname)
+### `mdns.queryHost(hostname [,timeout])`
 
 Query the IP address of the LAN host **hostname**.
 
-**hostname** string, host name to query
+**`hostname`** string, host name to query.<br>
+**`timeout`**  optional; default=2000; timeout for host query in ms.
 
-Returns list of tuples containing IPv4 and IPv6 addresses as strings.
+Returns IPv4 addresse as strings.
 
+```python
+>>> mdns.queryHost('ubuntumate')
+'192.168.0.63'
+```
 
-### queryService(servise, protocol)
+<br>
+
+### `mdns.queryService(servise, protocol [,timeout])`
 
 Query the service info from hosts on LAN.
 
-**service** string, service type<br>
-**protocol** string, protocol type<br>
+**`service`** string, service type<br>
+**`protocol`** string, protocol type<br>
+**`timeout`**  optional; default=2000; timeout for host query in ms.
 
-Returns list of tuples containing services information:
+Returns list of items containing services information.<br>
+Each service information item is a tuple with the following items:
 
-`(hostname, instance, IPv4_string, IPv6_string, port, txdata)`
+1. **`interface_type`** 'STA', 'AP' or 'ETH'
+1. **`protocol_type`** 'V4' or 'V6'
+1. **`instance_name`** string or `None`
+1. **`host_name`** string or `None`
+1. **`port`** integer or `None`
+1. **`ip_addr`** list of IP addresses or `None`
+1. **`tx_record`** dictionary of TX record items  or `None`
 
+```python
+>>> mdns.queryService('_smb', '_tcp')
+[('STA', 'V4', 'UBUNTUMATE', 'UbuntuMate.local', 445, ['192.168.0.63', '254.128.0.0'], None)]
+>>> 
+```

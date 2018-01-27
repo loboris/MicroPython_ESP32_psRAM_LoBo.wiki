@@ -28,5 +28,47 @@ The 1-wire devices can be connected in two power modes:
 
 ## Create the Onewire instance object
 
-`ow = machine.Onewire(pin)`
+### `ow = machine.Onewire(pin)`
+
+The new 1-wire bus is created on ESP32 gpio `pin`.<br>
+The bus is scanned for attached devices.
+
+```python
+>>> import machine
+>>> 
+>>> ow = machine.Onewire(25)
+>>> ow
+Onewire(Pin=25, RMTChannels=7&6, Devices=2, Used=0)
+```
+<br>
+
+## Methods
+
+### `ow.scan([asnum])`
+
+Scan 1-wire bus for attached devices.
+
+Returns the tuple of detected devices ROM codes.
+
+Optional `asnum` argument defines the format of the rom code returned.<br>
+If `False` (default), the rom code is returned as hex string.<br>
+If `True`, the rom code is returned as tuple: `(family_code, serial_number, crc)`
+
+```python
+>>> ow.scan()
+('6e000000c86a8e28', '02000000c82a8928')
+>>> ow.scan(True)
+((40, 13134478, 110), (40, 13118089, 2))
+```
+<br>
+
+### `ow.rom_code(dev)`
+
+Return the ROM code of the device `dev` as hex string.
+
+```python
+>>> ow.rom_code(0)
+'6e000000c86a8e28'
+```
+
 

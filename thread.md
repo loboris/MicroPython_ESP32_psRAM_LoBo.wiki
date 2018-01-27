@@ -1,23 +1,19 @@
 # **_thread** Module
 
-Python functions can be run in thread.<br>
+**Python functions can run in a thread.**<br>
+
 It means the function execution runs in a ESP32 FreeRTOS task separate from the main MicroPython thread and apears as running in *background*.
 
 ## Features
 
 * Maximum number of threads that can be started is defined via **menuconfig**. As each thread needs some memory (for stack), creating large amount of threads can couse *stack overflow*.
 * The thread function can be any object of type **function** (defined with **def**) or **bound_method** (defined as class method).<br>The function can accept arguments, both positional and kw, which must be matched in `_thread.start_new_thread`
-* Thread function is usualy defined as infinite loop. See the _thread function template_ for more details.
+* Thread function is usualy defined as infinite loop. See the **thread function template** for more details.
 * Threads can be **created**, **suspended** (paused), **resumed** and **stopped**.
-* Threads can **comunicate** with each other or the main thread (repl) using **notifications** and **messages**.
-* Thread **terminates** when the thread function is finished, the **return** is executed or on exception in the thread function.
-* If the thread function runs periodically, it is recomended to use `utime.sleep`, `utime.sleep_ms` or `_thread.wait` functions. While those function are executed, **no** CPU or MicroPython **resources are used**, the waiting is handled on FreeRTOS level.
-<br><br>
-
-## Thread synchronization and locking
-
-Multiple running threads 
-
+* Threads can **comunicate** with each other or the main thread (REPL) using **notifications** and **messages**.<br>The **notifications** can also be used for inter-thread **synchronization**.
+* Threads can be **locked**/**unlocked** to enable safe access the **shared resources** or to enable the execution of part of the code with **maximum performance**
+* Thread **terminates** when the thread function is finished, the **return** is executed in the thread function or on **exception** in the thread function.
+* If the thread function runs periodically, it is recomended to use `utime.sleep`, `utime.sleep_ms` or `_thread.wait` functions.<br>While those function are executed, **no** CPU or MicroPython **resources are used**, the waiting is handled on FreeRTOS level.
 <br><br>
 
 ## Methods
@@ -145,6 +141,22 @@ Send message to the thread with id **`th_id`**.<br>
 <br><br>
 
 
+### `_thread.lock()`
+
+**Lock** the thread execution to the calling thread.<br>
+**Must always be executed in combination with `_thread.unlock()`**.
+
+During the execution of code between `_thread.lock()` and `_thread.unlock()`, all other threads **will not execute**.<br>
+That way, the maximum performance can be achieved for some limited time.<br>
+Running the code between `_thread.lock()` and `_thread.unlock()` can also be used when accessing some **shared resources**, e.g. the **global variables**.
+<br><br>
+
+### `_thread.unlock()`
+
+**UnLock** the thread after **`_thread.lock()`** and allow other threads to execute.<br>
+**`_thread.lock()` and `_thread.unlock()` must always be used in pairs.**
+<br><br>
+
 ### `_thread.replAcceptMsg([flag])`
 
 Returns **`True`** if the main thread (REPL) is allowed to accept messages.<br>
@@ -166,6 +178,16 @@ Terminated: **`_thread.TERMINATED`** (-1)
 Print the status of all created threads.<br>
 If the optional **`print`** argument is set to `False`, returns the tuple with created threads information:<br>
 (**`th_id`**, **`type`**, **`name`**, **`state`**, **`stack_size`**, **`max_stack_used`**)
+
+```python
+>>> _thread.list()                                                                                                                          
+ID=1073586276, Name: THRD#2, State: waiting, Stack=4096, MaxUsed=948, Type: PYTHON                                                          
+ID=1073581228, Name: THRD#1, State: waiting, Stack=4096, MaxUsed=956, Type: PYTHON                                                          
+ID=1073447944, Name: MainThread, State: running, Stack=20480, MaxUsed=2616, Type: MAIN                                                      
+>>> _thread.list(False)                                                                                                                     
+((1073586276, 2, 'THRD#2', 2, 4096, 948), (1073581228, 2, 'THRD#1', 2, 4096, 956), (1073447944, 1, 'MainThread', 0, 20480, 2616))           
+>>> 
+```
 <br><br>
 
 ## Constants

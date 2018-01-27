@@ -1,7 +1,28 @@
 # Building **MicroPython** for ESP32
 
 <br>
-Clone the MicroPython repository
+
+## Install Prerequisites
+To compile with ESP-IDF you need to get the following packages:
+
+**CentOS 7:**<br>
+`sudo yum install git wget make ncurses-devel flex bison gperf python pyserial`
+
+**Ubuntu and Debian**:<br>
+`sudo apt-get install git wget make libncurses-dev flex bison gperf python python-serial`<br>
+
+**Arch:**<br>
+`sudo pacman -S --needed gcc git make ncurses flex bison gperf python2-pyserial`
+
+**Mac OS**:<br>
+`sudo easy_install pip`<br>
+`sudo pip install pyserial`
+
+<br>
+
+***
+
+## Clone the MicroPython repository
 
 ```
 git clone https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo.git

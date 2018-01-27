@@ -19,15 +19,10 @@ This class includes full support for Onewire devices using the ESP32 **RMT** per
 
 The 1-wire devices can be connected in two power modes:
 * **Normal power**, +3.3V is connected to the device's Vdd pin<br>![Normal Power](images/DS18B20_normal_power.jpg)
-* **Parasite power**, device's Vdd pin is connected to the GND pin, the needed power is supplied by the data pin
+* **Parasite power**, device's Vdd pin is connected to the GND pin, the needed power is supplied by the data pin<br>![Parasite power](images/DS18B20_parasite_power.jpg)
 * The used Power mode is detected automatically by the driver
 * All devices connected to the same 1-wire bus must operate in the same mode
 
-**Normal power mode connection:**<br>
-![Normal Power](images/DS18B20_normal_power.jpg)
-
-**Parasite power mode connection:**<br>
-![Parasite power](images/DS18B20_parasite_power.jpg)
 
 ---
 

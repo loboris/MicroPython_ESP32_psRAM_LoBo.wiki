@@ -99,13 +99,14 @@ Returns IPv4 addresse as strings.
 
 <br>
 
-### `mdns.queryService(servise, protocol [,timeout])`
+### `mdns.queryService(service, protocol [,timeout] [,maxres])`
 
 Query the service info from hosts on LAN.
 
 **`service`** string, service type<br>
 **`protocol`** string, protocol type<br>
-**`timeout`**  optional; default=2000; timeout for host query in ms.
+**`timeout`**  optional; default=2000; timeout for host query in ms.<br>
+**`maxres`**  optional; default=8; maximal number of results to return.
 
 Returns list of items containing services information.<br>
 Each service information item is a tuple with the following items:

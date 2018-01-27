@@ -77,7 +77,8 @@ When a **notification** is received, the function continues the execution and ch
   * **`3`** & **`4`** execute 100000 float multiplications and measure the execution time
   * for commands **`2`** & **`4`** **lock** the thread (prevent other threads from running) while executing the command loop
 
-<br>
+***
+
 Start the threads and list the the running threads:
 
 ```python
@@ -89,16 +90,71 @@ ID=1073586276, Name: THRD#2, State: waiting, Stack=4096, MaxUsed=948, Type: PYTH
 ID=1073581228, Name: THRD#1, State: waiting, Stack=4096, MaxUsed=956, Type: PYTHON                                                          
 ID=1073447944, Name: MainThread, State: running, Stack=20480, MaxUsed=2616, Type: MAIN                                                      
 ```
-
-Request single thread to run the addition test
+***
+Request single thread to run the addition test:
 
 ```python
 _thread.notify(th1, 1)
+True                                                                                                                                        
 #wait some time
 time.sleep_ms(1000)
 #request the result
 _thread.notify(th1, 7)
 True                                                                                                                                        
-True                                                                                                                                        
 >>> [THRD#1] Elapsed: 334714 us (3.347 us inst time) , start: 92310422, end: 92645235                                                       
+```
+The execution time was ~33.5 ms.
+***
+Now, request both thread to run the addition test, both thread will run simultaneously:<br>
+(Using `0` as thread ID argument in `_thread.notify()` will send the notification to **all** running threads.
+)
+
+```python
+>>> _thread.notify(0, 1)
+True                                                                                                                                        
+#wait some time
+time.sleep_ms(1000)
+#request the result
+_thread.notify(0, 7)
+True                                                                                                                                        
+>>>
+[THRD#2] Elapsed: 685324 us (6.853 us inst time) , start: 2970786146, end: 2971471567                                                   
+[THRD#1] Elapsed: 683008 us (6.830 us inst time) , start: 2970786357, end: 2971469397                                                       
+```
+As expected, the elapsed time is approximately double than for a single thread (~68.4 ms) and both threads started the command at approximately the same time.
+***
+Now, request both thread to run the addition test, but request that the thread **locks** during the calculation loop:
+```python
+>>> _thread.notify(0, 2)
+True                                                                                                                                        
+#wait some time
+time.sleep_ms(1000)
+#request the result
+_thread.notify(0, 7)
+True                                                                                                                                        
+>>>
+>>>
+[THRD#2] Elapsed: 284342 us (2.843 us inst time) , start: 3737026856, end: 3737311298                                                   
+[THRD#1] Elapsed: 284279 us (2.843 us inst time) , start: 3737311489, end: 3737595798                                                       
+```
+We can see that the total execution time and calculation time are somewhat lower (~56.9 / ~28.4 ms) than with both thread running simultaneously due to fact that the main thread was blocked during the calculation loop in both threads.<br>
+Note that the **th2** has started first, blocked during the calculation, then **th1** started when **th2** unblocked.
+***
+The similar tests can be run with float multiplication:
+```python
+>>> _thread.notify(0, 4)                                                                                                                    
+True                                                                                                                                        
+>>> _thread.notify(0, 7)                                                                                                                    
+True                                                                                                                                        
+>>>
+[THRD#2] Elapsed: 574453 us (5.745 us inst time) , start: 4390469846, end: 4391044408                                                   
+[THRD#1] Elapsed: 641261 us (6.413 us inst time) , start: 4391044554, end: 4391685956                                                       
+                                                                                                                                            
+>>> _thread.notify(0, 3)                                                                                                                    
+True                                                                                                                                        
+>>> _thread.notify(0, 7)                                                                                                                    
+True                                                                                                                                        
+>>>
+[THRD#2] Elapsed: 1348498 us (13.485 us inst time) , start: 4420614908, end: 4421963510                                                 
+[THRD#1] Elapsed: 1317523 us (13.175 us inst time) , start: 4420615437, end: 4421933080                                                     
 ```

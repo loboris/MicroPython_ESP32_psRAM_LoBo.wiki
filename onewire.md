@@ -26,7 +26,7 @@ The 1-wire devices can be connected in two power modes:
 **Normal power mode connection:**<br>
 ![Normal Power](images/DS18B20_normal_power.jpg)
 
-Parasite power mode connection:
+**Parasite power mode connection:**<br>
 ![Parasite power](images/DS18B20_parasite_power.jpg)
 
 ---

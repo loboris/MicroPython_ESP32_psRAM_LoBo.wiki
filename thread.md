@@ -11,23 +11,29 @@ It means the function execution runs in a ESP32 FreeRTOS task separate from the 
 * Threads can be **created**, **suspended** (paused), **resumed** and **stopped**.
 * Threads can **comunicate** with each other or the main thread (repl) using **notifications** and **messages**.
 * Thread **terminates** when the thread function is finished, the **return** is executed or on exception in the thread function.
-* If the thread function runs periodically, it is recomended to use `utime.sleep`, `utime.sleep__ms` or `_thread.wait` functions. While those function are executed, **no** CPU or MicroPython **resources are used**, the waiting is handled on FreeRTOS level.
+* If the thread function runs periodically, it is recomended to use `utime.sleep`, `utime.sleep_ms` or `_thread.wait` functions. While those function are executed, **no** CPU or MicroPython **resources are used**, the waiting is handled on FreeRTOS level.
+<br><br>
+
+## Thread synchronization and locking
+
+Multiple running threads 
+
 <br><br>
 
 ## Methods
 <br>
 
-### _thread.start_new_thread("th_name", th_func, args[, kwargs])
+### `_thread.start_new_thread(th_name, th_func, args [, kwargs])`
 
 Start a new thread and return its identifier.<br>
 The returned thread ID is used with most methods to access the created thread.<br>
 
 | Argument  | Description |
 | - | - |
-| th_name | string, used to describe the thread |
-| th_func | MicroPython object of type **function** (defined with **def**) or **bound_method** (defined as class method).<br>This is the main thread function which usualy runs  in infinite loop. See the _thread function template_ for more details. |
-| args | the thread positional arguments given as tuple of objects.<br>If the thread function requires no arguments, an empty tuple must be given - **()**<br> |
-| kwargs | **optional**; if used, must be given as dictionary of keyword arguments |
+| **`th_name`** | string, used to describe the thread |
+| **`th_func`** | MicroPython object of type **function** (defined with **def**) or **bound_method** (defined as class method).<br>This is the main thread function which usualy runs  in infinite loop. See the _thread function template_ for more details. |
+| **`args`** | the thread positional arguments given as tuple of objects.<br>If the thread function requires no arguments, an empty tuple must be given - **()**<br> |
+| **`kwargs`** | **optional**; if used, must be given as dictionary of keyword arguments |
 
 ```python
 npth =_thread.start_new_thread("Neopixel", thrainbow, ())
@@ -36,10 +42,10 @@ testth = _thread.start_new_thread("Test", thread_entry, (10, 20), {'a2': 0, 'a3'
 ```
 <br>
 
-### _thread.stack_size([size])
+### `_thread.stack_size([size])`
 
 If executed without arguments returns the thread stack size (in bytes) used when creating new threads.<br>
-The optional size argument specifies the stack size to be used for subsequently created threads.<br>
+The optional **`size`** argument specifies the stack size to be used for subsequently created threads.<br>
 
 The maximum stack size used by the thread can be checked with `_thread.list()`
 ```python
@@ -48,61 +54,62 @@ testth = _thread.start_new_thread("Test",thread_entry, (10, 20), {'a2': 0, 'a3':
 ```
 <br>
 
-### _thread.allowsuspend(True | False)
+### `_thread.allowsuspend(True | False)`
 
 The default behavior of the thread after it is created is to **not allow** to be suspended.<br>
 This method can be used to explicitly allow the thread suspension.<br>
 **The method must be called from the thread function**.
 <br>
 
-### _thread.suspend(th_id)
+### `_thread.suspend(th_id)`
 
-Suspend the execution of the thread function on FreeRTOS level.
-
-
-### _thread.resume(th_id)
-
-Resume the execution of the thread function previously suspended with *_thread.suspend()* on FreeRTOS level.
+Suspend the execution of the thread **`th_id`** function on **FreeRTOS level**.
 
 
-### _thread.stop(th_id)
+### `_thread.resume(th_id`)
 
-Terminate the thread, free all allocated memory.<br>
-The thread function must handle `_thread.EXIT` notification, see the thread function template.
+Resume the execution of the thread **`th_id`** function previously suspended with `_thread.suspend()` on **FreeRTOS level**.
+
+
+### `_thread.stop(th_id)`
+
+Terminate the thread **`th_id`**, free all allocated memory.<br>
+> The thread function must handle **`_thread.EXIT`** notification<br>See the thread function **template**.
+
+<br>
+
+
+### `_thread.getThreadName(th_id)`
+
+Get the name of the thread with ID **`th_id`**.
 <br><br>
 
 
-### _thread.getThreadName(th_id)
-
-Get the name of the thread whose id is *th_id*.
-<br><br>
-
-
-### _thread.getSelfName()
+### `_thread.getSelfName()`
 
 Get the name of the thread executing this method.<br>
 **The method must be called from the thread function**.
 <br><br>
 
 
-### _thread.getReplID()
+### `_thread.getReplID()`
 
-Get the thread id of the main (repl) thread.<br>
-Can be uset to send notifications/messages to the main thread. |
+Get the thread ID of the main (REPL) thread.<br>
+Can be used to send notifications/messages to the main thread.<br>
 **The method must be called from the thread function**.
 <br><br>
 
 
-### _thread.wait([timeout])
+### `_thread.wait([timeout])`
 
-Suspend the execution of the thread function until some **notification** is received or timeout expires.<br>
-If the optional argument `timeout` is not given, the function will wait indefinitely.<br>
+Suspend the execution of the thread function until some **notification** is received or **`timeout`** expires.<br>
+If the optional argument **`timeout`** is not given, the function will wait **indefinitely**.<br>
 Returns integer **>0** (the notification value) if the notification was received while waiting or **0** on timeout.<br>
 **The method must be called from the thread function**.
 <br><br>
 
 
-### _thread.getnotification()
+### `_thread.getnotification()`
 
 Check if any notification was sent to the thread executing this method.<br>
 Returns integer **>0** (the notification value) if there was pending notification or **0** if not.<br>
@@ -110,46 +117,55 @@ Returns integer **>0** (the notification value) if there was pending notificatio
 <br><br>
 
 
-### _thread.getmsg()
+### `_thread.getmsg()`
 
 Check if any message was sent to the thread executing this method.<br>
-Returns 3-items tuple containing message type, sender thread id and message itself (integer or string).<br>
-**The method must be called from the thread function**. |
+Returns 3-items tuple: **`(message_type, sender_ID, message)`**<br>
+`message_type` = 0 -> `message` = `None`<br>
+`message_type` = 1 -> `message` type is `integer`<br>
+`message_type` = 2 -> `message` type is `string`
+
+**The method must be called from the thread function**.
 <br><br>
 
 
-### _thread.notify(th_id, value)
+### `_thread.notify(th_id, value)`
 
-Send notification to the thread with id *th_id*.<br>
-***value* is integer >0.
+Send notification to the thread with id **`th_id`**.<br>
+Value range: `0` < **`value`** < `65536` .<br>
+Constants `_thread.PAUSE`, `_thread.SUSPEND`, `_thread.RESUME`, `_thread.STOP`, `_thread.EXIT` can be used for system notifications.
 <br><br>
 
 
-### _thread.sendmsg(th_id, msg)
+### `_thread.sendmsg(th_id, msg)`
 
-Send message to the thread with id *th_id*.<br>
+Send message to the thread with id **`th_id`**.<br>
 
-*msg* can be integer or string.
+**`msg`** argument can be integer or string.
 <br><br>
 
 
-### _thread.replAcceptMsg([flag])
+### `_thread.replAcceptMsg([flag])`
 
-Returns True if the main thread (repl) is allowed to accept messages.<br>
-If executed from the main thread, optional *flag* (True | False) argument can be given to allow/dissallow accepting messages in the main thread.
+Returns **`True`** if the main thread (REPL) is allowed to accept messages.<br>
+If executed from the **main thread**, optional **`flag`** argument (`True` | `False`) can be given to allow/dissallow accepting messages in the main thread.
 <br><br>
 
 
-### _thread.status(th_id)
+### `_thread.status(th_id)`
 
-Returns the thread status.
+Returns the thread status code:<br>
+Running: **`_thread.RUNNING`** (0)<br>
+Suspended: **`_thread.SUSPENDED`** (1)<br>
+Waiting: **`_thread.WAITING`** (2)<br>
+Terminated: **`_thread.TERMINATED`** (-1)
 <br><br>
 
-### _thread.list([print])
+### `_thread.list([print])`
 
 Print the status of all created threads.<br>
-If the optional *print* argument is set to *False*, returns the tuple with created threads information.br>
-Thread info tuple has *th_id*, *type*, *name*, *state*, *stack size* and *max stack used* items
+If the optional **`print`** argument is set to `False`, returns the tuple with created threads information:<br>
+(**`th_id`**, **`type`**, **`name`**, **`state`**, **`stack_size`**, **`max_stack_used`**)
 <br><br>
 
 ## Constants

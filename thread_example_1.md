@@ -1,8 +1,7 @@
-## editing in progress ...
 
 # Thread examples
 
-## Creating threads, notifications, locking ...
+## 1. Creating threads, notifications, locking ...
 
 <br>
 

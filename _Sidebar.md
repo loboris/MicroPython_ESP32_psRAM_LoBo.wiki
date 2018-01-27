@@ -5,7 +5,7 @@
 * [[Home|home]]
 #### Building
 * [[Building MicroPython firmware|build]]
-* [[Building on Windows|winsetup]]
+  * [[Building on Windows|winsetup]]
 * [[Partition layut & OTA Update|ota]]
 * [[File systems|filesystems]]
 #### Downloads

@@ -46,6 +46,12 @@ Onewire(Pin=25, RMTChannels=7&6, Devices=2, Used=0)
 
 ## Methods
 
+### `ow.deinit()`
+
+Deinitialize the 1-wire bus and free the used resources.
+
+<br>
+
 ### `ow.scan([asnum])`
 
 Scan 1-wire bus for attached devices.
@@ -62,6 +68,11 @@ If `True`, the rom code is returned as tuple: `(family_code, serial_number, crc)
 >>> ow.scan(True)
 ((40, 13134478, 110), (40, 13118089, 2))
 ```
+
+### `ow.search([asnum])`
+
+Same as **`ow.scan`**.
+
 <br>
 
 ### `ow.rom_code(dev)`
@@ -73,4 +84,38 @@ Return the ROM code of the device `dev` as hex string.
 '6e000000c86a8e28'
 ```
 
+<br>
+
+### `ow.crc8(buf)`
+
+Returns the **crc8** checksum byte for the `buf` argument
+
+```python
+>>> ow.crc8('123456abcdef')
+12
+>>> buf = bytearray([0x11,0x12,0x13,0x67,0xf7])
+>>> ow.crc8(buf)
+227
+```
+
+<br>
+
+> The following low-lewel methods can be used<br>to implement Python drivers for various 1-wire devices.
+
+### `ow.readbyte()`
+
+Read one byte from the 1-wire device.
+
+### `ow.writebyte(val)`
+
+write one byte `val` to the 1-wire device.
+
+### `ow.readbytes(len)`
+
+Read `len` bytes from the 1-wire device.<br>
+Returns string of read bytes.
+
+### `ow.writebytes(buf)`
+
+Write multiple bytes to 1-wire device from string or bytearray `buf`.
 

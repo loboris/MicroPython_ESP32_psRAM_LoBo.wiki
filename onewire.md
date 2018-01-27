@@ -99,7 +99,7 @@ Returns the **crc8** checksum byte for the `buf` argument
 
 <br>
 
-> The following low-lewel methods can be used<br>to implement Python drivers for various 1-wire devices.
+> The following low-level methods can be used<br>to implement Python drivers for various 1-wire devices.
 
 ### `ow.readbyte()`
 

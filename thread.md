@@ -97,6 +97,7 @@ Can be uset to send notifications/messages to the main thread. |
 
 Suspend the execution of the thread function until some **notification** is received or timeout expires.<br>
 If the optional argument `timeout` is not given, the function will wait indefinitely.<br>
+Returns integer **>0** (the notification value) if the notification was received while waiting or **0** on timeout.<br>
 **The method must be called from the thread function**.
 <br><br>
 
@@ -104,7 +105,7 @@ If the optional argument `timeout` is not given, the function will wait indefini
 ### _thread.getnotification()
 
 Check if any notification was sent to the thread executing this method.<br>
-Returns integer >0 if there was pending notification or 0 if not.<br>
+Returns integer **>0** (the notification value) if there was pending notification or **0** if not.<br>
 **The method must be called from the thread function**.
 <br><br>
 

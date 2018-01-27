@@ -29,6 +29,7 @@
 * [[Curl Module|curl]]
 
 * [[Thread support|thread]]
+  * [[Thread example|thread_example_1]]
 
 [home]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/Home
 [build]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/build
@@ -53,3 +54,4 @@
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread
 [ssh]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/ssh
 [curl]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/curl
+[thread_example_1]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread_example_1

@@ -21,6 +21,7 @@
   * [[Neopixel|neopixel]]
   * [[ADC|adc]]
   * [[PWM|pwm]]
+  * [[Onewire/DS18x20|onewire]]
   * [[RTC|rtc]]
   * [[Timer|timer]]
 * [[Display module|display]]
@@ -45,6 +46,7 @@
 [neopixel]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/neopixel
 [adc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/adc
 [pwm]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pwm
+[onewire]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc
 [timer]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display

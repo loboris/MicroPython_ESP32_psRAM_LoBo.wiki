@@ -99,7 +99,7 @@ Returns IPv4 addresse as strings.
 
 <br>
 
-### `mdns.queryService(service, protocol [,timeout] [,maxres])`
+#### `mdns.queryService(service, protocol [,timeout] [,maxres])`
 
 Query the service info from hosts on LAN.
 

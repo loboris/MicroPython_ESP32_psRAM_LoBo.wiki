@@ -9,12 +9,12 @@ Available firmwares:
 
 | Directory | Description |
 | - | - |
-| [esp32](MicroPython_BUILD/firmware/esp32) | MicroPython, single partition layout, 4MB Flash |
-| [esp32_ota](MicroPython_BUILD/firmware/esp32_ota) | MicroPython, dual partition layout, OTA enabled, 4MB Flash |
-| [esp32_psram](MicroPython_BUILD/firmware/esp32_psram) | MicroPython, single partition layout, 4MB Flash & 4MB SPIRAM |
+| [esp32](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/firmware/esp32) | MicroPython, single partition layout, 4MB Flash |
+| [esp32_ota](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/firmware/esp32_ota) | MicroPython, dual partition layout, OTA enabled, 4MB Flash |
+| [esp32_psram](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/firmware/esp32_psram) | MicroPython, single partition layout, 4MB Flash & 4MB SPIRAM |
 | [esp32_psram_ota](MicroPython_BUILD/firmware/esp32_psram_ota) | MicroPython, dual partition layout, OTA enabled, 4MB Flash & 4MB SPIRAM |
-| [esp32_all](MicroPython_BUILD/firmware/esp32_all) | MicroPython, single partition layout, 4MB Flash, ALL modules included |
-| [esp32_psram_all](MicroPython_BUILD/firmware/esp32_all_psram) | MicroPython, single partition layout, 4MB Flash & 4MB SPIRAM, ALL modules included |
+| [esp32_all](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/firmware/esp32_all) | MicroPython, single partition layout, 4MB Flash, ALL modules included |
+| [esp32_psram_all](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/firmware/esp32_all_psram) | MicroPython, single partition layout, 4MB Flash & 4MB SPIRAM, ALL modules included |
 
 
 All firmwares are configured with 1 MB SPIFFS file system.<br>

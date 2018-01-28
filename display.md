@@ -27,6 +27,7 @@ Some [TFT examples](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree
 
 ---
 
+## Create the TFT class instance
 
 Before using the display, the **display** module must be imported and the instance of the TFT class has to be created:
 
@@ -35,7 +36,7 @@ import display
 tft = display.TFT()
 ```
 
-#### Colors
+## Colors
 
 **Color** value are given as 24 bit integer numbers, 8-bit per color.
 
@@ -43,24 +44,28 @@ For example: **0xFF0000** represents the RED color. Only upper 6 bits of the col
 
 The following color constants are defined and can be used as color arguments: 
 
-**BLACK, NAVY, DARKGREEN, DARKCYAN, MAROON, PURPLE, OLIVE, LIGHTGREY, DARKGREY, BLUE, GREEN, CYAN, RED, MAGENTA, YELLOW, WHITE, ORANGE, GREENYELLOW, PINK**
+`BLACK`, `NAVY`, `DARKGREEN`, `DARKCYAN`, `MAROON`, `PURPLE`<br>
+`OLIVE`, `LIGHTGREY`, `DARKGREY`, `BLUE`, `GREEN`, `CYAN`, `RED`<br>
+`MAGENTA`, `YELLOW`, `WHITE`, `ORANGE`, `GREENYELLOW`, `PINK`
 
-#### Drawing
+## Drawing
 
 All **drawings** coordinates are **relative** to the **display window**.
 
 Initialy, the display window is set to full screen, and there are methods to set the window to the part of the full screen.
 
-#### Fonts
+## Fonts
 
 9 bit-mapped fornts and one vector 7-segment font are included.
 Unlimited number of fonts from file can also be used.
 
 The following font constants are defined and can be used as font arguments: 
 
-**FONT_Default, FONT_DefaultSmall, FONT_DejaVu18, FONT_Dejavu24, FONT_Ubuntu, FONT_Comic, FONT_Minya, FONT_Tooney, FONT_Small, FONT_7seg**
+`FONT_Default`, `FONT_DefaultSmall`, `FONT_DejaVu18`, `FONT_Dejavu24`<br>
+`FONT_Ubuntu`, `FONT_Comic`, `FONT_Minya`, `FONT_Tooney`, `FONT_Small`<br>
+`FONT_7seg`
 
-#### Touch panel
+## Touch panel
 
 Touch panels based on **XPT2066** and **STMPE610** controllers are supported at the moment.
 
@@ -69,7 +74,7 @@ Touch panels based on **XPT2066** and **STMPE610** controllers are supported at 
 ## Methods
 <br>
 
-#### tft.init( type, mosi=pinnum, miso=pinnum, clk=pinnum, cs=pinnum [, tcs,rst_pin,backl_pin,backl_on, hastouch, invrot,bgr] )
+### `tft.init( type, mosi=pinnum, miso=pinnum, clk=pinnum, cs=pinnum [, tcs,rst_pin,backl_pin,backl_on, hastouch, invrot,bgr] )`
 
 Initialize the SPI interface and set the warious operational modes.
 
@@ -96,45 +101,45 @@ All arguments, except for **type** are **KW** arguments.<br>
 | bgr | optional, default=False, set to True if the display panel has BGR matrix. If you get inverted *RED* and *BLUE* colors, try to change this argument |
 
 
-### tft.pixel(x, y [,color])
+### `tft.pixel(x, y [,color])`
 
 Draw the pixel at position (x,y).<br>
 If *color* is not given, current foreground color is used.
 
 
-### tft.readPixel(x, y)
+### `tft.readPixel(x, y)`
 
 Get the pixel color value at position (x,y).
 
 
-### tft.line(x, y, x1, y1 [,color])
+### `tft.line(x, y, x1, y1 [,color])`
 
 Draw the line from point (x,y) to point (x1,y1)<br>
 If *color* is not given, current foreground color is used.
 
 
-### tft.lineByAngle(x, y, start, length, angle [,color])
+### `tft.lineByAngle(x, y, start, length, angle [,color])`
 
 Draw the line from point (x,y) with length *lenght* starting st distance *start* from center.<br>
 If *color* is not given, current foreground color is used.<br>
 The angle is given in degrees (0~359).
 
 
-### tft.triangle(x, y, x1, y1, x2, y2 [,color, fillcolor])
+### `tft.triangle(x, y, x1, y1, x2, y2 [,color, fillcolor])`
 
 Draw the triangel between points (x,y), (x1,y1) and (x2,y2).<br>
 If *color* is not given, current foreground color is used.<br>
 If *fillcolor* is given, filled triangle will be drawn.
 
 
-### tft.circle(x, y, r [,color, fillcolor])
+### `tft.circle(x, y, r [,color, fillcolor])`
 
 Draw the circle with center at (x,y) and radius r.<br>
 If *color* is not given, current foreground color is used.<br>
 If *fillcolor* is given, filled circle will be drawn.
 
 
-### tft.ellipse(x, y, rx, ry [opt, color, fillcolor])
+### `tft.ellipse(x, y, rx, ry [opt, color, fillcolor])`
 
 Draw the circle with center at (x,y) and radius r.<br>
 If *color* is not given, current foreground color is used.<br>
@@ -149,14 +154,14 @@ Multiple segments can drawn, combine (logical or) the values.
 If *fillcolor* is given, filled elipse will be drawn.
 
 
-### tft.arc(x, y, r, thick, start, end [color, fillcolor])
+### `tft.arc(x, y, r, thick, start, end [color, fillcolor])`
 
 Draw the arc with center at (x,y) and radius *r*, starting at angle *start* and ending at angle *end*<br>
 The thicknes of the arc outline is set by the *thick* argument<br>
 If *fillcolor* is given, filled arc will be drawn.
 
 
-### tft.poly(x, y, r, sides, thick, [color, fillcolor, rotate])
+### `tft.poly(x, y, r, sides, thick, [color, fillcolor, rotate])`
 
 Draw the polygon with center at (x,y) and radius *r*, with number of sides *sides*<br>
 The thicknes of the polygon outline is set by the *thick* argument<br>
@@ -164,36 +169,36 @@ If *fillcolor* is given, filled polygon will be drawn.<br>
 If *rotate* is given, the polygon is rotated by the given angle (0~359)
 
 
-### tft.rect(x, y, width, height, [color, fillcolor])
+### `tft.rect(x, y, width, height, [color, fillcolor])`
 
 Draw the rectangle from the upper left point at (x,y) and width *width* and height *height*<br>
 If *fillcolor* is given, filled rectangle will be drawn.
 
 
-### tft.roundrect(x, y, width, height, r [color, fillcolor])
+### `tft.roundrect(x, y, width, height, r [color, fillcolor])`
 
 Draw the rectangle with rounded corners from the upper left point at **(x,y)** and width **width** and height **height**<br>
 Corner radius is given by **r** argument.<br>
 If **fillcolor** is given, filled rectangle will be drawn.
 
 
-### tft.clear([color])
+### `tft.clear([color])`
 
 Clear the screen with default background color or specific color if given.
 
 
-### tft.clearWin([color])
+### `tft.clearWin([color])`
 
 Clear the current display window with default background color or specific color if given.
 
 
-### tft.orient(orient)
+### `tft.orient(orient)`
 
 Set the display orientation.<br>
 Use one of predifined constants:<br>**tft.PORTRAIT**, **tft.LANDSCAPE**, **tft.PORTRAIT_FLIP**, **tft.LANDSCAPE_FLIP**
 
 
-### tft.font(font [,rotate, transparent, fixedwidth, dist, width, outline, color])
+### `tft.font(font [,rotate, transparent, fixedwidth, dist, width, outline, color])`
 
 Set the active font and its characteristics.
 
@@ -209,7 +214,7 @@ Set the active font and its characteristics.
 | color | font color, if not given the current foreground color is used |
 
 
-### tft.attrib7seg(dist, width, outline, color)
+### `tft.attrib7seg(dist, width, outline, color)`
 
 Set characteristics of the 7-segment font
 
@@ -221,12 +226,12 @@ Set characteristics of the 7-segment font
 | color | fill color |
 
 
-### tft.fontSize()
+### `tft.fontSize()`
 
 Return width and height of the active font
 
 
-### tft.text(x, y, text [, color])
+### `tft.text(x, y, text [, color])`
 
 Display the string *text* at possition (x,y).<br>
 If *color* is not given, current foreground color is used.
@@ -244,18 +249,18 @@ If *color* is not given, current foreground color is used.
   * ‘\n’ LF (ox0A), continues to the new line, x=0
 
  
-### tft.textWidth(text)
+### `tft.textWidth(text)`
 
 Return the width of the string *text* using the active font fontSize
 
 
-### tft.textClear(x, y, text [, color])
+### `tft.textClear(x, y, text [, color])`
 
 Clear the the screen area used by string *text* at possition (x,y) using the bacckground color *color*.<br>
 If *color* is not given, current background color is used.
 
 
-### tft.image(x, y, file [,scale, type])
+### `tft.image(x, y, file [,scale, type])`
 
 Display the image from the file *file* on position (x,y)
 * **JPG** and **BMP** can be displayed.
@@ -267,37 +272,37 @@ Display the image from the file *file* on position (x,y)
 **type**: optional, set the image type, constants *tft.JPG* or *tft.BMP* can be used. If not set, file extension and/or file content will be used to determine the image type.
 
 
-### tft.setwin(x, y, x1, y1)
+### `tft.setwin(x, y, x1, y1)`
 
 Set active display window to screen rectangle (x,y) - (x1,y1)
 
 
-### tft.resetwin()
+### `tft.resetwin()`
 
 Reset active display window to full screen size.
 
 
-### tft.savewin()
+### `tft.savewin()`
 
 Save active display window dimensions.
 
 
-### tft.restorewin()
+### `tft.restorewin()`
 
 Restore active display window dimensions previously saved wint savewin().
 
 
-### tft.screensize()
+### `tft.screensize()`
 
 Return the display size, (width, height)
 
 
-### tft.winsize()
+### `tft.winsize()`
 
 Return the active display window size, (width, height)
 
 
-### tft.hsb2rgb(hue, saturation, brightness)
+### `tft.hsb2rgb(hue, saturation, brightness)`
 
 Converts the components of a color, as specified by the HSB model, to an equivalent set of values for the default RGB model.<br>
 Returns 24-bit integer value suitable to be used as color argiment
@@ -308,7 +313,7 @@ Arguments
 * **brightness**: float; 0 ~ 1.0
 
 
-### tft.compileFont(file_name [,debug])
+### `tft.compileFont(file_name [,debug])`
 
 Compile the source font file (must have **.c** extension) to the binary font file (same name, **.fon** extension) which can be used as external font.<br>
 If *debug=True* the information about compiled font will be printed.
@@ -317,7 +322,7 @@ You can create the **c** source file from any **tft** font using the included [t
 See [README](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/components/micropython/esp32/modules_examples/tft/font_tool/README.md) for instructions.
 
 
-### tft.gettouch([raw])
+### `tft.gettouch([raw])`
 
 Get the touch status and coordinates.<br>
 The tuple (touched, x, y) wil be returned.
@@ -326,12 +331,13 @@ The tuple (touched, x, y) wil be returned.
 **x**, **y** - touch point coordinates, valid only if *touched=True*<br>
 If the optional argument *raw* is True, the raw touch controller coordinates are returned. Otherwise, the calibrated screen coordinates are returned.
 
+***
 
-#### Touch calibration can be done using the frozen module **tpcalib**.
+Touch calibration can be done using the frozen module **tpcalib**.
 
-You must initialise the displayfirst.
+You must initialize the displayfirst.
 
-Usage:
+**Usage:**
 
 `tpc(tft.TOUCH_STMPE|tft.TOUCH_XPT [, save])`
 
@@ -352,7 +358,8 @@ import machine
 
 tft.setCalib(machine.nvs_getint("tpcalibX"), machine.nvs_getint("tpcalibY"))
 ```
-<br>
+***
+<br><br>
 
 ## Example
 
@@ -368,13 +375,16 @@ import machine, display, time, math
 
 tft = display.TFT()
 
-#ESP32-WROVER-KIT v3:
+# ESP32-WROVER-KIT v3:
 #tft.init(tft.ST7789, rst_pin=18, backl_pin=5, miso=25, mosi=23, clk=19, cs=22, dc=21)
 
-#Adafruit:
+# Adafruit:
 tft.init(tft.ILI9341, width=240, height=320, miso=19, mosi=18, clk=5, cs=15, dc=33, bgr=True, hastouch=tft.TOUCH_STMPE, tcs=32)
 
-#Set correct configuration
+# M5Stack:
+#tft.init(tft.ILI9341, width=240, height=320, rst_pin=33, backl_pin=32, miso=19, mosi=23, clk=18, cs=14, dc=27, bgr=True, backl_on=1, invrot=3)
+
+# Others...
 #tft.init(tft.ILI9341, width=240, height=320, miso=19,mosi=23,clk=18,cs=5,dc=26,tcs=27,hastouch=True, bgr=True)
 #tft.init(tft.ST7735R, speed=10000000, spihost=tft.HSPI, mosi=13, miso=12, clk=14, cs=15, dc=27, rst_pin=26, hastouch=False, bgr=False, width=128, height=160)
 

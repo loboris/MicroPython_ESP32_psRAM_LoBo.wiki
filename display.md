@@ -233,18 +233,18 @@ Return width and height of the active font
 
 ### `tft.text(x, y, text [, color])`
 
-Display the string *text* at possition (x,y).<br>
-If *color* is not given, current foreground color is used.
+Display the string `text` at possition (`x`,`y`).<br>
+If `color` is not given, current foreground color is used.
 
-* **x**: horizontal position of the upper left point in pixels, special values can be given:
-  * CENTER, centers the text
-  * RIGHT, right justifies the text
-  * LASTX, continues from last X position; offset can be used: LASTX+n
-* **y**: vertical position of the upper left point in pixels, special values can be given:
-  * CENTER, centers the text
-  * BOTTOM, bottom justifies the text
-  * LASTY, continues from last Y position; offset can be used: LASTY+n
-* **text**: string to be displayed. Two special characters are allowed in strings:
+* **`x`**: horizontal position of the upper left point in pixels, special values can be given:
+  * `CENTER`, centers the text
+  * `RIGHT`, right justifies the text
+  * `LASTX`, continues from last X position; offset can be used: `LASTX+n`
+* **`y`**: vertical position of the upper left point in pixels, special values can be given:
+  * `CENTER`, centers the text
+  * `BOTTOM`, bottom justifies the text
+  * `LASTY`, continues from last Y position; offset can be used: `LASTY+n`
+* **`text`**: string to be displayed. Two special characters are allowed in strings:
   * `\r` CR (0x0D), clears the display to EOL
   * `\n` LF (ox0A), continues to the new line, x=0
 

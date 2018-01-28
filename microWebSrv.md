@@ -4,6 +4,8 @@
 Written in Python, available as **frozen module**.
 
 Ported from [jczic/MicroWebSrv](https://github.com/jczic/MicroWebSrv) with some changes to work with this MicroPython port threads implementation.
+
+Full example available in [examples directory](MicroPython_BUILD/components/micropython/esp32/modules_examples)
 ***
 
 Very easy to integrate and very light with 3 files only :

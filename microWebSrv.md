@@ -22,18 +22,20 @@ Simple but effective :
 
 ### Using *microWebSrv* main class :
 
-| Name  | Function |
+| Description  | Function |
 | - | - |
 | Constructor | `mws = MicroWebSrv(routeHandlers=None, port=80, webPath="/flash/www")` |
 | Start Web server | `mws.Start(threaded=True)` |
 | Stop Web server | `mws.Stop()` |
 | Check if Web server is running | `mws.IsStarted()` |
+| Get thread ID<br>Return `None` if not running in thread | `mws.threadID()` |
 | Set URL location for not found page | `mws.SetNotFoundPageUrl(url=None)` |
 | Get mime type from file extention | `mws.GetMimeTypeFromFilename(filename)` |
 | Get handler function from route | `mws.GetRouteHandler(resUrl, method)` |
-| Callback function to<br>enable and accept WebSockets | `mws.AcceptWebSocketCallback(webSocket, httpClient)` |
+| Get handler function from route | `mws.GetRouteHandler(resUrl, method)` |
 | Maximum length of memory allocated<br>to receive WebSockets data<br>1024 by default | `mws.MaxWebSocketRecvLen` |
 | New thread used for each<br>WebSocket connection<br>True by default | `mws.WebSocketThreaded` |
+| WebSocket thread stack size<br>4096 by default | `mws.WebSocketStackSize` |
 | Escape string to HTML usage | `MicroWebSrv.HTMLEscape(s)` |
 
 ### Basic example :
@@ -58,7 +60,7 @@ def handlerFunc(httpClient, httpResponse) :
 
 ### Using *httpClient* class in a route handler function :
 
-| Name  | Function |
+| Description  | Function |
 | - | - |
 | Get MicroWebSrv class | `httpClient.GetServer()` |
 | Get client address as tuple | `httpClient.GetAddr()` |
@@ -77,7 +79,7 @@ def handlerFunc(httpClient, httpResponse) :
 
 ### Using *httpResponse* class in a route handler function :
 
-| Name  | Function |
+| Description  | Function |
 | - | - |
 | Write switching protocols response | `httpResponse.WriteSwitchProto(upgrade, headers=None)` |
 | Write generic response | `httpResponse.WriteResponse(code, headers, contentType, contentCharset, content)` |
@@ -166,12 +168,16 @@ def _httpHandlerTestPost(httpClient, httpResponse) :
 from microWebSrv import MicroWebSrv
 mws = MicroWebSrv()                                    # TCP port 80 and files in /flash/www
 mws.MaxWebSocketRecvLen     = 256                      # Default is set to 1024
-mws.WebSocketThreaded       = False                    # WebSockets without new threads
+mws.WebSocketThreaded       = True                     # WebSockets with new threads
+# If WebSocket is running in thread, set the thread stack size
+# For this example 4096 is enough, for more complex
+# webSocket handling you may need to increase this size
+mws.WebSocketStackSize      = 4096
 mws.AcceptWebSocketCallback = _acceptWebSocketCallback # Function to receive WebSockets
 mws.Start()                                            # Starts server in a new thread
 ```
 
-| Name  | Function |
+| Description  | Function |
 | - | - |
 | Callback function to receive text message | `ws.RecvTextCallback = func(webSocket, msg)` |
 | Callback function to receive binary data | `ws.RecvBinaryCallback = func(webSocket, data)` |
@@ -285,8 +291,3 @@ def _closedCallback(webSocket) :
   </body>
 </html>
 ```
-
-
-### By JC`zic ;')
-
-*Keep it simple, stupid* :+1:

@@ -101,6 +101,10 @@ Returns the **crc8** checksum byte for the `buf` argument
 
 > The following low-level methods can be used<br>to implement Python drivers for various 1-wire devices.
 
+### `ow.reset()`
+
+Reset the 1-wire bus.
+
 ### `ow.readbyte()`
 
 Read one byte from the 1-wire device.

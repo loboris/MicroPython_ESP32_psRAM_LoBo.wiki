@@ -1,6 +1,10 @@
-# MicroWebSrv, MicroWebSocket & MicroWebTemplate
+# MicroWebSrv
 
-### A micro HTTP Web server that supports WebSockets and html/python language templating, for MicroPython (used on ESP32 and [Pycom](http://www.pycom.io) modules)
+### A micro HTTP Web server that supports WebSockets and html/python language templating.<br>
+Written in Python, available as frozen module
+
+Ported from [jczic/MicroWebSrv](https://github.com/jczic/MicroWebSrv) with some changes to work in thread.
+***
 
 Very easy to integrate and very light with 3 files only :
 - `"microWebSrv.py"` - The Web server
@@ -27,9 +31,9 @@ Simple but effective :
 | Set URL location for not found page | `mws.SetNotFoundPageUrl(url=None)` |
 | Get mime type from file extention | `mws.GetMimeTypeFromFilename(filename)` |
 | Get handler function from route | `mws.GetRouteHandler(resUrl, method)` |
-| Callback function to enable and accept WebSockets | `mws.AcceptWebSocketCallback(webSocket, httpClient)` |
-| Maximum length of memory allocated to receive WebSockets data (1024 by default) | `mws.MaxWebSocketRecvLen` |
-| New thread used for each WebSocket connection (True by default) | `mws.WebSocketThreaded` |
+| Callback function to<br>enable and accept WebSockets | `mws.AcceptWebSocketCallback(webSocket, httpClient)` |
+| Maximum length of memory allocated<br>to receive WebSockets data<br>1024 by default | `mws.MaxWebSocketRecvLen` |
+| New thread used for each<br>WebSocket connection<br>True by default | `mws.WebSocketThreaded` |
 | Escape string to HTML usage | `MicroWebSrv.HTMLEscape(s)` |
 
 ### Basic example :

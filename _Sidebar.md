@@ -30,7 +30,7 @@
 
 * [[Thread support|thread]]
   * [[Thread example|thread_example_1]]
-#### Python frozen modules
+#### Frozen Modules
 * [[MicroWebServer|microWebSrv]]
 
 [home]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/Home

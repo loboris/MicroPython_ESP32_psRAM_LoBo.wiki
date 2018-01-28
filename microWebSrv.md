@@ -1,9 +1,9 @@
 # MicroWebSrv
 
-### A micro HTTP Web server that supports WebSockets and html/python language templating.<br>
-Written in Python, available as frozen module
+### A micro HTTP Web server that supports WebSockets<br>and html/python language templating.
+Written in Python, available as **frozen module**.
 
-Ported from [jczic/MicroWebSrv](https://github.com/jczic/MicroWebSrv) with some changes to work in thread.
+Ported from [jczic/MicroWebSrv](https://github.com/jczic/MicroWebSrv) with some changes to work with this MicroPython port threads implementation.
 ***
 
 Very easy to integrate and very light with 3 files only :

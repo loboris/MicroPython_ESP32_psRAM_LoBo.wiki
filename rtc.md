@@ -40,10 +40,11 @@ Return the current time as tuple:<br>
 `(year, month, day, hour, minute, second)`<br>
 
 
-## rtc.ntp_sync(server [,update_period])
+## rtc.ntp_sync(server [,update_period] [,tz])
 
 **server**  the NTP server domain name or IP, for example "pool.ntp.org"<br>
-**update_period**  _optional_, time update interval in seconds; default: 3600
+**update_period**  _optional_, time update interval in seconds; default: 3600<br>
+**tz**  _optional_, time zone string; default: the one set in _menuconfig_
 
 
 ## rtc.synced()

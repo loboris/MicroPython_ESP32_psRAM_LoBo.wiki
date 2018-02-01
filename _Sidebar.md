@@ -33,7 +33,7 @@
 #### Frozen Modules
 * [[MicroWebServer|microWebSrv]]
 ***
-[Python Examples](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/components/micropython/esp32/modules_examples)<br>
+[_**Python Examples**_](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/components/micropython/esp32/modules_examples)<br>
 
 [home]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/Home
 [build]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/build

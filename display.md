@@ -263,7 +263,13 @@ If *color* is not given, current background color is used.
 ### `tft.image(x, y, file [,scale, type])`
 
 Display the image from the file *file* on position (x,y)
-* **JPG** and **BMP** can be displayed.
+* **JPG** images are supported.<br>
+_Baseline only. Progressive and Lossless JPEG format are not supported.<br>_
+_Image size: Up to 65520 x 65520 pixels<br>_
+_Color space: YCbCr three components only. Gray scale image is not supported.<br>_
+_Sampling factor: 4:4:4, 4:2:2 or 4:2:0._
+* **BMP** images are supported.<br>
+_Only uncompressed RGB 24-bit with no color space information BMP images can be displayed._
 * Constants **tft.CENTER**, **tft.BOTTOM**, **tft.RIGHT** can be used for x&y
 * **x** and **y** values can be negative
 

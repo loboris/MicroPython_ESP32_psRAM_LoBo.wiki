@@ -69,14 +69,14 @@ Currently, there are several modules & development boards which incorporates **4
 
 ### ESP32 documentation not related to MicroPython
 
-[ESP-IDF Programming Guide](http://esp-idf.readthedocs.io/en/latest/index.html)
+[ESP-IDF Programming Guide](http://esp-idf.readthedocs.io/en/latest/index.html)<br>
+[Espressif Documentation](https://www.espressif.com/en/support/download/documents?keys=&field_type_tid%5B%5D=13)
 
 ---
 
 ### MicroPython documentation not related to ESP32 port
 
-[MicroPython documentation - pyboard](http://docs.micropython.org/en/latest/pyboard/)
-
+[MicroPython documentation - pyboard](http://docs.micropython.org/en/latest/pyboard/)<br>
 [MicroPython documentation - ESP8266](https://docs.micropython.org/en/latest/esp8266/index.html)
 
 ---

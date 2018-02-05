@@ -1,10 +1,4 @@
 
-
-
-
-
-
-
 ## Introduction
 
 Windows doesn’t have a built-in “make” environment, so you will need a GNU-compatible environment.<br>
@@ -23,6 +17,8 @@ Open a MSYS2 MINGW32 terminal window by running C:\msys32\mingw32.exe.<br>
 The environment in this window is a bash shell.<br>
 
 ![Mingw32](http://esp-idf.readthedocs.io/en/latest/_images/msys2-terminal-window.png)
+
+**In some cases you may need to restart your PC after first run of** `mingw32.exe` !
 
 Use this window in the following steps setting up development environment for ESP32 MicroPython.
 

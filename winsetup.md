@@ -48,7 +48,7 @@ or use some other serial terminal program, like Putty, to connect to the board.<
 You can also consult the Build Wiki to learn about more build options.
 <br>
 
-> Building on Windows may be quite slow. Use `-jN` option and temporarily disable the antivirus program to make it faster.
+> Building on Windows may be quite slow.<br>Use `-jN` option and/or temporarily disable the antivirus program to make it faster.
 
 <br><br>
 

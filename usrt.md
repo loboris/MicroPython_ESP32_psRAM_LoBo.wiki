@@ -41,3 +41,67 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | timeout | Timeout for uart read operations; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance, ignored in `init()` |
 | lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes |
+
+## uart.write(buf [, len [, off]])
+
+Write bytes from buffer object `ḃuf` to UART<br>
+If no other arguments are given, writes buffer length bytes.<br>
+If `len` argument is given, writes `ŀen` bytes.<br>
+If `off` argument is given, starts writting from `off` position in `buf`.
+
+## uart.any()
+
+Returns number of bytes available in the receive buffer.
+
+## uart.read([len])
+
+If no argument is given, reads all available bytes from the receive buffer.<br>
+If `len` argument is given, reads `len` bytes from the receive buffer.<br>
+If not enough bytes are available in the input buffer and uart timeout is set to a value greater than `0`, waits until `len` bytes are received or `timeout` ms expires.
+Returns bytearray of the read bytes.
+
+## uart.readinto(buf [,len])
+
+If reads buffer `buf` length bytes from the receive buffer into `buf`.<br>
+If `len` argument is given, reads maximum of `len` bytes from the receive buffer.<br>
+If not enough bytes are available in the input buffer and uart timeout is set to a value greater than `0`, waits until buffer length or `len` bytes are received or `timeout` ms expires.
+
+## uart.readline()
+
+Reads all bytes from the receive buffer up to the line end character **`\n`**.<br>
+If the line end character is not found in the input buffer and uart timeout is set to a value greater than `0`, waits until line end character is received or `timeout` ms expires.
+Returns bytearray of the read bytes.
+
+## uart.readln([timeout])
+
+Same as `uart.readline()` but waits for `lineend` string defined on creating the uart instance or set in `uart.init()`<br>
+If the `timeout` argument is not given, the global uart's timeout walue is used.<br>
+If the `timeout` argument is given, waits for `timeout` ms.
+
+## uart.flush()
+
+Flush (empty) the uart's receive buffer.
+
+## uart.callback(type, func, pattern, data_len)
+
+The **callback** function can be defined for various UART events.<br>
+The callback on received **number of bytes**, on specific **pattern** received and on UART **error** can be defined.
+For `type` argument use one of defined constants:<br>
+`CBTYPE_DATA`, `CBTYPE_PATTERN`, `CBTYPE_ERROR`
+
+* The callback on received **number of bytes** is executed when the specified number of bytes (`data_len`) are received.<br>
+The collback function receives 3-items tuple argument: `(uart_num, 1, received_string)`<br>
+The returned data are removed from the receive buffer.
+* The callback on **pattern** is executed when the specified sequence of bytes (`pattern`) is received.<br>
+`pattern` can be any string of up to 64 bytes.<br>
+The collback function receives 3-items tuple argument: `(uart_num, 2, received_string)`<br>
+The returned data, including the pattern, are removed from the receive buffer.
+* The callback on uart **error** is executed when some error occurs in uart transfer.<br>
+The collback function receives 3-items tuple argument: `(uart_num, 3, error_code)`<br>
+Possible values for `error_code`:<br>
+`1` BREAK condition on RX detected<br>
+`2` UART buffer full<br>
+`3` UART FIFO overflow<br>
+`4` Frame error<br>
+`5` Parity error<br>
+

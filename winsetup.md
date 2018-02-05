@@ -32,9 +32,9 @@ In open mingw32 window run the folowing commands:
 `cd MicroPython_BUILD`<br>
 * First you must run `menuconfig` to create the default `sdkconfig` configuration file<br><br>
 `./BUILD.sh menuconfig`<br><br>
-On first run esp-idf and toolchain wil be unpacked.<br>
-On windows you may get false error `unpacking 'esp-idf' FAILED`.<br>
-Just run `./BUILD.sh menuconfig` again, the toolchain will be unpacked successfully.<br>
+On first run esp-idf and toolchain wil be unpacked.<br><br>
+**You may get false error** `unpacking 'esp-idf' FAILED`.<br>
+Just run `./BUILD.sh menuconfig` again, the toolchain will be unpacked successfully.<br><br>
 In menuconfig change the com port to windows COMx which is used to comunicate with your ESP32 board.<br>
 `→ Serial flasher config → Default serial port`<br>
 You don't need to change anything else to build the default firmware. Later, you may want to configure the MicroPython build to better suit your needs.<br><br>
@@ -48,7 +48,7 @@ or use some other serial terminal program, like Putty, to connect to the board.<
 You can also consult the Build Wiki to learn about more build options.
 <br>
 
-> Building on Windows may be quite slow. You can temporarily disable the antivirus program to make it faster.
+> Building on Windows may be quite slow. Use `-jN` option and temporarily disable the antivirus program to make it faster.
 
 <br><br>
 

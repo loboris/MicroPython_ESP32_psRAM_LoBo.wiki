@@ -87,7 +87,9 @@ Flush (empty) the uart's receive buffer.
 The **callback** function can be defined for various UART events.<br>
 The callback on received **number of bytes**, on specific **pattern** received and on UART **error** can be defined.
 For `type` argument use one of defined constants:<br>
-`CBTYPE_DATA`, `CBTYPE_PATTERN`, `CBTYPE_ERROR`
+`CBTYPE_DATA`, `CBTYPE_PATTERN`, `CBTYPE_ERROR`<br>
+`func` argument is the Python function to be executed on UART event.<br>
+Set it to `None` to disable previously enabled event.
 
 * The callback on received **number of bytes** is executed when the specified number of bytes (`data_len`) are received.<br>
 The collback function receives 3-items tuple argument: `(uart_num, 1, received_string)`<br>
@@ -95,7 +97,8 @@ The returned data are removed from the receive buffer.
 * The callback on **pattern** is executed when the specified sequence of bytes (`pattern`) is received.<br>
 `pattern` can be any string of up to 64 bytes.<br>
 The collback function receives 3-items tuple argument: `(uart_num, 2, received_string)`<br>
-The returned data, including the pattern, are removed from the receive buffer.
+The returned data, including the pattern, are removed from the receive buffer.<br>
+The `received_string` does **not** include the pattern.
 * The callback on uart **error** is executed when some error occurs in uart transfer.<br>
 The collback function receives 3-items tuple argument: `(uart_num, 3, error_code)`<br>
 Possible values for `error_code`:<br>
@@ -105,3 +108,46 @@ Possible values for `error_code`:<br>
 `4` Frame error<br>
 `5` Parity error<br>
 
+<br>
+
+```python
+>>> import machine
+>>> uart = machine.UART(1, tx=22, rx=21, timeout=5000,  buffer_size=1024)
+>>> uart
+UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, timeout=5000, buf_size=1024)
+     Event task minimum free stack: 592
+>>> uart.any()
+8
+>>> uart.read(4)
+b'1234'
+>>> uart.read(5)
+b''  # timeout on reading 5 bytes
+>>> uart.any()
+4
+>>> uart.read(4)
+b'5678'
+>>> uart.any()
+0
+>>> 
+>>> def uart_cb(res):
+...     print("[UART CB]", res)
+... 
+>>> 
+>>> uart.callback(uart.CBTYPE_DATA, uart_cb, data_len=12)
+>>> uart
+UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, timeout=5000, buf_size=1024)
+     data CB: True, on len: 12
+     Event task minimum free stack: 592
+>>> 
+>>> [UART CB] (1, 1, '123456789012')
+
+>>> 
+>>> uart.callback(uart.CBTYPE_DATA, None)
+>>> uart.callback(uart.CBTYPE_PATTERN, uart_cb, pattern="_esp32_")
+>>> uart
+UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, timeout=5000, buf_size=1024)
+     pattern CB: True, pattern: [_esp32_]
+     Event task minimum free stack: 560
+>>> 
+>>> [UART CB] (1, 2, 'Hi, this is the defined pattern:')
+```

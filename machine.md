@@ -1,7 +1,7 @@
 # **machine** module
 
 **machine** module contains various methods and classes related to ESP32 hardware.
-<br>
+<br><br>
 
 ## Methods
 
@@ -56,6 +56,57 @@ Largest free block: 1048532
 >>> 
 ```
 <br>
+
+## machine.deepsleep(timeout)
+
+Put the ESP32 into **deep sleep** mode.<br>
+You may want to configure some wake-up sorces using RTC module.
+`timeout` sets the sleep time in ms. If set to `0`, the timer is not used as wake-up source.
+
+```python
+>>> machine.deepsleep(10000)
+ESP32: DEEP SLEEP
+ets Jun  8 2016 00:22:57
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x3f (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0018,len:4
+load:0x3fff001c,len:4852
+load:0x40078000,len:0
+load:0x40078000,len:14728
+entry 0x40078d64
+
+Internal FS (SPIFFS): Mounted on partition 'internalfs' [size: 1048576; Flash address: 0x1F0000]
+----------------
+Filesystem size: 956416 B
+           Used: 512 B
+           Free: 955904 B
+----------------
+
+FreeRTOS running on BOTH CORES, MicroPython task running on both cores.
+Running from Factory partition starting at 0x10000, [MicroPython].
+ 
+ Reset reason: Deepsleep wake-up
+Wakeup source: RTC wake-up
+    uPY stack: 19456 bytes
+     uPY heap: 3073664/5520/3068144 bytes (in SPIRAM using heap_caps_malloc)
+
+MicroPython ESP32_LoBo_v3.1.16 - 2017-02-04 on ESP32 board with ESP32
+Type "help()" for more information.
+>>> import machine
+>>> machine.wake_description()
+('Deepsleep wake-up', 'RTC wake-up')
+>>> 
+```
+
+## machine.random(limit [,upper_limit])
+
+Returns random number between `0` and `limit`<br>
+If the optional `upper_limit` argument is given, returns random number between `limit` and `upper_limit`
+
+<br><br>
 
 ## Non-volatile storage support
 
@@ -125,57 +176,19 @@ Set the log level of the `component` to level `log_level`<br>
 ```python
 machine.loglevel("wifi", machine.LOG_DEBUG)
 ```
+<br><br>
 
-## Other methods
+## Classes
 
-## machine.deepsleep(timeout)
-
-Put the ESP32 into **deep sleep** mode.<br>
-You may want to configure some wake-up sorces using RTC module.
-`timeout` sets the sleep time in ms. If set to `0`, the timer is not used as wake-up source.
-
-```python
->>> machine.deepsleep(10000)
-ESP32: DEEP SLEEP
-ets Jun  8 2016 00:22:57
-
-rst:0x5 (DEEPSLEEP_RESET),boot:0x3f (SPI_FAST_FLASH_BOOT)
-configsip: 0, SPIWP:0xee
-clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
-mode:DIO, clock div:1
-load:0x3fff0018,len:4
-load:0x3fff001c,len:4852
-load:0x40078000,len:0
-load:0x40078000,len:14728
-entry 0x40078d64
-
-Internal FS (SPIFFS): Mounted on partition 'internalfs' [size: 1048576; Flash address: 0x1F0000]
-----------------
-Filesystem size: 956416 B
-           Used: 512 B
-           Free: 955904 B
-----------------
-
-FreeRTOS running on BOTH CORES, MicroPython task running on both cores.
-Running from Factory partition starting at 0x10000, [MicroPython].
- 
- Reset reason: Deepsleep wake-up
-Wakeup source: RTC wake-up
-    uPY stack: 19456 bytes
-     uPY heap: 3073664/5520/3068144 bytes (in SPIRAM using heap_caps_malloc)
-
-MicroPython ESP32_LoBo_v3.1.16 - 2017-02-04 on ESP32 board with ESP32
-Type "help()" for more information.
->>> import machine
->>> machine.wake_description()
-('Deepsleep wake-up', 'RTC wake-up')
->>> 
-```
-
-## machine.random(limit [,upper_limit])
-
-Returns random number between `0` and `limit`<br>
-If the optional `upper_limit` argument is given, returns random number between `limit` and `upper_limit`
-
-
-[Neopixel](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/neopixel)
+[Neopixel](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/neopixel)<br>
+[ADC](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/adc)<br>
+[PWM](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pwm)<br>
+[Onewire/DS18x20](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire)<br>
+[RTC](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc)<br>
+[Timer](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer)<br>
+Pin<br>
+DAC<br>
+I2C<br>
+SPI<br>
+UART<br>
+DHT<br>

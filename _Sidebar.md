@@ -55,7 +55,7 @@
 [onewire]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc
 [timer]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer
-[uart]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/uart
+[uart]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/usrt
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread
 [ssh]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/ssh

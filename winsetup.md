@@ -46,7 +46,11 @@ You don't need to change anything else to build the default firmware. Later, you
 `./BUILD.sh monitor`<br><br>
 or use some other serial terminal program, like Putty, to connect to the board.<br>
 You can also consult the Build Wiki to learn about more build options.
-<br><br><br>
+<br>
+
+> Building on Windows may be quite slow. You can temporarily disable the antivirus program to make it faster.
+
+<br><br>
 
 > If you are using Windows 10, you can also install [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and build the same way as on Linux.<br>
 > To enable serial port support on the Windows Subsystem for Linux read [this](https://blogs.msdn.microsoft.com/wsl/2017/04/14/serial-support-on-the-windows-subsystem-for-linux/).<br>

@@ -34,10 +34,10 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | bits | Number of bits transfered, 5 - 8; default: `8` |
 | parity | Parity generation:<br>`None` no parity, `0` Odd, `1` Even; default: `no parity` |
 | stop | Number of stop bits:<br>`1` one stop bit, `2` two stop bits, `3` 1.5 stop bits; default: `1` |
-| tx | TX pin: no defaults |
-| rx | RX pin: no defaults |
-| cts | CTS pin: not used |
-| rts | RTS pin: not used |
+| tx | TX pin; no defaults |
+| rx | RX pin; no defaults |
+| cts | CTS pin; default: not used |
+| rts | RTS pin; default: not used |
 | timeout | Timeout for uart read operations; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance |
 | lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually this is set to `'\r\n'`, `'\n\r'`, `'\r'`, `'\n'`, but other values can be used |

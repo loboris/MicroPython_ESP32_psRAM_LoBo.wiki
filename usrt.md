@@ -40,4 +40,4 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | rts | RTS pin; default: `not used` |
 | timeout | Timeout for uart read operations; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance, ignored in `init()` |
-| lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually this is set to `'\r\n'`, `'\n\r'`, `'\r'`, `'\n'`, but other values can be used |
+| lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes |

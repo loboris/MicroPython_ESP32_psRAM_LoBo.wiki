@@ -77,7 +77,7 @@ Returns bytearray of the read bytes.
 Same as `uart.readline()` but waits for `lineend` string defined on creating the uart instance or set in `uart.init()`<br>
 If the `timeout` argument is not given, the global uart's timeout walue is used.<br>
 If the `timeout` argument is given, waits for `timeout` ms.<br>
-Return a `string`. Line end characters are included in the returned string.
+Returns a `string`. Line end characters are included in the returned string.
 
 ## uart.flush()
 

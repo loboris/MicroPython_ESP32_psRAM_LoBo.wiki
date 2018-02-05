@@ -24,7 +24,7 @@
   * [[Onewire/DS18x20|onewire]]
   * [[RTC|rtc]]
   * [[Timer|timer]]
-  * [[UART|uart]]
+  * [[UART|usrt]]
 * [[Display module|display]]
 * [[SSH Module|ssh]]
 * [[Curl Module|curl]]
@@ -55,7 +55,7 @@
 [onewire]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc
 [timer]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer
-[uart]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/usrt
+[usrt]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/usrt
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread
 [ssh]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/ssh

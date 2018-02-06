@@ -138,6 +138,8 @@ you may execute:
 git stash
 ```
 and execute the **git pull** again.
+<br>
 
+>**It is recommended to execute `./BUILD.sh menuconfig` after the pull** as some menuconfig options may be added/changed.<br>
 **After some major updates, your build environment will be cleaned. In that case you will need to run** ```./BUILD.sh menuconfig``` **first.**
 

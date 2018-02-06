@@ -45,7 +45,16 @@ Return the current time as tuple:<br>
 **server**  the NTP server domain name or IP, for example "pool.ntp.org"<br>
 **update_period**  _optional_, time update interval in seconds; default: 3600<br>
 **tz**  _optional_, time zone string; default: the one set in _menuconfig_
-
+```python
+rtc = machine.RTC()
+rtc.ntp_sync(server="hr.pool.ntp.org", tz="CET-1CEST")
+rtc.synced()
+True
+utime.gmtime()
+(2018, 1, 29, 16, 3, 18, 2, 29)
+utime.localtime()
+(2018, 1, 29, 17, 3, 30, 2, 29)
+```
 
 ## rtc.synced()
 

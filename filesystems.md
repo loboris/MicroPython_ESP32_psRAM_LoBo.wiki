@@ -26,7 +26,10 @@ SD card can be connected in **SD** mode (*1-line* or *4-line*) or in **SPI** mod
 In **SD** mode fixed pins must be used.<br>
 In **SPI** mode the pins used for MOSI, MISO, SCK and CS can be selected via **menuconfig**
 
-**Using SDCard with sdmmc driver connection:**
+> Using SDCard in **SPI mode is not recommended**.<br>There are known issues when using SDCard in SPI mode and **Display** module at the same time.
+<br>
+
+## SDCard connection to ESP32
 
 | ESP32 pin     | SD name | SD pin | uSD pin | SPI pin | Notes                                                                |
 |       -       |     -   |   -    |    -    |    -    |                                   -                                  |
@@ -44,6 +47,7 @@ In **SPI** mode the pins used for MOSI, MISO, SCK and CS can be selected via **m
 SDcard pinout / uSDcard pinout (Contacts view):<br>
 [[images/sd-card-pinout.png|SDcard pinout]]
 
+***
 
 SD card **must be formated** before it can be used in MicroPython. At the moment there is no option to format SD card from MicroPython.
 
@@ -51,8 +55,8 @@ External file system can be **mounted**/**unmounted** using the following functi
 
 | Method  | Notes |
 | - | - |
-| uos.mountsd([chdir]) | Initialize SD card and mount file system on **/sd** directory. If optional argument *chdir* is set to **True**, directory is changed to */sd* after successful mount |
-| uos.umountsd() | Unmount SD card. Directory is changed to */flash* after successful unmount |
+| `uos.mountsd([chdir])` | Initialize SD card and mount file system on **/sd** directory. If optional argument *chdir* is set to **True**, directory is changed to */sd* after successful mount |
+| `uos.umountsd()` | Unmount SD card. Directory is changed to */flash* after successful unmount |
 
 
 ---

@@ -15,7 +15,8 @@ ESP32 can use external **SPIRAM** (psRAM) to expand available RAM up to 16MB.
 Currently, there are several modules & development boards which incorporates **4MB** of psRAM:<br>
 
 * [**M5Stack**](http://www.m5stack.com) _Development Kit_, [version with psRAM](https://www.aliexpress.com/store/product/M5Stack-NEWEST-4M-PSRAM-ESP32-Development-Board-with-MPU9250-9DOF-Sensor-Color-LCD-for-Arduino-Micropython/3226069_32847906756.html?spm=2114.12010608.0.0.1ba0ee41gOPji) **`recommended`**, [forum](http://forum.m5stack.com).
-* **TTGO T8 V1.1** _board_, available at [eBay](https://www.ebay.com/itm/TTGO-T8-V1-1-ESP32-4MB-PSRAM-TF-CARD-3D-ANTENNA-WiFi-bluetooth/152891206854?hash=item239906acc6:g:7QkAAOSwMfhadD85)
+* **TTGO T8 V1.1** _board_, available at [eBay](https://www.ebay.com/itm/TTGO-T8-V1-1-ESP32-4MB-PSRAM-TF-CARD-3D-ANTENNA-WiFi-bluetooth/152817184015?hash=item23949d2d0f:g:NxAAAOSwKXdaeBwt) or [AliExpress - with 
+ display](https://www.aliexpress.com/item/TTGO-T-Eight-Esp32-SH1106-1-3-inch-OLED-display-5-SDA-4-SCL-IPEX-3D/32853967430.html?spm=2114.search0104.3.60.4e16f3594aPWqv&ws_ab_test=searchweb0_0,searchweb201602_4_10065_10068_10344_10342_10343_10340_10341_10084_10083_10618_10307_10301_10303_5722315_10313_10059_10534_100031_10103_441_10624_442_10623_10622_10621_10620_10142,searchweb201603_40,ppcSwitch_7&algo_expid=b2aa2059-b502-490e-b2b2-a0bf0a77b595-9&algo_pvid=b2aa2059-b502-490e-b2b2-a0bf0a77b595&priceBeautifyAB=0)
 * **ESP-WROVER-KIT** _boards_ from Espressif, available from [ElectroDragon](http://www.electrodragon.com/product/esp32-wrover-kit/), [AnalogLamb](https://www.analoglamb.com/product/esp-wrover-kit-esp32-wrover-module/), ...
 * **WiPy 3.0** _board_ from [Pycom](https://pycom.io/product/wipy-3/).
 * **TTGO TAudio** _board_ ([eBay](https://www.ebay.com/itm/TTGO-TAudio-V1-0-ESP32-WROVER-SD-Card-Slot-Bluetooth-WI-FI-Module-MPU9250/152835010520?hash=item2395ad2fd8:g:Jt8AAOSwR2RaOdEp))

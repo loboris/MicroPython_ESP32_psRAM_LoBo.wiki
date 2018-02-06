@@ -12,7 +12,8 @@
 
 ***
 
-ESP32 can use external **SPIRAM** (psRAM) to expand available RAM up to 16MB.
+ESP32 can use external **SPIRAM** (psRAM) to expand available RAM up to 16MB.<br>
+It is **highly recommended** to use the board/module with 4MB of psRAM for **MicroPython development**.
 
 **Currently, there are several modules & development boards which incorporates **4MB** of psRAM:**<br>
 

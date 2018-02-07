@@ -186,7 +186,7 @@ machine.loglevel("wifi", machine.LOG_DEBUG)
 [Onewire/DS18x20](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire)<br>
 [RTC](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc)<br>
 [Timer](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer)<br>
-[UART](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/usrt)<br>
+[UART](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/uart)<br>
 Pin<br>
 DAC<br>
 I2C<br>

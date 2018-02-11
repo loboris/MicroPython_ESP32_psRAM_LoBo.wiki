@@ -37,7 +37,7 @@ In **SPI** mode the pins used for MOSI, MISO, SCK and CS can be selected via **m
 | GPIO15 (MTDO) | CMD     |  2     |  3      | MOSI    | 10k pullup, both in SD and SPI modes                                 |
 | GPIO2         | D0      |  7     |  7      | MISO    | 10k pullup in SD mode, pull low to go into download mode             |
 | GPIO4         | D1      |  8     |  8      | N/C     | not used in 1-line SD mode; 10k pullup in 4-line SD mode             |
-| GPIO12 (MTDI) | D2      |  9     |  1      | N/C     | not used in 1-line SD mode; 10k pullup in 4-line SD mode             |
+| GPIO12 (MTDI) | D2      |  9     |  1      | N/C     | not used in 1-line SD mode; 10k pullup in 4-line SD mode (**Note**) |
 | GPIO13 (MTCK) | D3      |  1     |  2      | CS      | not used in 1-line SD mode, but card's D3 pin must have a 10k pullup |
 | N/C           | CD      |        |         |         | optional, not used                                                   |
 | N/C           | WP      |        |         |         | optional, not used                                                   |
@@ -47,7 +47,7 @@ In **SPI** mode the pins used for MOSI, MISO, SCK and CS can be selected via **m
 SDcard pinout / uSDcard pinout (Contacts view):<br>
 [[images/sd-card-pinout.png|SDcard pinout]]
 
-> **GPIO12 (MTDI)** is used as a **bootstrapping pin** to select output voltage of an internal regulator which powers the flash chip (VDD_SDIO).
+> **Note**:<br>**GPIO12 (MTDI)** is used as a **bootstrapping pin** to select output voltage of an internal regulator which powers the flash chip (VDD_SDIO).
 > This pin has an internal pulldown so if left unconnected it will read low at reset (selecting default 3.3V operation).<br>
 > When adding a pullup to this pin for SD card operation, consider the following:<br>
 > * For boards which don't use the internal regulator (VDD_SDIO) to power the flash, GPIO12 can be pulled high.

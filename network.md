@@ -18,6 +18,8 @@ wlan.eventCB()                    # set the callback function for WiFi events
 ap = network.WLAN(network.AP_IF)  # create access-point interface
 ap.active(True)                   # activate the interface
 ap.config(essid='ESP-AP')         # set the ESSID of the access point
+# Set the authentication mode and password
+ap.config(authmode=network.AUTH_WPA_PSK, password='paSSwoRD')
 ```
 <br>
 

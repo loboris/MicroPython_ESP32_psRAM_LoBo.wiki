@@ -72,8 +72,21 @@ External file system can be **mounted**/**unmounted** using the following functi
 | `uos.mountsd([chdir])` | Initialize SD card and mount file system on **/sd** directory. If optional argument *chdir* is set to **True**, directory is changed to */sd* after successful mount |
 | `uos.umountsd()` | Unmount SD card. Directory is changed to */flash* after successful unmount |
 
+---
+
+**Before** mounting the SDCard, the sdcard interface can be configured using the following method:
+
+`uos.sdconfig(mode [,clk, mosi, miso, cs])`
+
+For `mode` argument ose one of the constants `uos.1LINE`, `uos.4LINE` or `uos.SPI`
+
+If **SPI mode** is selected, `clk, mosi, miso, cs` argumnts are mandatory.
+
+If this method is not executed, sdcard interface will be configured according to the defaults configured via **menuconfig**
 
 ---
+
+<br><br>
 
 ## Using prepared file system images
 

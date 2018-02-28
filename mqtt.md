@@ -105,8 +105,6 @@ Returns **True** if successfully subscribed, **False** if not.
 ## mqtt.stop()
 
 Stop the mqtt client task. Used resources are freed.
-
-Returns **True** if successfully subscribed, **False** if not.
 <br>
 
 ## mqtt.start()
@@ -117,8 +115,6 @@ Start the stopped mqtt client task.
 ## mqtt.free()
 
 Stop the mqtt client task. Free resources and destroy the mqtt object
-
-Returns **True** if successfully subscribed, **False** if not.
 
 <br>
 

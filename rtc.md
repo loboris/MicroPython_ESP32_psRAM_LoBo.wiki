@@ -63,20 +63,25 @@ Return **True** if the system time was synced from NTP server, **False** if not.
 
 ## rtc.wake_on_ext0(pin [,level])
 
-Enable external interrupt **#0** on gpio **pin**.
+Enable external interrupt **#0** on gpio level.
 
-**level** is the pin state on which the interrupt wil be activated **0** | **1** <br>
+**pin**  a Pin object to be used for wake up
+**level** is the pin state on which the interrupt will be activated **0** | **1** <br>
 Valid pins are: 0, 2, 4, 12-15, 25-27, 32-39
 
 To disable external interrupt #0, execute `rtc.wake_on_ext0(None)`
 
 
-## rtc.wake_on_ext1(pin [,level])
+## rtc.wake_on_ext1(pins [,level])
 
-Enable external interrupt **#1** on gpio **pin**.
+Enable external interrupt **#1** on **multiple** pins.
 
+**pins** _tuple_ of Pin objects to be used as wakeup source: `(Pin(x), Pin(y), ..., Pin(z))`<br>
 **level** is the pin state on which the interrupt wil be activated **0** | **1** <br>
 Valid pins are: 0, 2, 4, 12-15, 25-27, 32-39
+
+If **level** is set to `0`, **all** pins must be at **low** level to wake up.<br>
+If **level** is set to `1`, **any** pin at high level will wake up.
 
 To disable external interrupt #1, execute `rtc.wake_on_ext1(None)`
 

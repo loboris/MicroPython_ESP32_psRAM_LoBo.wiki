@@ -135,5 +135,28 @@ This command (and optional data) can be anylized in callback function and some a
 The content of the _slave buffer_ san be **set** or **read** from MicroPython at any time.
 
 Separate **callback** functions can be defined for **read**, **write** and **command** events.
+<br><br>
 
+### `i2c.setdata(buf, addr)`
 
+Set the content of the **slave buffer** at address `addr` from buffer object `buf`<br>
+Can only be used in **slave** mode.
+<br><br>
+
+### `i2c.getdata(addr, length)`
+
+Get the `length` bytes from the **slave buffer** at address `addr`<br>
+Bytearray of read bytes is returned.<br>
+Can only be used in **slave** mode.
+<br><br>
+
+### `i2c.slavewrite(buf)`
+
+Write the content of the buffer object `buf` to the I2C slave **transimt buffer**<br>
+The **master** must ready to **read** that data.<br>
+Can be used, for example, from **command** callback function as a response to some **master** command.<br>
+Can only be used in **slave** mode.
+
+### `i2c.callback(type, func)`
+
+Can only be used in **slave** mode.

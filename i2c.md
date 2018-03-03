@@ -154,7 +154,7 @@ Can only be used in **slave** mode.
 ### `i2c.slavewrite(buf)`
 
 Write the content of the buffer object `buf` to the I2C slave **transimt buffer**<br>
-The **master** must ready to **read** that data.<br>
+The **master** must be ready to **read** that data.<br>
 Can be used, for example, from **command** callback function as a response to some **master** command.<br>
 Can only be used in **slave** mode.
 

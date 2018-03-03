@@ -454,11 +454,12 @@ Arguments `cc`, `attach`, `server`, `port` and `protocol` are optional. They are
 | to | the recipient's email address.<br>String argument can be entered to send to the single recipient.<br>Tuple of strings can be entered to send to multiple recipients. |
 | subject | String argument, the email _subject_ |
 | msg | String argument, the email _body_ |
-| cc | Optional; the _CC_ recipient's email address.<br>String argument can be entered to send to the single _CC_ recipient.<br>Tuple of strings can be entered to send to multiple __CC__ recipients. |
-| attach | Optional; name(s) of the file(s) to be attached to the email.<br>String argument can be entered to attach single file.<br>Tuple of file names can be entered to attach multiple files. |
+| cc | Optional; the _Cc_ (Carbon Copy) recipient's email address.<br>String argument can be entered to send to the single _Cc_ recipient.<br>Tuple of strings can be entered to send to multiple __Cc__ recipients. |
+| bcc | Optional; the _Bcc_ (Blind Carbon Copy) recipient's email address.<br>String argument can be entered to send to the single _Bcc_ recipient.<br>Tuple of strings can be entered to send to multiple __Bcc__ recipients. |
+| attach | Optional; name(s) of the file(s) to be attached to the email.<br>String argument can be entered to attach single file.<br>Tuple of file names can be entered to attach multiple files (max 4). |
 | server | Optional; Default: `smtp.gmail.com`, SMTP server domain name or IP address.
 | port | Optional; Default: `465`, SMTP server port.
-| protocol | Optional; Default: `SMTPS`, use secure or unsecure protocol<br>Constants `curl.MMTP` or `curl.MMTP` can be used |
+| protocol | Optional; Default: `SMTPS`, use secure or unsecure protocol<br>Constants `curl.SMTP` or `curl.SMTPS` can be used |
 
 Returns `True` on success, `False` on error.
 

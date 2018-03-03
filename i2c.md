@@ -159,4 +159,21 @@ Can only be used in **slave** mode.
 
 ### `i2c.callback(type, func)`
 
+Register the **callback** function for **slave** events.
+
+The `type` argument can be:
+* `machine.I2C.CB_READ` the function is executed when **master** reads the data from the slave buffer
+* `machine.I2C.CB_WRITE` the function is executed when **master** writtes the data to the slave buffer
+* `machine.I2C.CB_DATA` the function is executed when **master** sends the command with optional data to the slave
+
+**read** & **write** callback functions receives the **tupple** argument:<br>
+`(type, address, length, data)`<br>
+`type` is `0` for read operation and `1` for write operation<br>
+`data` is bytearray with data sent or received to/from **master**
+
+**data** callback receives the **tupple** argument:
+`(cmd, data)`<br>
+`cmd` is the command received from **master** in range 0x20 - 0xFF<br>
+`data` is bytearray of data received from **master**, or `None` if only command is received.
+
 Can only be used in **slave** mode.

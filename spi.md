@@ -28,10 +28,7 @@ This class includes full support for using ESP32 **SPI** peripheral in **master*
 | `moosi` | SPI MISI pin; Can be entered as integer pin number or `machine.Pin` object |
 | `miso` | SPI MISO pin; Can be entered as integer pin number or `machine.Pin` object |
 | `cs` | Optional; SPI CS pin; Can be entered as integer pin number or `machine.Pin` object.<br>If set, CS activation and deactivation is handled by the driver, if not set, SPI select and deselect must be handled by user |
-| `duplex` | Select wether SPI operates in **fullduplex** or **halfduplex** mode<br>
-In **fullduplex** mode SPI writes and reads data at the same time<br>
-In **halfduplex** mode SPI writes data first, then reads data<br>
-Default: `True` |
+| `duplex` | Select wether SPI operates in **fullduplex** or **halfduplex** mode<br>In **fullduplex** mode SPI writes and reads data at the same time<br>In **halfduplex** mode SPI writes data first, then reads data<br>Default: `True` |
 
 Only `sck`, `mosi` and `miso` are required, all the other arguments are optional and will be set to the default values if not given.
 <br>

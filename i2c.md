@@ -113,3 +113,27 @@ Write the address to the i2c device with address `addr`, then write the content 
 Can only be used in **master** mode.
 <br><br>
 
+---
+
+## **SLAVE** mode
+
+The I2C device can be configured to run in **slave** mode
+
+The master <-> slave communication is performed via the **slave** bufer, size of which is configured on creating the I2C object.<br>
+The **master** can perform three kinds of operations with MicroPython I2C **slave**:
+* **read** from slave buffer issuing the following command sequence:
+  * **write** the 2-byte **address** & 2-byte **length** to MicroPython I2C slave. The address range and lenght must be set according to MicroPython I2C slave buffer size
+  * **read** length bytes from MicroPython I2C slave
+* **write** to the slave buffer issuing the following command sequence:
+  * **write** 2-byte **address** following with data to MicroPython I2C slave.<br>
+The address range must be from **`0x1000`** to **`0x1000` + slave_buffer_size - 1**<br>
+The `0x1000` address offset is used to distingush the read and write operations.
+* send **command** with optional data to the slave
+  * The master can send any command in range `0x20` to `0xFF` to the MicroPython I2C slave.<br>
+This command (and optional data) can be anylized in callback function and some action taken
+
+The content of the _slave buffer_ san be **set** or **read** from MicroPython at any time.
+
+Separate **callback** functions can be defined for **read**, **write** and **command** events.
+
+

@@ -19,10 +19,10 @@ This class includes full support for using ESP32 **SPI** peripheral in **master*
 
 | Argument | Description |
 | - | - |
-| `spihost` | The hardware SPI host<br>`machine-SPI-HSPI` (1) or `machine.SPI.VSPI` (2) can be used<br>Default: `1` |
+| `spihost` | The hardware SPI host<br>`machine-SPI.HSPI` (1) or `machine.SPI.VSPI` (2) can be used<br>Default: `1` |
 | `baudrate` | SPI clock speed in Hz; Default: 1000000 |
-| `polarity` | SPI polarity; `0` or `1; Default: 0 |
-| `phase` | SPI phase; `0` or `1`; Default: 0<br>polarity & phase defines the SPI operating mode: `mode = (polarity<<1) + phase` |
+| `polarity` | SPI polarity; `0` or `1`; Default: 0 |
+| `phase` | SPI phase; `0` or `1`; Default: 0<br>polarity & phase defines the SPI operating **mode** (0-3):<br>`mode = (polarity<<1) + phase` |
 | `firstbit` | Send MSB or LSB bit first; default: MSB<br>use constants `machine.SPI.MSB` or `machine.SPI.LSB` |
 | `sck` | SPI SCK pin; Can be entered as integer pin number or `machine.Pin` object |
 | `moosi` | SPI MISI pin; Can be entered as integer pin number or `machine.Pin` object |

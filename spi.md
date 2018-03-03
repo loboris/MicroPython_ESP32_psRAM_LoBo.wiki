@@ -15,7 +15,7 @@ This class includes full support for using ESP32 **SPI** peripheral in **master*
 
 ## Create the SPI instance object
 
-### `spi = machine.spi(spihost, baudrate, polarity, phase, firstbit, sck, mosi, miso, cs, duplex, bits)`
+### `spi = machine.spi(spihost, baudrate, polarity, phase, firstbit, sck, mosi, miso, cs, duplex)`
 
 | Argument | Description |
 | - | - |

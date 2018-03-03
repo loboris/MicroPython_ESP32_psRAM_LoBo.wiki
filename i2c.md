@@ -183,6 +183,8 @@ Can only be used in **slave** mode.
 
 ---
 
+Example:
+
 ```python
 import machine
 
@@ -252,4 +254,138 @@ b'ABCDEFGH'
 >>> READ: addr=128, len=8, data=b'ABCDEFGH'
 
 >>> 
+```
+
+---
+
+## I2C Low level commands
+
+The low level I2C commands are provided.<br>
+It is **not recommended** to use them for comunication with with I2C devices, but they can be useful in some special usage cases.<br>
+They can also be used to demonstrate the I2C protocol for educational purposes.
+
+All low level commands must be placed between **begin** and **end** command.<br>
+The individual comands are not sent to the device imediately, but are rather **queued** until the **end** command is executed.
+
+The low level commands can only be used in **master** mode.
+
+<br><br>
+
+### `i2c.begin(rxbuf_len)`
+
+Initializes the low level queue and prepares for other low level commands.<br>
+If `rxbuf_len` is > `0`, allocates the low lewel commands receive buffer.<br>
+If no **read** commands are used between **begin** - **end** sequence, no read buffer is used and `rxbuf_len` can be set to `0`
+<br><br>
+
+### `isc.start()`
+
+Queues the I2C **start** signal.
+<br><br>
+
+### `isc.stop()`
+
+Queues the I2C **stop** signal.
+<br><br>
+
+### `isc.address(addr, mode)`
+
+Queues the I2C device address and transactiom mode (read or write).<br>
+For `mode` argument use the constants `machine.I2C.WRITE` (0) or `machine.I2C.READ` (1)
+<br><br>
+
+### `isc.write_byte(val)`
+
+Writes a single byte, `val`, to the queue.
+<br><br>
+
+### `isc.write_bytes(buf)`
+
+Writes bytes from buffer object `buf` to the queue.
+<br><br>
+
+### `isc.read_byte()`
+
+Queue reading single byte from I2C device.
+<br><br>
+
+### `isc.read_bytes(length)`
+
+Queue reading `length` bytes from I2C device.
+<br><br>
+
+### `i2c.end()`
+
+Execute all queued commands. The acctual I2C transaction to I2C slave is performed at this time.
+If there were some **read** commands in the command sequence, returns the bytearray of the read bytes.
+<br><br>
+
+Example<br>
+Configure master amd slave I2C instances as in previous example:
+
+```python
+# ==============================
+# Test low level commands usage
+# Write to MicroPython I2C slave
+# ==============================
+def test(adr, data):
+    address = bytearray(2)
+    address[0] = ((adr >> 8) & 0x0F) | 0x10
+    address[1] = adr & 0xFF
+
+    adrlen = bytearray(4)
+    adrlen[0] = (adr >> 8) & 0x0F
+    adrlen[1] = adr & 0xFF
+    adrlen[2] = (len(data) >> 8) & 0xFF 
+    adrlen[3] = len(data) & 0xFF 
+
+    # === write data to address ===
+    m.begin(0)
+    m.start()
+    m.address(32, m.WRITE)
+    m.write_bytes(address)
+    m.write_bytes(data)
+    m.stop()
+    m.end()
+
+    # === read the data back ===
+    # send address and length
+    m.begin(0)
+    m.start()
+    m.address(32, m.WRITE)
+    m.write_bytes(adrlen)
+    m.stop()
+    m.end()
+    # read data
+    m.begin(256)
+    m.start()
+    m.address(32, 1)
+    m.read_bytes(len(data))
+    m.stop()
+    res = m.end()
+    print(res)
+
+def testcmd(cmd, data):
+    cmd = cmd & 0xFF
+    if cmd < 0x20:
+        cmd = 20
+    m.begin(0)
+    m.start()
+    m.address(32, m.WRITE)
+    m.write_byte(cmd)
+    m.write_bytes(data)
+    m.stop()
+    m.end()
+
+>>> test(64, "Test low level commands")
+b'Test low level commands'
+>>> WRITE: addr=64, len=23, data=b'Test low level commands'
+READ: addr=64, len=23, data=b'Test low level commands'
+
+>>> 
+>>> testcmd(78, "Low level commands sending command&data")
+>>> DATA received: cmd=78, trans_len=40, data_len=39, data=b'Low level commands sending command&data'
+
+>>> 
+
 ```

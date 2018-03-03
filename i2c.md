@@ -7,7 +7,8 @@
 ---
 
 This class includes full support for using ESP32 **I2C** peripheral<br>
-Both master and slave modes are supported.
+Both **master** and **slave** modes are supported.<br>
+Master and slave modes can be used at the same time, on different I2C interfaces.
 
 ---
 
@@ -172,8 +173,83 @@ The `type` argument can be:
 `data` is bytearray with data sent or received to/from **master**
 
 **data** callback receives the **tupple** argument:
-`(cmd, data)`<br>
+`(cmd, trans_len, data_len, data)`<br>
 `cmd` is the command received from **master** in range 0x20 - 0xFF<br>
+`trans_len` is the total length of the i2c transaction
+`data_len` is the length of the received data
 `data` is bytearray of data received from **master**, or `None` if only command is received.
 
 Can only be used in **slave** mode.
+
+---
+
+```python
+import machine
+
+def i2c_cb(res):
+    t = res[0] # i2c slave event type
+    if t == 0:
+        print("READ: addr={}, len={}, data={}".format(res[1], res[2], res[3]))
+    elif t == 1:
+        print("WRITE: addr={}, len={}, data={}".format(res[1], res[2], res[3]))
+
+def data_cb(res):
+    print("DATA received: cmd={}, trans_len={}, data_len={}, data={}".format(res[0], res[1], res[2], res[3]))
+
+m = machine.I2C(0, sda=21, scl=22)
+s = machine.I2C(1, mode=machine.I2C.SLAVE, sda=25, scl=26, slave_bufflen=512)
+
+s.callback(s.CB_READ, i2c_cb)
+s.callback(s.CB_WRITE, i2c_cb)
+s.callback(s.CB_DATA, data_cb)
+
+>>> m
+I2C (Port=0, Mode=MASTER, Speed=100000 Hz, sda=21, scl=22)
+>>> s
+I2C (Port=1, Mode=SLAVE, Speed=100000 Hz, sda=25, scl=26, addr=32, buffer=512 B)
+     ReadCB=True, WriteCB=True, DataCB=True
+     I2C task minimum free stack: 432
+>>> 
+
+# Master: scan the I2C bus
+>>> m.scan()
+[32]
+>>> 
+
+# Master: write 8 bytes to the slave at address 0x0000
+#         0x1000 offset is used to signal the write operation
+>>> m.writeto_mem(32, 0x1000, "12345678")
+8
+>>> WRITE: addr=0, len=8, data=b'12345678'
+>>> 
+
+# Master: read 8 bytes from the slave at address 0x0000
+>>> m.readfrom_mem(32, 0x08, 8, adrlen=4)
+b'12345678'
+>>> READ: addr=0, len=8, data=b'12345678'
+>>> 
+
+# Master: write command and data to slave 
+>>> m.writeto(32, "\x7CHi, ESP32 i2c slave, please act according to mommand 0x7C.")
+59
+>>> DATA received: cmd=124, trans_len=59, data_len=58, data=b'Hi, ESP32 i2c slave, please act according to mommand 0x7C.'
+>>> 
+
+# Slave: send data directly to master
+>>> s.slavewrite("Hi from MicroPython I2C slave")
+29
+>>> m.readfrom(32, 29)
+b'Hi from MicroPython I2C slave'
+>>> 
+
+# Slave: Set the slave buffer content at address 0x0080
+>>> s.setdata("ABCDEFGH", 0x80)
+>>> s.getdata(0x80, 8)
+b'ABCDEFGH'
+# Master: read 8 bytes from the slave at address 0x0080
+>>> m.readfrom_mem(32, 0x00800008, 8, adrlen=4)
+b'ABCDEFGH'
+>>> READ: addr=128, len=8, data=b'ABCDEFGH'
+
+>>> 
+```

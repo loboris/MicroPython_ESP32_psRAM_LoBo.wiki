@@ -1,5 +1,3 @@
-## Editing in progress...
-
 # **machine** Module
 
 ## Class **I2C**

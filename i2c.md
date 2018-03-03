@@ -128,7 +128,7 @@ The **master** can perform three kinds of operations with MicroPython I2C **slav
 * **write** to the slave buffer issuing the following command sequence:
   * **write** 2-byte **address** following with data to MicroPython I2C slave.<br>
 The address range must be from **`0x1000`** to **`0x1000` + slave_buffer_size - 1**<br>
-The `0x1000` address offset is used to distingush the read and write operations.
+The `0x1000` address offset is used to distinguish the read and write operations.
 * send **command** with optional data to the slave
   * The master can send any command in range `0x20` to `0xFF` to the MicroPython I2C slave.<br>
 This command (and optional data) can be anylized in callback function and some action taken

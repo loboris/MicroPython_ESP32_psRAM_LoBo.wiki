@@ -25,6 +25,7 @@
   * [[RTC|rtc]]
   * [[Timer|timer]]
   * [[UART|uart]]
+  * [[I2C|i2c]]
 * [[Display module|display]]
 * [[SSH Module|ssh]]
 * [[Curl Module|curl]]
@@ -56,6 +57,7 @@
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc
 [timer]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer
 [uart]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/uart
+[i2c]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/i2c
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread
 [ssh]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/ssh

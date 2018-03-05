@@ -8,8 +8,8 @@
 > This repository contains all the tools and sources necessary to **build working MicroPython firmware** which can fully use the advantages of **4MB** (or more) of **psRAM**.<br>
 > It is **huge difference** between MicroPython running with **less than 100KB** of free memory and running with **4MB** of free memory.
 
-<br>
-
+***
+You can discuss about this MicroPython port on its [forum](http://loboris.eu/forum).
 ***
 
 ESP32 can use external **SPIRAM** (psRAM) to expand available RAM up to 16MB.<br>

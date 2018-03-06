@@ -25,3 +25,32 @@ Example of FileZilla settings:
 <br>
 [[images/FileZilla_1.png|General Settings]]
 [[images/FileZilla_2.png|Transfer Settings]]
+
+---
+
+```python
+# connect to a WIFI AP, sync time and start telnet and FTP server
+# Paste it in the Python command line (REPL)
+# Then you can connect to the IP of your ESP32 in FTP (passive mode) or in telnet !
+
+wifi_ssid = "my_home_ssid"
+wifi_passwd = "my_wifi_password"
+my_timezone = "CET-1CEST" # found in second field, text before the coma, in https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/blob/master/MicroPython_BUILD/components/micropython/docs/zones.csv
+
+import network
+import machine
+import time
+
+sta_if = network.WLAN(network.STA_IF); sta_if.active(True)
+sta_if.connect(wifi_ssid, wifi_passwd)
+
+time.sleep(6)
+sta_if.ifconfig()
+
+rtc = machine.RTC()
+rtc.init((2018, 01, 01, 12, 12, 12))
+rtc.ntp_sync(server= "", tz=my_timezone, update_period=3600)
+network.ftp.start(user="micro", password="python", buffsize=1024, timeout=300)
+network.telnet.start(user="micro", password="python", timeout=300)
+print("IP of this ESP32 is : " + sta_if.ifconfig()[0])
+```

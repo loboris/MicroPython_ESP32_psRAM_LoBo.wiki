@@ -12,7 +12,7 @@ To compile with ESP-IDF you need to get the following packages:
 `sudo apt-get install git wget make libncurses-dev flex bison gperf python python-serial`<br>
 
 **Arch:**<br>
-`sudo pacman -S --needed gcc git make ncurses flex bison gperf python2-pyserial`
+`sudo pacman -S --needed gcc git make ncurses flex bison gperf python2-pyserial python-pyserial`
 
 **Mac OS**:<br>
 `sudo easy_install pip`<br>

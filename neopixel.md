@@ -23,18 +23,18 @@ Up to 8 Neopixel strips can be used, 1~1024 pixels each.
 
 ---
 
-Before using the display, the **machine** module must be imported and the instance of the **Neopixel** class has to be created:
+Before using the neopixel, the **machine** module must be imported and the instance of the **Neopixel** class has to be created:
 
-### np = machine(pin, pixels, type)
+### np = machine.Neopixel(pin, pixels, type)
 
 **pin** can be given as pin number or machine.Pin object.
 **pixels** is the number of the pixels, 1 ~ 1024
 **type**  Neopixel type: 0 (*machine.Neopixel.RGB*) for RGB LEDs, or 1 (*machine.Neopixel.RGBQ*) for RGBW LEDs
 
 ```python
-import display
-np = display.TFT(22, 115, 0)
-npw = display.TFT(machine.Pin(25), 24, machine.Neopixel.RGBW)
+import machine
+np = machine.Neopixel(22, 115, 0)
+npw = machine.Neopixel(machine.Pin(25), 24, machine.Neopixel.RGBW)
 ```
 
 #### Colors

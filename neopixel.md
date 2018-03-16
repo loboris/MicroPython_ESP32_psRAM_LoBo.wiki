@@ -39,7 +39,7 @@ npw = machine.Neopixel(machine.Pin(25), 24, machine.Neopixel.RGBW)
 
 #### Colors
 
-**color** value are given as 24 bit integer numbers, 8-bit per R,G,B color.<br>
+**color** values are given as 24 bit integer numbers, 8-bit per R,G,B color.<br>
 For example: **0xFF0000** represents the RED color.<br>
 The following color constants are defined and can be used as color arguments:<br>
 **BLACK, WHITE, RED, LIME, BLUE, YELLOW, CYAN, MAGENTA, SILVER, GRAY, MAROON, OLIVE, GREEN, PURPLE, TEAL, NAVY**

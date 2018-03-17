@@ -104,7 +104,7 @@ The color order can be set to any combination of 'R', 'G', 'B' and 'W' (for RGBW
 Without arguments, returns the current color order.
 
 
-### np.color_timings([(timings)])
+### np.timings([(timings)])
 
 Various Neopixels types may require different timings for encoding the **1** and **0** bits in comunication protocol.
 When Neopixel object is created, the default timings for **WS2812** are used for **RGB** type and **SK6812** timings for **RGBW** type.

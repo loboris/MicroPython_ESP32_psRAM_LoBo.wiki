@@ -57,27 +57,34 @@ Returns number of bytes available in the receive buffer.
 
 If no argument is given, reads all available bytes from the receive buffer.<br>
 If `len` argument is given, reads `len` bytes from the receive buffer.<br>
-If not enough bytes are available in the input buffer and uart timeout is set to a value greater than `0`, waits until `len` bytes are received or `timeout` ms expires.
+If not enough bytes are available in the input buffer and uart timeout is set to a value greater than `0`, waits until `len` bytes are received or `timeout` ms expires.<br>
 Returns bytearray of the read bytes.
 
 ## uart.readinto(buf [,len])
 
 If reads buffer `buf` length bytes from the receive buffer into `buf`.<br>
 If `len` argument is given, reads maximum of `len` bytes from the receive buffer.<br>
-If not enough bytes are available in the input buffer and uart timeout is set to a value greater than `0`, waits until buffer length or `len` bytes are received or `timeout` ms expires.
+If not enough bytes are available in the input buffer and uart timeout is set to a value greater than `0`, waits until buffer length or `len` bytes are received or `timeout` ms expires.<br>
+Returns bytearray of the read bytes.
 
-## uart.readline()
+## uart.readline([max_len])
 
 Reads all bytes from the receive buffer up to the line end character **`\n`**.<br>
-If the line end character is not found in the input buffer and uart timeout is set to a value greater than `0`, waits until line end character is received or `timeout` ms expires.
-Returns bytearray of the read bytes.
+If the line end character is not found in the input buffer and uart timeout is set to a value greater than `0`, waits until line end character is received or `timeout` ms expires.<br>
+If the timeout expires before **`\n`** is received, returns all available bytes from the receive buffer<br>
+If the line end character is not found in the input buffer and uart timeout is `0`, returns all available bytes from the receive buffer<br>
+Returns bytearray of the read bytes.<br>
+Line end character **`\n`** is incleded in the returned bytearray.
 
 ## uart.readln([timeout])
 
-Same as `uart.readline()` but waits for `lineend` string defined on creating the uart instance or set in `uart.init()`<br>
+Similar to `uart.readline()` but waits for **`lineend`** string defined on creating the uart instance or set in `uart.init()`<br>
 If the `timeout` argument is not given, the global uart's timeout walue is used.<br>
 If the `timeout` argument is given, waits for `timeout` ms.<br>
-Returns a `string`. Line end characters are included in the returned string.
+Returns a **`string`** of received characters.<br>
+Line end characters are included in the returned string.<br>
+If the **`lineend`** string is not found, returns **`None`**.<br>
+This method is **faster** than `uart.readline()`.
 
 ## uart.flush()
 

@@ -14,7 +14,7 @@
 * [[Network module|network]]
   * [[FTP Server|ftpserver]]
   * [[Telnet Server|telnetserver]]
-  * [[Mqtt Server|mqtt]]
+  * [[Mqtt client|mqtt]]
   * [[mDNS Server|mdns]]
   * [[GSM-PPPoS support|gsm]]
 * [[Machine module|machine]]

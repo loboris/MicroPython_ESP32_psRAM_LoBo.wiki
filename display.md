@@ -337,6 +337,24 @@ The tuple (touched, x, y) wil be returned.
 **x**, **y** - touch point coordinates, valid only if *touched=True*<br>
 If the optional argument *raw* is True, the raw touch controller coordinates are returned. Otherwise, the calibrated screen coordinates are returned.
 
+
+### `tft.get_bg()`
+
+Get the default background color<br>
+
+### `tft.get_fg()`
+
+Get the default foreground color<br>
+
+### `tft.set_bg(color)`
+
+Set the default background color<br>
+
+### `tft.set_fg(color)`
+
+Set the default foreground color<br>
+
+
 ***
 
 Touch calibration can be done using the frozen module **tpcalib**.

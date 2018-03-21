@@ -9,12 +9,14 @@ Two file systems are implemented: **internal** (Flash file system) and **externa
 The type and size of the Flash file system can be configured before the build using **menuconfig**<br>
 `→ MicroPython → File systems`.
 
-* The file system can be formated as **spiffs** or **FatFS**. FatFS uses esp-idf **wear leveling**
-* Start address in Flash, file system size, maximum number of opened files can be configured
+* Three file system types are available: **SPIFFS**, **FatFS** and **LittleFS**.<br>FatFS uses esp-idf **wear leveling**
+* Maximum number of opened files can be configured from _menuconfig_
+* Start address in Flash and file system size are configured automatically from **BUILD.sh** based on Flash size, partition layout and command line options
 * If using FatFS, *Code Page*, *Long file name support* and *max long file name length* can be configured in<br>
-`→ Component config → FAT Filesystem support` via **menuconfig**.<br>This setting is also valid for SDCard file system.
+`→ Component config → FAT Filesystem support` via **menuconfig**.<br>The settings are also valid for **SDCard** file system (which must be FAT32).
 
-Internal file system is mounted automatically at boot in **/flash** directory and cannot be unmounted.<br>
+Internal file system is mounted automatically at boot in **/flash** directory and cannot be unmounted (it is automatically unmounted before reset or deepsleep).<br>
+
 If the internal file system is not formated, it will be formated automatically on first boot and *boot.py* file will be created.
 
 ### External file system
@@ -23,10 +25,9 @@ SD card can be configured via **menuconfig** (*→ MicroPython → SD Card confi
 
 SD card can be connected in **SD** mode (*1-line* or *4-line*) or in **SPI** mode.
 
-In **SD** mode fixed pins must be used.<br>
-In **SPI** mode the pins used for MOSI, MISO, SCK and CS can be selected via **menuconfig**
-
-> Using SDCard in **SPI mode is not recommended**.<br>There are known issues when using SDCard in SPI mode and **Display** module at the same time.
+In **SD** mode the dedicated **sdio** pins must be used.<br>
+In **SPI** mode the default pins used for MOSI, MISO, SCK and CS can be selected via **menuconfig**.<br>
+The pins can also be configured from MicroPython, before mount, using the `uos.sdconfig` method.
 <br>
 
 ## SDCard connection to ESP32
@@ -63,7 +64,7 @@ This is fully compatible with SD card operation.
 
 ***
 
-SD card **must be formated** before it can be used in MicroPython. At the moment there is no option to format SD card from MicroPython.
+SD card **must be formated** to FAT32 format before it can be used in MicroPython. At the moment there is no option to format SD card from MicroPython.
 
 External file system can be **mounted**/**unmounted** using the following functions from **uos** module:
 
@@ -80,7 +81,7 @@ External file system can be **mounted**/**unmounted** using the following functi
 
 For `mode` argument use one of the constants `uos.1LINE`, `uos.4LINE` or `uos.SPI`
 
-If **SPI mode** is selected, `clk, mosi, miso, cs` argumnts are mandatory.
+If **SPI mode** is selected, `clk, mosi, miso, cs` arguments are mandatory.
 
 If this method is not executed, sdcard interface will be configured according to the defaults configured via **menuconfig**
 

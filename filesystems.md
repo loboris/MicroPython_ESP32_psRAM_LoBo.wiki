@@ -84,6 +84,13 @@ If **SPI mode** is selected, `clk, mosi, miso, cs` argumnts are mandatory.
 
 If this method is not executed, sdcard interface will be configured according to the defaults configured via **menuconfig**
 
+```python
+# SDCard configuration for M5Stack
+uos.sdconfig(uos.SDMODE_SPI, clk=18, mosi=23, miso=19, cs=4)
+# SDCard configuration for Adafruit Feather wing
+uos.sdconfig(uos.SDMODE_SPI, clk=5, mosi=18, miso=19, cs=14)
+```
+
 ---
 
 <br><br>

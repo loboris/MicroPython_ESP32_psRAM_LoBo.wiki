@@ -89,6 +89,17 @@ If this method is not executed, sdcard interface will be configured according to
 uos.sdconfig(uos.SDMODE_SPI, clk=18, mosi=23, miso=19, cs=4)
 # SDCard configuration for Adafruit Feather wing
 uos.sdconfig(uos.SDMODE_SPI, clk=5, mosi=18, miso=19, cs=14)
+>>> os.mountsd()
+---------------------
+ Mode: SPI
+ Name: SU08G
+ Type: SDHC/SDXC
+Speed: default speed (25 MHz)
+ Size: 7580 MB
+  CSD: ver=1, sector_size=512, capacity=15523840 read_bl_len=9
+  SCR: sd_spec=2, bus_width=5
+
+>>> 
 ```
 
 ---

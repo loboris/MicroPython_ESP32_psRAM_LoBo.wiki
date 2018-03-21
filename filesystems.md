@@ -109,9 +109,11 @@ Speed: default speed (25 MHz)
 
 ## Using prepared file system images
 
+At the moment, there is no support for creating and flashing file system images for **LittleFS**
+
 ---
 
-#### Using prepared **SPIFFS** image
+### Using prepared **SPIFFS** image
 
 **Prepared** image file can be flashed to ESP32, if not flashed, filesystem will be formated after first boot.
 
@@ -134,7 +136,7 @@ to **flash the default spiffs image** *components/spiffs_image/spiffs_image.img*
 
 ---
 
-#### Using prepared **FatFS** image
+### Using prepared **FatFS** image
 
 **Prepared** image file can be flashed to ESP32, if not flashed, filesystem will be formated after first boot.
 

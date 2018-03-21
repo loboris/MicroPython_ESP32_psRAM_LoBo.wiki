@@ -79,7 +79,7 @@ External file system can be **mounted**/**unmounted** using the following functi
 
 `uos.sdconfig(mode [,clk, mosi, miso, cs])`
 
-For `mode` argument use one of the constants `uos.1LINE`, `uos.4LINE` or `uos.SPI`
+For `mode` argument use one of the constants `uos.SDMODE_1LINE`, `uos.SDMODE_4LINE` or `uos.SDMODE_SPI`
 
 If **SPI mode** is selected, `clk, mosi, miso, cs` arguments are mandatory.
 

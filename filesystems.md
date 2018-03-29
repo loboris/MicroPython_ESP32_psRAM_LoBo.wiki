@@ -109,7 +109,7 @@ Speed: default speed (25 MHz)
 
 ## Using prepared file system images
 
-When building/flashing file system image always use the the same flash and file system related options as for building the firmware.<br>
+When building/flashing file system image always use the the same flash and file system related **BUILD.sh** options as for building the firmware.<br>
 It is recommended to flash the file system image first, than to flash the firmware.
 
 ---

@@ -109,7 +109,8 @@ Speed: default speed (25 MHz)
 
 ## Using prepared file system images
 
-At the moment, there is no support for creating and flashing file system images for **LittleFS**
+When building/flashing file system image always use the the same flash and file system related options as for building the firmware.<br>
+It is recommended to flash the file system image first, than to flash the firmware.
 
 ---
 
@@ -120,7 +121,7 @@ At the moment, there is no support for creating and flashing file system images 
 
 SFPIFFS **image** can be **prepared** on host and flashed to ESP32:
 
-Copy the files to be included on spiffs into **components/spiffs_image/image/** directory. Subdirectories can also be added.
+Copy the files to be included on spiffs into **components/internalfs_image/image/** directory. Subdirectories can also be added.
 
 Execute:
 `./BUILD.sh makefs`
@@ -132,7 +133,7 @@ to create **spiffs image** in **build** directory and **flash** it to ESP32
 
 Execute:
 `./BUILD.sh copyfs`
-to **flash the default spiffs image** *components/spiffs_image/spiffs_image.img* to ESP32
+to **flash the default spiffs image** *components/spiffs_image/internalfs_image.img* to ESP32<br>You must manualy copy the created FS image from _build_ directory to *components/spiffs_image/internalfs_image.img* 
 
 ---
 
@@ -143,7 +144,7 @@ to **flash the default spiffs image** *components/spiffs_image/spiffs_image.img*
 
 FatFS **image** can be **prepared** on host and flashed to ESP32:
 
-Copy the files to be included on spiffs into **components/fatfs_image/image/** directory. Subdirectories can also be added.
+Copy the files to be included on FatFS into **components/internalfs_image/image/** directory. Subdirectories can also be added.
 
 Execute:
 `./BUILD.sh makefatfs`
@@ -155,7 +156,30 @@ to create **FatFS image** in **build** directory and **flash** it to ESP32
 
 Execute:
 `./BUILD.sh copyfatfs`
-to **flash the default FatFS image** *components/fatfs_image/fatfs_image.img* to ESP32
+to **flash the default FatFS image** *components/internalfs_image/internalfs_image.img* to ESP32<br>You must manualy copy the created FS image from _build_ directory to *components/spiffs_image/internalfs_image.img*
+
+---
+
+### Using prepared **LittleFS** image
+
+**Prepared** image file can be flashed to ESP32, if not flashed, filesystem will be formated after first boot.
+
+
+LittleFS **image** can be **prepared** on host and flashed to ESP32:
+
+Copy the files to be included on LittleFS into **components/internalfs_image/image/** directory. Subdirectories can also be added.
+
+Execute:
+`./BUILD.sh makelfsfs`
+to create **FatFS image** in **build** directory **without flashing** to ESP32
+
+Execute:
+`./BUILD.sh flashlfsfs`
+to create **FatFS image** in **build** directory and **flash** it to ESP32
+
+Execute:
+`./BUILD.sh copylfsfs`
+to **flash the default FatFS image** *components/fatfs_image/internalfs_image.img* to ESP32<br>You must manualy copy the created FS image from _build_ directory to *components/spiffs_image/internalfs_image.img*
 
 ---
 

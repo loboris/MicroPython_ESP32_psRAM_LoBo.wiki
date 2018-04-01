@@ -53,7 +53,8 @@ If extended timer is selected, timer **0** must already be configured in **EXTBA
 | callback | Default: None<br>The Python callback function to be executed on timer event |
 | dbgpin | Default: -1 (not used)<br>GPIO pin to be used as debug output.<br>If used, the gpio level will toggle on each timer event. |
 
-All arguments must be given as **kw** arguments (period=1000, mode=....)
+All arguments must be given as **kw** arguments (period=1000, mode=....)<br>
+The timer of the type **CHRONO** is not started after `timer.init()`.
 <br><br>
 
 

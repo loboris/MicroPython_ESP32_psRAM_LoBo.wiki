@@ -4,8 +4,11 @@
 
 This module includes full support for using various GSM/GPRS modules connected via UART for Internet access as well as for sending/receiving SMS messages.
 
-2G, 3G or 4G modules can be used, tested with Simcom and Telit modules, but any module should work.
+2G, 3G or 4G modules can be used, tested with Simcom and Telit modules, but any module should work.<br><br>
 
+> To use this module **`→ Component config → LWIP → Enable PPP support`** must be enabled in **menuconfig**.<br>
+> Also enable **`→ Component config → LWIP → Enable PPP support → Enable PAP support`**.<br>
+> **`→ MicroPython → Modules → Use GSM module`** will then become visible and you may select it.
 ---
 
 ### Connecting the GSM module

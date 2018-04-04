@@ -87,7 +87,7 @@ All arguments, except for **type** are **KW** arguments.<br>
 | spihost | optional, default=HSPI_HOST, select ESP32 spi host, use constants: **HSPI_HOST** or **VSPI_HOST** |
 | width | optional, default=240, display phisical width in pixels (display's **smaller** dimension). |
 | height | optional, default=320, display phisical height in pixels (display's **larger** dimension). |
-| speed | optional, default=26000000, SPI speed for display comunication in Hz. Maximal usable speed depends on display type and the wiring length |
+| speed | optional, default=10000000, SPI speed for display comunication in Hz. Maximal usable speed depends on display type and the wiring length |
 | mosi | required, SPI MOSI pin number |
 | miso | required, SPI MISO pin number |
 | clk | required, SPI CLK pin number |
@@ -277,7 +277,9 @@ _Only uncompressed RGB 24-bit with no color space information BMP images can be 
 **scale** (bmp): image scale factor: 0 to 7; if scale>0, image is scaled by factor 1/(scale+1)<br>
 **type**: optional, set the image type, constants *tft.JPG* or *tft.BMP* can be used. If not set, file extension and/or file content will be used to determine the image type.
 
+> _WARNING_: Displaying images from SDCard connected in **SPI mode** will be very slow. In such a case, it is recommended to copy the image files to the internal file system.
 
+<br>
 ### `tft.setwin(x, y, x1, y1)`
 
 Set active display window to screen rectangle (x,y) - (x1,y1)

@@ -230,7 +230,7 @@ b'12345678'
 >>> 
 
 # Master: write command and data to slave 
->>> m.writeto(32, "\x7CHi, ESP32 i2c slave, please act according to mommand 0x7C.")
+>>> m.writeto(32, "\x7CHi, ESP32 i2c slave, please act according to command 0x7C.")
 59
 >>> DATA received: cmd=124, trans_len=59, data_len=58, data=b'Hi, ESP32 i2c slave, please act according to mommand 0x7C.'
 >>> 

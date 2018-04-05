@@ -27,7 +27,7 @@ You can use the `flash.sh` script, run it in its directory.
 **Edit the** `flash.sh` **and set the correct usb port for your board.**
 <br><br>
 
-## Download links:
+## Download links to the latest firmwares:
 
 <br>
 

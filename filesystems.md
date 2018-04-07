@@ -2,7 +2,7 @@
 
 This implementation of MicroPython uses native **esp-idf** support for file systems and esp-idf VFS.
 
-Two file systems are implemented: **internal** (Flash file system) and **external** (SDCard).
+Two file systems are implemented: **internal** (Flash file system) and **external** (SD Card).
 
 ### Internal file system
 
@@ -13,7 +13,7 @@ The type and size of the Flash file system can be configured before the build us
 * Maximum number of opened files can be configured from _menuconfig_
 * Start address in Flash and file system size are configured automatically from **BUILD.sh** based on Flash size, partition layout and command line options
 * If using FatFS, *Code Page*, *Long file name support* and *max long file name length* can be configured in<br>
-`→ Component config → FAT Filesystem support` via **menuconfig**.<br>The settings are also valid for **SDCard** file system (which must be FAT32).
+`→ Component config → FAT Filesystem support` via **menuconfig**.<br>The settings are also valid for **SD Card** file system (which must be FAT32).
 
 Internal file system is mounted automatically at boot in **/flash** directory and cannot be unmounted (it is automatically unmounted before reset or deepsleep).<br>
 
@@ -32,7 +32,7 @@ The pins can also be configured from MicroPython, before mount, using the `uos.s
 
 ## SD Card connection to ESP32
 
-| ESP32 pin     | SD name | SD pin | uSD pin | SPI pin | Notes                                                                |
+| ESP32 pin     | SD name | SD pin | <span>&#181;</span>SD pin | SPI pin | Notes                                                                |
 |       -       |     -   |   -    |    -    |    -    |                                   -                                  |
 | GPIO14 (MTMS) | CLK     |  5     |  5      | SCK     | 10k pullup in SD mode                                                |
 | GPIO15 (MTDO) | CMD / DI |  2     |  3      | MOSI    | 10k pullup, both in SD and SPI modes                                 |
@@ -45,7 +45,7 @@ The pins can also be configured from MicroPython, before mount, using the `uos.s
 | VDD   (3.3V)  | VDD     |  4     |  4      |         |                                                                      |
 | GND     | GND<br>VSS<br>VSS1,VSS2     |  3&6   |  6      |         |                                                                      |
 
-SDcard pinout / uSDcard pinout (Contacts view):<br>
+SD card pinout / <span>&#181;</span>SD card pinout (Contacts view):<br>
 [[images/sd-card-pinout.png|SDcard pinout]]
 
 > **Note**:<br>**GPIO12 (MTDI)** is used as a **bootstrapping pin** to select output voltage of an internal regulator which powers the flash chip (VDD_SDIO).
@@ -55,7 +55,7 @@ SDcard pinout / uSDcard pinout (Contacts view):<br>
 > * For boards which use 1.8V flash chip (e.g. WROVER), GPIO12 **needs** to be pulled high at reset.<br>
 This is fully compatible with SD card operation.
 > * On boards which use the internal regulator and a 3.3V flash chip (e.g. ESP-WROOM-32), **GPIO12 must be low at reset**.<br>This is **incompatible** with SD card operation.<br>
-> In most cases, **external pullup can be omitted** and an internal pullup can be enabled using a `gpio_pullup_en(GPIO_NUM_12);` call. **_This is handled by SDCard driver._**<br><br>
+> In most cases, **external pullup can be omitted** and an internal pullup can be enabled using a `gpio_pullup_en(GPIO_NUM_12);` call. **_This is handled by SD Card driver._**<br><br>
 > Another option is to **burn the flash voltage selection efuses**.<br>
 > This will **permanently select 3.3V** output voltage for the internal regulator, and GPIO12 will not be used as a bootstrapping pin.<br>
 > Then it is safe to connect a pullup resistor to GPIO12.<br>
@@ -80,7 +80,7 @@ External file system can be **mounted**/**unmounted** using the following functi
 
 ---
 
-**Before** mounting the SDCard, the sdcard interface can be configured using the following method:
+**Before** mounting the SD Card, the sd card interface can be configured using the following method:
 
 `uos.sdconfig(mode [,clk, mosi, miso, cs])`
 
@@ -88,12 +88,12 @@ For `mode` argument use one of the constants `uos.SDMODE_1LINE`, `uos.SDMODE_4LI
 
 If **SPI mode** is selected, `clk, mosi, miso, cs` arguments are mandatory.
 
-If this method is not executed, sdcard interface will be configured according to the defaults configured via **menuconfig**
+If this method is not executed, sd card interface will be configured according to the defaults configured via **menuconfig**
 
 ```python
-# SDCard configuration for M5Stack
+# SD Card configuration for M5Stack
 uos.sdconfig(uos.SDMODE_SPI, clk=18, mosi=23, miso=19, cs=4)
-# SDCard configuration for Adafruit Feather wing
+# SD Card configuration for Adafruit Feather wing
 uos.sdconfig(uos.SDMODE_SPI, clk=5, mosi=18, miso=19, cs=14)
 >>> os.mountsd()
 ---------------------

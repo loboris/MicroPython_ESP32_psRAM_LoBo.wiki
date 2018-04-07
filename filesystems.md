@@ -30,7 +30,7 @@ In **SPI** mode the default pins used for MOSI, MISO, SCK and CS can be selected
 The pins can also be configured from MicroPython, before mount, using the `uos.sdconfig` method.
 <br>
 
-## SDCard connection to ESP32
+## SD Card connection to ESP32
 
 | ESP32 pin     | SD name | SD pin | uSD pin | SPI pin | Notes                                                                |
 |       -       |     -   |   -    |    -    |    -    |                                   -                                  |

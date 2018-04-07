@@ -35,15 +35,15 @@ The pins can also be configured from MicroPython, before mount, using the `uos.s
 | ESP32 pin     | SD name | SD pin | uSD pin | SPI pin | Notes                                                                |
 |       -       |     -   |   -    |    -    |    -    |                                   -                                  |
 | GPIO14 (MTMS) | CLK     |  5     |  5      | SCK     | 10k pullup in SD mode                                                |
-| GPIO15 (MTDO) | CMD     |  2     |  3      | MOSI    | 10k pullup, both in SD and SPI modes                                 |
-| GPIO2         | D0      |  7     |  7      | MISO    | 10k pullup in SD mode,<br>pull low to go into download mode             |
-| GPIO4         | D1      |  8     |  8      | N/C     | not used in 1-line SD mode;<br>10k pullup in 4-line SD mode             |
-| GPIO12 (MTDI) | D2      |  9     |  1      | N/C     | not used in 1-line SD mode;<br>10k pullup in 4-line SD mode (**Note**) |
-| GPIO13 (MTCK) | D3      |  1     |  2      | CS      | not used in 1-line SD mode,<br>card's D3 pin must have a 10k pullup |
-| N/C           | CD      |        |         |         | optional, not used                                                   |
-| N/C           | WP      |        |         |         | optional, not used                                                   |
-| VDD     3.3V  | VSS     |  4     |  4      |         |                                                                      |
-| GND     GND   | GND     |  3&6   |  6      |         |                                                                      |
+| GPIO15 (MTDO) | CMD / DI |  2     |  3      | MOSI    | 10k pullup, both in SD and SPI modes                                 |
+| GPIO2         | DAT0 / DO |  7     |  7      | MISO    | 10k pullup in SD mode,<br>(**Note**)  |
+| GPIO4         | DAT1    |  8     |  8      | N/C     | not used in 1-line SD mode;<br>10k pullup in 4-line SD mode             |
+| GPIO12 (MTDI) | DAT2    |  9     |  1      | N/C     | not used in 1-line SD mode;<br>10k pullup in 4-line SD mode (**Note**) |
+| GPIO13 (MTCK) | DAT3    |  1     |  2      | CS      | not used in 1-line SD mode,<br>card's DAT3 pin must have a 10k pullup |
+| N/C           | CD      |        |         |         | Card Detect, optional, not used by driver |
+| N/C           | WP      |        |         |         | Write Protect, optional, not used by driver |
+| VDD   (3.3V)  | VDD     |  4     |  4      |         |                                                                      |
+| GND     | GND<br>VSS<br>VSS1,VSS2     |  3&6   |  6      |         |                                                                      |
 
 SDcard pinout / uSDcard pinout (Contacts view):<br>
 [[images/sd-card-pinout.png|SDcard pinout]]
@@ -52,7 +52,7 @@ SDcard pinout / uSDcard pinout (Contacts view):<br>
 > This pin has an internal pulldown so if left unconnected it will read low at reset (selecting default 3.3V operation).<br>
 > When adding a pullup to this pin for SD card operation, consider the following:<br>
 > * For boards which don't use the internal regulator (VDD_SDIO) to power the flash, GPIO12 can be pulled high.
-> * For boards which use 1.8V flash chip (e.g. WROVER), GPIO12 needs to be pulled high at reset.<br>
+> * For boards which use 1.8V flash chip (e.g. WROVER), GPIO12 **needs** to be pulled high at reset.<br>
 This is fully compatible with SD card operation.
 > * On boards which use the internal regulator and a 3.3V flash chip (e.g. ESP-WROOM-32), **GPIO12 must be low at reset**.<br>This is **incompatible** with SD card operation.<br>
 > In most cases, **external pullup can be omitted** and an internal pullup can be enabled using a `gpio_pullup_en(GPIO_NUM_12);` call. **_This is handled by SDCard driver._**<br><br>
@@ -61,6 +61,11 @@ This is fully compatible with SD card operation.
 > Then it is safe to connect a pullup resistor to GPIO12.<br>
 > This option is suggested for production use.<br>
 `<esp-idf_path>/components/esptool_py/esptool/espefuse.py set_flash_voltage 3.3V`<br>
+> 
+> **GPIO2** pin is used as a **bootstrapping pin**, and should be low to enter UART download mode.<br>
+One way to do this is to connect GPIO0 and GPIO2 using a jumper, and then the auto-reset circuit on most development boards will pull GPIO2 low along with GPIO0, when entering download mode.<br>
+Some boards have pulldown and/or LED on GPIO2. LED is usually ok, but pulldown will interfere with D0 signals and must be removed. Check the schematic of your development board for anything connected to GPIO2. 
+
 
 ***
 

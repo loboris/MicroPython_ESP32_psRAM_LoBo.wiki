@@ -108,6 +108,19 @@ If the optional `upper_limit` argument is given, returns random number between `
 
 <br><br>
 
+## machine.internal_temp()
+
+Read the internal ESP32 temperature sensor<br>
+Returns tuple of raw value and the temperature in &deg;C<br>
+```python
+>>> import machine
+>>> machine.internal_temp()
+(134, 56.66666793823243)
+```
+
+
+<br><br>
+
 ## Non-volatile storage support
 
 > Non-volatile storage (NVS) is designed to store key-value pairs in flash.<br>

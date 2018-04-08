@@ -30,7 +30,7 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 
 | Argument | Description |
 | - | - |
-| baudrate | The baudrate to be used for this uart; default: `115200` |
+| baudrate | The baudrate to be used for this uart; default: `115200`<br>_The_ **actual** _baud rate may be slightly different than the set one due to ESP32 clock divider limitations._<br>The **actual** baudrate is shown when printing the uart status. |
 | bits | Number of bits transfered, 5 - 8; default: `8` |
 | parity | Parity generation:<br>`None` no parity, `0` Odd, `1` Even; default: `no parity` |
 | stop | Number of stop bits:<br>`1` one stop bit, `2` two stop bits, `3` 1.5 stop bits; default: `1` |

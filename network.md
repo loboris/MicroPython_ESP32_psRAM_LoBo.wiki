@@ -67,8 +67,8 @@ If the `config` argument is given (as tuple `(ip_address, net_mask, gateway_ip, 
 
 ### wlan.config(args)
 
-Configure various WiFi parameters.<br>
-The following parameters can be set:
+Configure various WiFi parameters or get their values.<br>
+The following parameters can be set/get:
 
 | Argument   | Description |
 |     -      |      -      |
@@ -76,12 +76,13 @@ The following parameters can be set:
 | `essid`    | Acces point SSID, **only in AP mode** |
 | `hidden`   | Do not broadcast SSID if set to `true`, **only in AP mode** |
 | `authmode` | Authentication mode, **only in AP mode**, use the following constants:<br> `network.AUTH_OPEN`, `network.AUTH_WEP`, `network.AUTH_WPA_PSK`,<br>`network.AUTH_WPA2_PSK`, `network.AUTH_WPA_WPA2_PSK` |
+| `wifimode` | Get WiFi mode, STA or AP; **Get only** |
 | `password` | Set password; **Set only**, **only in AP mode** |
 | `channel`  | WiFi channel used, **only in AP mode** |
 | `dhcp_hostname` | This device DHCP host name |
 
-To set the parameter(s) use `wlan.config(arg=value [,arg1=value1 [, .... ]])` format, multiple arguments can be entered.<br>
-To get the parameter use `wlan.config('arg')` format. Only one argument is allowed.<br>
+To **set** the parameter(s) use `wlan.config(arg=value [,arg1=value1 [, .... ]])` format, multiple arguments can be entered.<br>
+To **get** the parameter use `wlan.config('arg')` format. Only one argument is allowed.<br>
 
 
 ***

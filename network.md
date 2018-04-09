@@ -43,7 +43,7 @@ If the ftp and/or telnet services were started, they will be stopped.<br>
 Always execute `wlan.active(False)` before changing WiFi operating mode (STA<->AP)<br><br>
 If `True` argument is given, start the WiFi (it it was stopped).<br>
 Returns the new WiFi status.<br>
-The ftp and/or telnet services will **not** be started automatically.<br><br>
+The ftp and/or telnet services will **not** be started automatically.<br>
 
 ### wlan.isconnected()
 
@@ -52,6 +52,27 @@ Returns `True` if WiFi interface is connected to AP and has walif IP address, ot
 If WiFi operates in **AP** mode:<br>
 Returns `True` if WiFi interface is started and there is at least one station connected, otherwise returns `False`.<br><br>
 
+### wlan.ifconfig([config])
+
+Get or set TCP/IP adapter configuration.<br>
+With no argument returns the current configuration as tuple `(ip_address, net_mask, gateway_ip, DNS_ip)`.<br>
+If the `config` argument is given (as tuple `(ip_address, net_mask, gateway_ip, DNS_ip)`), set the configuration. Retruns `None`.<br>
+
+### wlan.connect([ap_ssid [, ap_pass [, chan ]]])
+
+Only available if WiFi was started in **STA** mode.<br>
+Connects to access point using the given arguments.<br>
+For the first connect, at least `ap_ssid` should be given.<br>
+
+### wlan.disconnect()
+
+Only available if WiFi was started in **STA** mode.<br>
+Disconnects from the access point.<br>
+
+### wlan.status(arg)
+
+Returns the status for the WiFi characteristic specified by `arg`.<br>
+For now only one `arg` can be used: `'stations'` for which a tuple of MAC addresses of the connected stations is returned if WiFi operates in **AP** mode.<br>
 
 
 ***

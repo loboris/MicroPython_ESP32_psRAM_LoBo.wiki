@@ -23,6 +23,39 @@ ap.config(authmode=network.AUTH_WPA_PSK, password='paSSwoRD')
 ```
 <br>
 
+## Create WLAN instance object:
+
+### wlan = network.WLAN([mode])
+
+Create a WLAN instance object in **STA** (Station) or **AP** (access point) mode.<br>
+For `mode` argument use constants `network.STA_IF` or `network.AP_IF`.<br>
+If `mode` argument is not given, it defaults to `network.STA_IF`.<br>
+WiFi interface is automatically started, it is not necessary to execute `wlan.active(True)`.
+<br>
+
+### wlan.active([True|False])
+
+Check the WiFi status if no argument is given.<br>
+Returns `True` if WiFi is started, `False` if WiFi is not started.<br><br>
+If `False` argument is given, stop the WiFi (it it was started) and free all used resources.<br>
+Returns the new WiFi status.<br>
+If the ftp and/or telnet services were started, they will be stopped.<br>
+Always execute `wlan.active(False)` before changing WiFi operating mode (STA<->AP)<br><br>
+If `True` argument is given, start the WiFi (it it was stopped).<br>
+Returns the new WiFi status.<br>
+The ftp and/or telnet services will **not** be started automatically.<br><br>
+
+### wlan.isconnected()
+
+If WiFi operates in **STA** mode:<br>
+Returns `True` if WiFi interface is connected to AP and has walif IP address, otherwise returns `False`.<br><br>
+If WiFi operates in **AP** mode:<br>
+Returns `True` if WiFi interface is started and there is at least one station connected, otherwise returns `False`.<br><br>
+
+
+
+***
+
 ## WiFi events handling
 
 It is possible to define the **callback function** which is executed on various **WiFi events**.

@@ -11,8 +11,9 @@
 Create a WLAN instance object in **STA** (Station) or **AP** (access point) mode.<br>
 For `mode` argument use constants `network.STA_IF` or `network.AP_IF`.<br>
 If `mode` argument is not given, it defaults to `network.STA_IF`.<br>
-WiFi interface is automatically started, it is not necessary to execute `wlan.active(True)`.
-<br>
+WiFi interface is automatically started, it is not necessary to execute `wlan.active(True)`.<br><br>
+If the WiFi was already started, the **mode** will not be changed if different then the previous one.<br>
+If you need to change the mode, stop the Wifi with `wlan.active(False)` first, then create the new instance with different mode.<br><br>
 
 ## Methods
 

@@ -74,6 +74,12 @@ Disconnects from the access point.<br>
 Returns the status for the WiFi characteristic specified by `arg`.<br>
 For now only one `arg` can be used: `'stations'` for which a tuple of MAC addresses of the connected stations is returned if WiFi operates in **AP** mode.<br>
 
+### wlan.scan()
+
+Scan WiFi network and return the list of available access points.<br>
+Each list entry is a tuple with the following items:<br>
+`(ssid, bssid, primary_chan, rssi, auth_mode, auth_mode_string, hidden)`<br>
+<br>
 
 ***
 

@@ -1,6 +1,6 @@
 # MicroWebSrv
 
-## MicroWebSrv is a micro HTTP Web server that supports WebSockets, html/python language templating and routing handlers, for MicroPython (principally used on ESP32 and [Pycom](http://www.pycom.io) modules)
+## MicroWebSrv is a micro HTTP Web server that supports WebSockets, html/python language templating and routing handlers, for MicroPython.
 
 ![HC²](https://raw.githubusercontent.com/jczic/MicroWebSrv/master/hc2.png)
 
@@ -13,7 +13,8 @@ Full example available in [examples directory](https://github.com/loboris/MicroP
 Recommended configuration for the example:
 * run microWebServer in thread
 * do NOT run MicroWebSocket in thread
-
+<br><br>
+***
 ***
 
 Very easy to integrate and very light with 3 files only :

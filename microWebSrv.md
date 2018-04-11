@@ -1,43 +1,51 @@
 # MicroWebSrv
 
-### A micro HTTP Web server that supports WebSockets<br>and html/python language templating.
+## MicroWebSrv is a micro HTTP Web server that supports WebSockets, html/python language templating and routing handlers, for MicroPython (principally used on ESP32 and [Pycom](http://www.pycom.io) modules)
+
+![HC²](https://raw.githubusercontent.com/jczic/MicroWebSrv/master/hc2.png)
+
 Written in Python, available as **frozen module**.
 
-Ported from [jczic/MicroWebSrv](https://github.com/jczic/MicroWebSrv) with some changes to work with this MicroPython port threads implementation.
+**Ported** from [jczic/MicroWebSrv](https://github.com/jczic/MicroWebSrv) with minor changes to better work with this MicroPython port threads implementation.
 
-Full example available in [examples directory](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/components/micropython/esp32/modules_examples/webserver)
+Full example available in [examples directory](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/components/micropython/esp32/modules_examples/webserver/webserver_example.py)
+
+Recommended configuration for the example:
+* run microWebServer in thread
+* do NOT run MicroWebSocket in thread
+
 ***
 
 Very easy to integrate and very light with 3 files only :
 - `"microWebSrv.py"` - The Web server
-- `"microWebSocket.py"` - The optional suppport of WebSockets
+- `"microWebSocket.py"` - The optional support of WebSockets
 - `"microWebTemplate.py"` - The optional templating language for **.pyhtml** rendered pages
 
 Simple but effective :
 - Use it to embed a cool Web site in yours modules
-- Handle POST requests to interract with user and configure options
+- Handle GET, POST, ... requests to interract with user and configure options
 - Exchange in JSON format on HTTP methods to make an embedded fullREST API
 - Serve files on the fly to export any data to the user
+- Use routes and variable route handlers
 - Play with AjAX to interact speedly with a Web application
+- Make it a captive portal simply
 - Use WebSockets for fast and powerful data exchange
 - Make html/python files for rendering more efficient web pages
 
 ### Using *microWebSrv* main class :
 
-| Description  | Function |
+| Name  | Function |
 | - | - |
-| Constructor | `mws = MicroWebSrv(routeHandlers=None, port=80, webPath="/flash/www")` |
+| Constructor | `mws = MicroWebSrv(routeHandlers=None, port=80, bindIP='0.0.0.0', webPath="/flash/www")` |
 | Start Web server | `mws.Start(threaded=True)` |
 | Stop Web server | `mws.Stop()` |
 | Check if Web server is running | `mws.IsStarted()` |
-| Get thread ID<br>Return `None` if not running in thread | `mws.threadID()` |
 | Set URL location for not found page | `mws.SetNotFoundPageUrl(url=None)` |
 | Get mime type from file extention | `mws.GetMimeTypeFromFilename(filename)` |
-| Get handler function from route | `mws.GetRouteHandler(resUrl, method)` |
-| Get handler function from route | `mws.GetRouteHandler(resUrl, method)` |
-| Maximum length of memory allocated<br>to receive WebSockets data<br>1024 by default | `mws.MaxWebSocketRecvLen` |
-| New thread used for each<br>WebSocket connection<br>True by default | `mws.WebSocketThreaded` |
-| WebSocket thread stack size<br>4096 by default | `mws.WebSocketStackSize` |
+| Get handler function from route | `(routeHandler, routeArgs) = mws.GetRouteHandler(resUrl, method)` |
+| Callback function to enable and accept WebSockets | `mws.AcceptWebSocketCallback(webSocket, httpClient)` |
+| Maximum length of memory allocated to receive WebSockets data (1024 by default) | `mws.MaxWebSocketRecvLen` |
+| New thread used for each WebSocket connection (True by default) | `mws.WebSocketThreaded` |
 | Escape string to HTML usage | `MicroWebSrv.HTMLEscape(s)` |
 
 ### Basic example :
@@ -47,22 +55,66 @@ mws = MicroWebSrv() # TCP port 80 and files in /flash/www
 mws.Start()         # Starts server in a new thread
 ```
 
+### Using as captive portal :
+```python
+# To intercept all not found queries and redirect it,
+mws.SetNotFoundPageUrl("http://my-device.wifi")
+```
+- Can be used with [MicroDNSSrv](http://microdnssrv.hc2.fr) easily.
+
 ### Using route handlers example :
 ```python
-routeHandlers = [
-	( "relative_url_1", "METHOD", handlerFunc_1 ),
-	( "relative_url_2", "METHOD", handlerFunc_2 ),
+
+lers = [
+  ( "relative_url_route_1", "METHOD", handlerFunc_1 ),
+  ( "relative_url_route_2", "METHOD", handlerFunc_2 ),
   ( ... )
 ]
 ```
 ```python
-def handlerFunc(httpClient, httpResponse) :
-  pass
+def handlerFunc_1(httpClient, httpResponse, routeArgs=None) :
+  print("In HTTP handler 1")
+
+def handlerFunc_2(httpClient, httpResponse, routeArgs=None) :
+  print("In HTTP handler 2")
+```
+
+### Using directly route handlers decorators example :
+```python
+@MicroWebSrv.route('/get-test')
+def handlerFuncGet(httpClient, httpResponse) :
+  print("In GET-TEST HTTP")
+
+@MicroWebSrv.route('/post-test', 'POST')
+def handlerFuncPost(httpClient, httpResponse) :
+  print("In POST-TEST HTTP")
+```
+
+### Using variable routes example :
+```python
+routeHandlers = [
+  ( "/edit/<testid>/<testpath>", "GET", handlerFuncEdit ),
+  ( ... )
+]
+def handlerFuncEdit(httpClient, httpResponse, routeArgs) :
+  print("In EDIT HTTP variable route :")
+  print(" - testid   = %s" % routeArgs['testid'])
+  print(" - testpath = %s" % routeArgs['testpath'])
+```
+
+Or direclty with route handler decorator :
+
+```python
+@MicroWebSrv.route('/edit/<testid>/<testpath>')
+def handlerFuncEdit(httpClient, httpResponse, routeArgs) :
+  print("In EDIT HTTP variable route :")
+  print(" - testid   = %s" % routeArgs['testid'])
+  print(" - testpath = %s" % routeArgs['testpath'])
 ```
 
 ### Using *httpClient* class in a route handler function :
 
-| Description  | Function |
+| Name  | Function |
 | - | - |
 | Get MicroWebSrv class | `httpClient.GetServer()` |
 | Get client address as tuple | `httpClient.GetAddr()` |
@@ -78,10 +130,11 @@ def handlerFunc(httpClient, httpResponse) :
 | Get client request content length | `httpClient.GetRequestContentLength()` |
 | Get client request content | `httpClient.ReadRequestContent(size=None)` |
 | Get client request form data as list | `httpClient.ReadRequestPostedFormData()` |
+| Get client request as JSON object | `httpClient.ReadRequestContentAsJSON()` |
 
 ### Using *httpResponse* class in a route handler function :
 
-| Description  | Function |
+| Name  | Function |
 | - | - |
 | Write switching protocols response | `httpResponse.WriteSwitchProto(upgrade, headers=None)` |
 | Write generic response | `httpResponse.WriteResponse(code, headers, contentType, contentCharset, content)` |
@@ -170,16 +223,12 @@ def _httpHandlerTestPost(httpClient, httpResponse) :
 from microWebSrv import MicroWebSrv
 mws = MicroWebSrv()                                    # TCP port 80 and files in /flash/www
 mws.MaxWebSocketRecvLen     = 256                      # Default is set to 1024
-mws.WebSocketThreaded       = True                     # WebSockets with new threads
-# If WebSocket is running in thread, set the thread stack size
-# For this example 4096 is enough, for more complex
-# webSocket handling you may need to increase this size
-mws.WebSocketStackSize      = 4096
+mws.WebSocketThreaded       = False                    # WebSockets without new threads
 mws.AcceptWebSocketCallback = _acceptWebSocketCallback # Function to receive WebSockets
 mws.Start()                                            # Starts server in a new thread
 ```
 
-| Description  | Function |
+| Name  | Function |
 | - | - |
 | Callback function to receive text message | `ws.RecvTextCallback = func(webSocket, msg)` |
 | Callback function to receive binary data | `ws.RecvBinaryCallback = func(webSocket, data)` |
@@ -215,12 +264,13 @@ def _closedCallback(webSocket) :
 
 | Instruction | Schema |
 | - | - |
-| PY   | `{{ py }}` *MicroPython code* `{{ end }}` |
-| IF   | `{{ if` *MicroPython condition* `}}` *html bloc* `{{ end }}` |
-| ELIF | `{{ elif` *MicroPython condition* `}}` *html bloc* `{{ end }}` |
-| ELSE | `{{ else }}` *html bloc* `{{ end }}` |
-| FOR  | `{{ for` *identifier* `in` *MicroPython iterator* `}}` *html bloc* `{{ end }}` |
-| ?    | `{{` *MicroPython expression* `}}` |
+| PY      | `{{ py }}` *MicroPython code* `{{ end }}` |
+| IF      | `{{ if` *MicroPython condition* `}}` *html bloc* `{{ end }}` |
+| ELIF    | `{{ elif` *MicroPython condition* `}}` *html bloc* `{{ end }}` |
+| ELSE    | `{{ else }}` *html bloc* `{{ end }}` |
+| FOR     | `{{ for` *identifier* `in` *MicroPython iterator* `}}` *html bloc* `{{ end }}` |
+| INCLUDE | `{{ include` *pyhtml_filename* `}}` |
+| ?       | `{{` *MicroPython expression* `}}` |
 
 
 ### Using {{ py }} :
@@ -254,6 +304,12 @@ def _closedCallback(webSocket) :
   <div>toto x 10 equal {{ toto * 10 }}</div>
   <hr />
 {{ end }}
+```
+
+### Using {{ include ... }} :
+
+```python
+{{ include myTemplate.pyhtml }}
 ```
 
 ### Example of a .pyhtml file :

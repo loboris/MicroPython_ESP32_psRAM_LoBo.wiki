@@ -11,8 +11,8 @@
 Create a WLAN instance object in **STA** (Station) or **AP** (access point) mode.<br>
 For `mode` argument use constants `network.STA_IF` or `network.AP_IF`.<br>
 If `mode` argument is not given, it defaults to `network.STA_IF`.<br>
-WiFi interface is automatically started, it is not necessary to execute `wlan.active(True)`.<br><br>
-If the WiFi was already started, the **mode** will not be changed if different then the previous one.<br>
+WiFi interface is **not** started (unless it was already started), it is necessary to execute  wlan.active(True)` to start it.<br><br>
+If the WiFi was already started, the **mode** will not be changed if different then the previous one is requested.<br>
 If you need to change the mode, stop the Wifi with `wlan.active(False)` first, then create the new instance with different mode.<br><br>
 
 ## Methods
@@ -25,16 +25,23 @@ If `False` argument is given, stop the WiFi (it it was started) and free all use
 Returns the new WiFi status.<br>
 If the ftp and/or telnet services were started, they will be stopped.<br>
 Always execute `wlan.active(False)` before changing WiFi operating mode (STA<->AP)<br><br>
-If `True` argument is given, start the WiFi (it it was stopped).<br>
+If `True` argument is given, start the WiFi (if it was stopped).<br>
 Returns the new WiFi status.<br>
 The ftp and/or telnet services will **not** be started automatically.<br>
 
 ### wlan.isconnected()
 
 If WiFi operates in **STA** mode:<br>
-Returns `True` if WiFi interface is connected to AP and has walif IP address, otherwise returns `False`.<br><br>
+Returns `True` if WiFi interface is connected to AP and has walid IP address, otherwise returns `False`.<br><br>
 If WiFi operates in **AP** mode:<br>
 Returns `True` if WiFi interface is started and there is at least one station connected, otherwise returns `False`.<br><br>
+
+### wlan.isactive()
+
+If WiFi operates in **STA** mode:<br>
+Returns `True` if WiFi interface is connected to AP and has walid IP address, otherwise returns `False`.<br><br>
+If WiFi operates in **AP** mode:<br>
+Returns `True` if WiFi interface is started in AP mode, otherwise returns `False`.<br><br>
 
 ### wlan.connect([ap_ssid [, ap_pass [, chan ]]])
 

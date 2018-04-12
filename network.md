@@ -119,6 +119,9 @@ The callback function receives the 3-items **tuple** argument containing the inf
 `event_ID` is _integer_, ESP32 network event number<br>
 `event_description` is _string_ describing the event, or `None` if not availablent<br>
 `event_info` is _dictionary_ providing the events parameters or `None` if not available<br>
+
+***
+
 <br>
 
 **Example:**

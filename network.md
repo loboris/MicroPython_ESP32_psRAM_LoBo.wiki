@@ -6,13 +6,15 @@
 
 ## Create WLAN instance object:
 
-### wlan = network.WLAN([mode])
+### wlan = network.WLAN([mode [,active]])
 
 Create a WLAN instance object in **STA** (Station) or **AP** (access point) mode.<br>
 For `mode` argument use constants `network.STA_IF` or `network.AP_IF`.<br>
-If `mode` argument is not given, it defaults to `network.STA_IF`.<br>
-WiFi interface is **not** started (unless it was already started), it is necessary to execute  wlan.active(True)` to start it.<br><br>
-If the WiFi was already started, the **mode** will not be changed if different then the previous one is requested.<br>
+If `mode` argument is not given, it defaults to `network.STA_IF`.<br><br>
+WiFi interface is **not** started (but it may be already started).<br>
+It is necessary to execute  `wlan.active(True)` to start it.<br>
+If the optional argument `active` is given and set to `True`, WiFi interface will be started, if not already started.<br><br>
+If the WiFi was already started, the **mode** will **not** be changed to the requested one if it is different then the current mode.<br>
 If you need to change the mode, stop the Wifi with `wlan.active(False)` first, then create the new instance with different mode.<br><br>
 
 ## Methods
@@ -27,19 +29,19 @@ If the ftp and/or telnet services were started, they will be stopped.<br>
 Always execute `wlan.active(False)` before changing WiFi operating mode (STA<->AP)<br><br>
 If `True` argument is given, start the WiFi (if it was stopped).<br>
 Returns the new WiFi status.<br>
-The ftp and/or telnet services will **not** be started automatically.<br>
+The ftp and/or telnet services will **not** be started automatically (if they were stopped by `wlan.active(False)`).<br>
 
 ### wlan.isconnected()
 
 If WiFi operates in **STA** mode:<br>
-Returns `True` if WiFi interface is connected to AP and has walid IP address, otherwise returns `False`.<br><br>
+Returns `True` if WiFi interface is connected to AP **and** has walid IP address, otherwise returns `False`.<br><br>
 If WiFi operates in **AP** mode:<br>
-Returns `True` if WiFi interface is started and there is at least one station connected, otherwise returns `False`.<br><br>
+Returns `True` if WiFi interface is started **and** there is at least one station connected, otherwise returns `False`.<br><br>
 
 ### wlan.isactive()
 
 If WiFi operates in **STA** mode:<br>
-Returns `True` if WiFi interface is connected to AP and has walid IP address, otherwise returns `False`.<br><br>
+Returns `True` if WiFi interface is connected to AP **and** has walid IP address, otherwise returns `False`.<br><br>
 If WiFi operates in **AP** mode:<br>
 Returns `True` if WiFi interface is started in AP mode, otherwise returns `False`.<br><br>
 
@@ -61,6 +63,7 @@ For now only one `arg` can be used: `'stations'` for which a tuple of MAC addres
 
 ### wlan.scan([hidden])
 
+Only available if WiFi was started in **STA** mode.<br>
 Scan WiFi network and return the list of available access points.<br>
 If the _optional_ argument `hidden` is set to `True` the hidden access points (_not broadsasting SSID_) will also be scanned.<br>
 Each list entry is a tuple with the following items:<br>
@@ -130,13 +133,14 @@ def wifi_cb(info):
         print("        info: {}".format(info[2]))
 
 # Create WLAN instance in STA mode
-# WiFi will be automatically started
 sta_if = network.WLAN(network.STA_IF)
+# Start the WiFi
+sta_if.active(True)
 
 # Set wifi event callback
 sta_if.eventCB(wifi_cb)
 
-# Connect to AP
+# Connect to AP (provide correct SSID and password)
 _ = sta_if.connect("mySSID", "myPassword")
 
 >>> [WiFi] event: 2 (Station start)                                                                                                         
@@ -152,8 +156,8 @@ sta_if.eventCB(None)
 sta_if.active(False)
 >>> False
 
-# Create WLAN instance in AP mode
-ap_if = network.WLAN(network.AP_IF)
+# Create new WLAN instance in AP mode and start WiFi
+ap_if = network.WLAN(network.AP_IF, True)
 
 # Register callback
 ap_if.eventCB(wifi_cb)

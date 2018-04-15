@@ -103,7 +103,7 @@ Set it to `None` to disable previously enabled event.
 The collback function receives 3-items tuple argument: `(uart_num, 1, received_string)`<br>
 The returned data are removed from the receive buffer.
 * The callback on **pattern** is executed when the specified sequence of bytes (`pattern`) is received.<br>
-`pattern` can be any string of up to 64 bytes.<br>
+`pattern` can be any string of up to 16 bytes.<br>
 The collback function receives 3-items tuple argument: `(uart_num, 2, received_string)`<br>
 The returned data, including the pattern, are removed from the receive buffer.<br>
 The `received_string` does **not** include the pattern.

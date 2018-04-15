@@ -16,7 +16,9 @@ The ADC driver API supports:
 >   * ESP-WROVER-KIT V3: **GPIO 0, 2, 4** and **15** cannot be used due to external connections for different purposes.
 
 ***
+
 <br>
+
 This class includes full support for using ESP32 **ADC** peripheral.<br>
 Functions are added to set the attenuation and to calibrate the ADC.<br><br>
 

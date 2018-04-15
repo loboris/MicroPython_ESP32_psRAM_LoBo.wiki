@@ -39,7 +39,7 @@ Functions are added to set the attenuation and to calibrate the ADC.<br><br>
 
 <br>
 
-**Note:** _Using ADC2 works, but as support for ADC2 in esp-idf is not fully functional, some error logs may br printed while using ADC2._<br>
+**Note:** _Using ADC2 works, but as support for ADC2 in esp-idf is not fully functional, some **error logs** may br printed while using ADC2._<br>
 
 ---
 

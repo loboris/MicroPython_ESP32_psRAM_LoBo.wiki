@@ -12,8 +12,8 @@ The ADC driver API supports:
 > However, there’re some **restrictions** for the application to use **ADC2**:<br>
 > * The application can use **ADC2 only when Wi-Fi driver is not started**, since the ADC is also used by the Wi-Fi driver, which has higher priority.
 > * Some of the ADC2 pins are used as strapping pins (GPIO 0, 2, 15), so they cannot be used freely.<br>For examples, for official Develop Kits:<br>
->   * ESP32 Core Board V2 / ESP32 DevKitC: GPIO 0 cannot be used due to external auto program circuits.
->   * ESP-WROVER-KIT V3: GPIO 0, 2, 4 and 15 cannot be used due to external connections for different purposes.
+>   * ESP32 Core Board V2 / ESP32 DevKitC: **GPIO 0** cannot be used due to external auto program circuits.
+>   * ESP-WROVER-KIT V3: **GPIO 0, 2, 4** and **15** cannot be used due to external connections for different purposes.
 
 ***
 <br>

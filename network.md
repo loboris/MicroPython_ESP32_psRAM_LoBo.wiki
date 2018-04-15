@@ -160,7 +160,7 @@ sta_if.active(True)
 
 # Connect to access point
 print("\n=== Connect to access point ========\n")
-sta_if.connect("LoBoInternet", "1412lobo956")
+sta_if.connect("LoBoInternet", "my_password")
 
 # Wait until connected and show IF config
 tmo = 50

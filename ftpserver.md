@@ -5,12 +5,12 @@ Ftp server is implemented as ESP32 task and runs in background (when started).
 
 | Method  | Notes |
 | - | - |
-| network.ftp.start([user="micro", password="python", buffsize=1024, timeout=300]) | Start FTP server. The arguments are optional, if not set the dafaults are used. *Buffsize* sets the transfer buffer size, larger buffer enables faster transfers, but uses more memory. |
+| network.ftp.start([user="micro", password="python", buffsize=1024, timeout=300]) | Start FTP server.<br>All arguments are optional, if not set the dafaults are used.<br>`Buffsize` sets the transfer buffer size, larger buffer enables faster transfers, but uses more memory. |
 | network.ftp.pause() | Pause Ftp server. Only when no client is connected. |
 | network.ftp.resume() | Resume Ftp server. Only when no client is connected. |
-| network.ftp.stop() | Stop Ftp server. Only when no client is connected. The ESP32 task is terminated, all memory is freed. |
-| network.ftp.status() | Get the current Ftp server status. The status is returned as tuple of numeric value and string description of Command and Data channels. |
-| network.ftp.stack() | Get the maximum amount of stack used by the Ftp task. The stack size is set at compile time and can be changed in *mpthreadport.h* |
+| network.ftp.stop() | Stop Ftp server. Only when no client is connected.<br>The ESP32 task is terminated, all memory is freed. |
+| network.ftp.status() | Get the current Ftp server status.<br>The status is returned as 5-item tuple of numeric value and string description of Command and Data channels and listening IP(s) tuple.<br>(`status`, `data_chan_status`, `status_str`, `data_chan_status_str`, `(listen_IPs)`) |
+| network.ftp.stack() | Get the maximum amount of stack used by the Ftp task.<br>The stack size is set at compile time and can be changed in *mpthreadport.h* |
 
 ## Notes
 

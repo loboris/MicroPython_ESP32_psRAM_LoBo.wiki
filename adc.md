@@ -31,6 +31,12 @@ Functions are added to set the attenuation and to calibrate the ADC.<br><br>
 | 6 dB | 2.2 V |
 | 11 dB | 3.9 V |
 
+**Due to ADC characteristics, most accurate results are obtained within the following approximate voltage ranges:**
+* 0 dB attenuaton (`ATTN_0DB`) between 100 and 950mV
+* 2.5 dB attenuation (`ATTN_2_5DB`) between 100 and 1250mV
+* 6 dB attenuation (`ATTN_6DB`) between 150 to 1750mV
+* 11 dB attenuation (`ATTN_11DB`) between 150 to 2450mV
+
 <br>
 
 **Note:** _Using ADC2 works, but as support for ADC2 in esp-idf is not fully functional, some error logs may br printed while using ADC2._<br>

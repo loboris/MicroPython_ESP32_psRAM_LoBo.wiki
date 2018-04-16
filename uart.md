@@ -40,7 +40,7 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | rts | RTS pin; default: `not used` |
 | timeout | Timeout for uart read operations; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance, ignored in `init()` |
-| lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes |
+| lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes.<br>If the `lineend` contains characters > \x7f, the argument must be entered as bytearray (e.g., `b'\xff\xfe'`) |
 
 ## uart.write(buf [, len [, off]])
 
@@ -100,15 +100,15 @@ For `type` argument use one of defined constants:<br>
 Set it to `None` to disable previously enabled event.
 
 * The callback on received **number of bytes** is executed when the specified number of bytes (`data_len`) are received.<br>
-The collback function receives 3-items tuple argument: `(uart_num, 1, received_string)`<br>
+The callback function receives 3-items tuple argument: `(uart_num, 1, received_string)`<br>
 The returned data are removed from the receive buffer.
 * The callback on **pattern** is executed when the specified sequence of bytes (`pattern`) is received.<br>
-`pattern` can be any string of up to 16 bytes.<br>
-The collback function receives 3-items tuple argument: `(uart_num, 2, received_string)`<br>
+`pattern` can be any string of up to 16 bytes.<br>If the `pattern` contains characters **> \x7f**, the argument must be entered as bytearray (e.g., `b'\xff\xfe\x03\x41'`)<br>
+The callback function receives 3-items tuple argument: `(uart_num, 2, received_string)`<br>
 The returned data, including the pattern, are removed from the receive buffer.<br>
 The `received_string` does **not** include the pattern.
 * The callback on uart **error** is executed when some error occurs in uart transfer.<br>
-The collback function receives 3-items tuple argument: `(uart_num, 3, error_code)`<br>
+The callback function receives 3-items tuple argument: `(uart_num, 3, error_code)`<br>
 Possible values for `error_code`:<br>
 `1` BREAK condition on RX detected<br>
 `2` UART buffer full<br>

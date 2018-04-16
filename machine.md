@@ -8,8 +8,10 @@
 ### machine.freq([new_freq])
 
 Get or set the current ESP32 CPU clock in Hz<br>
-Executed without an argument returns the current CPU clock in Hz.<br>
-> At the moment, setting the CPU clock is not supported
+Executed without an argument returns the current CPU clock in Hz.<br><br>
+When setting the frequency, `new_freq` argument can be entered in Hz or MHz.<br>
+Only frequencies 2MHz, 80Mhz, 160MHz, 240MHz and crystal frequency are supported.<br>
+If **Power Management** is enabled, the **maximum** frequency is set.<br>
 
 ## machine.reset()
 

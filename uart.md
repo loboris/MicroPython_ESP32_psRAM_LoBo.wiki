@@ -7,6 +7,8 @@ There are three UART controllers available on the ESP32 chip. They are compatibl
 
 UART0 is used for serial REPL and, at the moment, is not available in this class.
 
+_Note:_ When passing the buffer object to any method, if the argumnt contains characters > **\x7f**, the argument must be entered as **bytearray** (e.g., `b'Has chars > 0x7F\xff\xfe\xa5'`)
+
 <br><br>
 
 ## Create uart instance
@@ -41,6 +43,7 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | timeout | Timeout for uart read operations; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance, ignored in `init()` |
 | lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes.<br>If the `lineend` contains characters > \x7f, the argument must be entered as bytearray (e.g., `b'\xff\xfe'`) |
+| inverted | Set the inverted pins<br>Tx, Rx, CTS and RTC can be inverted<br>use constants `INV_RX`, `INV_TX`, `INV_CTS`, `INV_RTS`<br>Several constants can be combined with or operator. |
 
 ## uart.write(buf [, len [, off]])
 
@@ -48,6 +51,12 @@ Write bytes from buffer object `ḃuf` to UART<br>
 If no other arguments are given, writes buffer length bytes.<br>
 If `len` argument is given, writes `ŀen` bytes.<br>
 If `off` argument is given, starts writting from `off` position in `buf`.
+
+## uart.write_break(buf, break_num [, len])
+
+Write bytes from buffer object `ḃuf` to UART.<br>
+After the data are writthe emit the break signal for the duration of `break_num` bits<br>
+If `len` argument is given, writes only `ŀen` bytes from buffer.<br>
 
 ## uart.any()
 

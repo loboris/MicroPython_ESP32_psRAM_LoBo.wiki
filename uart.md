@@ -43,7 +43,7 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | timeout | Timeout for uart read operations; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance, ignored in `init()` |
 | lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes.<br>If the `lineend` contains characters > \x7f, the argument must be entered as bytearray (e.g., `b'\xff\xfe'`) |
-| inverted | Set the inverted pins<br>Tx, Rx, CTS and RTC can be inverted<br>use constants `INV_RX`, `INV_TX`, `INV_CTS`, `INV_RTS`<br>Several constants can be combined with or operator. |
+| inverted | Set the inverted pins<br>Tx, Rx, CTS and RTC can be inverted<br>use constants `INV_RX`, `INV_TX`, `INV_CTS`, `INV_RTS`<br>Several constants can be combined with **or** operator. |
 
 ## uart.write(buf [, len [, off]])
 
@@ -131,8 +131,9 @@ Possible values for `error_code`:<br>
 >>> import machine
 >>> uart = machine.UART(1, tx=22, rx=21, timeout=5000,  buffer_size=1024)
 >>> uart
-UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, timeout=5000, buf_size=1024)
-     Event task minimum free stack: 592
+UART(1, baudrate=115942, bits=8, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, inverted: []
+        timeout=5000, buf_size=1024, lineend=b'\r\n')
+     Event task minimum free stack: 620
 >>> uart.any()
 8
 >>> uart.read(4)
@@ -152,9 +153,10 @@ b'5678'
 >>> 
 >>> uart.callback(uart.CBTYPE_DATA, uart_cb, data_len=12)
 >>> uart
-UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, timeout=5000, buf_size=1024)
+UART(1, baudrate=115942, bits=8, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, inverted: []
+        timeout=5000, buf_size=1024, lineend=b'\r\n')
      data CB: True, on len: 12
-     Event task minimum free stack: 592
+     Event task minimum free stack: 620
 >>> 
 >>> [UART CB] (1, 1, '123456789012')
 
@@ -162,9 +164,17 @@ UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=
 >>> uart.callback(uart.CBTYPE_DATA, None)
 >>> uart.callback(uart.CBTYPE_PATTERN, uart_cb, pattern="_esp32_")
 >>> uart
-UART(1, baudrate=115201, bits=3, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, timeout=5000, buf_size=1024)
+UART(1, baudrate=115942, bits=8, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, inverted: []
+        timeout=5000, buf_size=1024, lineend=b'\r\n')
      pattern CB: True, pattern: [_esp32_]
-     Event task minimum free stack: 560
+     Event task minimum free stack: 620
 >>> 
 >>> [UART CB] (1, 2, 'Hi, this is the defined pattern:')
+>>> 
+# Use inverted Tx & Rx
+>>> uart.init(inverted=uart.INV_TX | uart.INV_RX)
+>>> uart
+UART(1, baudrate=115942, bits=8, parity=None, stop=1, tx=22, rx=21, rts=-1, cts=-1, inverted: [RX, TX]
+        timeout=5000, buf_size=1024, lineend=b'\r\n')
+     Event task minimum free stack: 620
 ```

@@ -38,7 +38,7 @@ tft = display.TFT()
 
 ## Colors
 
-**Color** value are given as 24 bit integer numbers, 8-bit per color.
+**Color** values are given as 24 bit integer numbers, 8-bit per color.
 
 For example: **0xFF0000** represents the RED color. Only upper 6 bits of the color component value is used.
 

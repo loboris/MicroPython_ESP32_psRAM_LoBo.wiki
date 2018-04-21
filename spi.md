@@ -21,7 +21,7 @@ The exception will be raised if SPI cannot be configured for given configuration
 
 ## Create the SPI instance object
 
-### `spi = machine.spi(spihost, baudrate, polarity, phase, firstbit, sck, mosi, miso, cs, duplex)`
+### `spi = machine.spi(spihost, baudrate, polarity, phase, firstbit, sck, mosi, miso, cs, duplex, bits)`
 
 | Argument | Description |
 | - | - |
@@ -37,5 +37,5 @@ The exception will be raised if SPI cannot be configured for given configuration
 | `duplex` | Select wether SPI operates in **fullduplex** or **halfduplex** mode<br>In **fullduplex** mode SPI writes and reads data at the same time<br>In **halfduplex** mode SPI writes data first, then reads data<br>Default: `True` |
 | `bits` | Not used, ignored if given |
 
-Only `sck`, `mosi` and `miso` are required, all the other arguments are optional and will be set to the default values if not given.
-<br>
+Only `sck`, `mosi` and `miso` are required, all the other arguments are optional and will be set to the default values if not given.<br>
+All arguments, except for `spihost` are **KW** arguments and must be entered as `arg=value`.<br>

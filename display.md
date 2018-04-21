@@ -74,32 +74,35 @@ Touch panels based on **XPT2066** and **STMPE610** controllers are supported at 
 ## Methods
 <br>
 
-### `tft.init( type, mosi=pinnum, miso=pinnum, clk=pinnum, cs=pinnum [, tcs,rst_pin,backl_pin,backl_on, hastouch, invrot,bgr] )`
+### `tft.init( type, mosi=pinnum, miso=pinnum, clk=pinnum, cs=pinnum [, opt_args] )`
 
 Initialize the SPI interface and set the warious operational modes.
 
-All arguments, except for **type** are **KW** arguments.<br>
-*Pins have to be given as* **pin numbers**, *not the machine.Pin objects*
+All arguments, except for **type** are **KW** arguments and must be entered as `arg=value`.<br>
+_**Pins** have to be given as_ **pin numbers**, _**not** the machine.Pin objects_<br>
+`opt_args` are optional, see the table bellow.
 
 | Argument | Description |
 | - | - |
-| type | required, sets the display controler type, use one of the constants: `ST7789`, `ILI9341`, `ILI9488`, `ST7735`, `ST7735B`, `ST7735R`, `M5STACK`, `GENERIC`<br>If `GENERIC` type is set, the Python initialization function must be used to initialize the display. |
-| spihost | optional, default=HSPI_HOST, select ESP32 spi host, use constants: `HSPI_HOST` or `VSPI_HOST` |
-| width | optional, default=240, display phisical width in pixels (display's **smaller** dimension). |
-| height | optional, default=320, display phisical height in pixels (display's **larger** dimension). |
-| speed | optional, default=10000000, SPI speed for display comunication in Hz. Maximal usable speed depends on display type and the wiring length |
-| mosi | required, SPI MOSI pin number |
-| miso | required, SPI MISO pin number |
-| clk | required, SPI CLK pin number |
-| cs | required, SPI CS pin number |
+| type | _**required**_, sets the display controler type, use one of the constants: `ST7789`, `ILI9341`, `ILI9488`, `ST7735`, `ST7735B`, `ST7735R`, `M5STACK`, `GENERIC`<br>If `GENERIC` type is set, the display will not be initialized<br>Python initialization function must be provided and used to initialize the display. |
+| mosi | _**required**_, SPI MOSI pin number |
+| miso | _**required**_, SPI MISO pin number |
+| clk | _**required**_, SPI CLK pin number |
+| cs | _**required**_, SPI CS pin number |
+| spihost | _optional_, default=`HSPI_HOST`, select ESP32 spi host, use constants: `HSPI_HOST` or `VSPI_HOST` |
+| width | _optional_, default=240, display phisical width in pixels (display's **smaller** dimension). |
+| height | _optional_, default=320, display phisical height in pixels (display's **larger** dimension). |
+| speed | _optional_, default=10000000, SPI speed for display comunication in Hz. Maximal usable speed depends on display type and the wiring length |
 | tcs | optional, Touch panel CS pin number if used |
-| rst_pin | optional, default=not used, pin to drive the RESET input on Display module, if not set the **software** reset will be used |
-| backl_pin | optional, default=not used, pin to drive the backlight input on Display module, **do not use if the display module does not have some kind of backlight driver**, the display's backlight usualy needs more current than gpio can provide. |
-| backl_on | optional, default=0, polarity of *backl_pin* for backlight ON, 0 or 1 |
-| hastouch | optional, default=`TOUCH_NONE`, set to `TOUCH_XPT` or `TOUCH_STMPE` if touch panel is used |
-| invrot | optional, default=auto, configure special display rotation options, if not set default value for display type is used. If you get some kind of mirrored display, try to use values 0, 1, 2 or 3 |
-| bgr | optional, default=False, set to True if the display panel has BGR matrix. If you get inverted *RED* and *BLUE* colors, try to change this argument |
-
+| rst_pin | _optional_, default=not used, pin to drive the RESET input on Display module, if not set the **software** reset will be used |
+| backl_pin | _optional_, default=not used, pin to drive the backlight input on Display module, **do not use if the display module does not have some kind of backlight driver**, the display's backlight usualy needs more current than gpio can provide. |
+| backl_on | _optional_, default=0, polarity of *backl_pin* for backlight ON, 0 or 1 |
+| hastouch | _optional_, default=`TOUCH_NONE`, set to `TOUCH_XPT` or `TOUCH_STMPE` if touch panel is used |
+| invrot | _optional_, default=auto, configure special display rotation options<br>If not set default value for display type is used.<br>If you get some kind of mirrored display, try to use values 0, 1, 2 or 3 |
+| bgr | _optional_, default=False, set to True if the display panel has BGR matrix.<br>If you get inverted *RED* and *BLUE* colors, try to change this argument |
+| color_bits | _optional_, default=`COLOR_BITS24`; Set color mode to 24 or 16 bits.<br>Use constants `COLOR_BITS16` or `COLOR_BITS24`<br>Some display controllers, like ILI9488, does not support 16-bit colors. |
+| rot | optional, default=`PORTRAIT`; Set the initial display orientation |
+| splash | _optional_, default=True; If set to False do not display "MicroPython" string in RGB colors atfter initialization |
 
 ### `tft.pixel(x, y [,color])`
 
@@ -413,8 +416,8 @@ import machine
 
 tft.setCalib(machine.nvs_getint("tpcalibX"), machine.nvs_getint("tpcalibY"))
 ```
+
 ***
-<br><br>
 
 ## Example
 
@@ -724,7 +727,7 @@ def roundrectDemo(sec=5, dofill=False):
 
 ---
 
-Example for Python initialization function for ILI9341 display:
+## Example of _Python initialization function_ (for ILI9341 display):
 
 ```python
 import machine, display, time

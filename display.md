@@ -98,7 +98,7 @@ _**Pins** have to be given as_ **pin numbers**, _**not** the machine.Pin objects
 | backl_pin | _optional_, default=not used, pin to drive the backlight input on Display module, **do not use if the display module does not have some kind of backlight driver**, the display's backlight usualy needs more current than gpio can provide. |
 | backl_on | _optional_, default=0, polarity of *backl_pin* for backlight ON, 0 or 1 |
 | hastouch | _optional_, default=`TOUCH_NONE`, set to `TOUCH_XPT` or `TOUCH_STMPE` if touch panel is used |
-| invrot | _optional_, default=auto, configure special display rotation options<br>If not set default value for display type is used.<br>If you get some kind of mirrored display, try to use values 0, 1, 2 or 3 |
+| invrot | _optional_, default=auto, configure special display rotation options<br>If not set default value for display type is used.<br>If you get some kind of mirrored display or you can's set correct orientation mode, try to use different values for `invrot`: 0, 1, 2 or 3 |
 | bgr | _optional_, default=False, set to True if the display panel has BGR matrix.<br>If you get inverted *RED* and *BLUE* colors, try to change this argument |
 | color_bits | _optional_, default=`COLOR_BITS24`; Set color mode to 24 or 16 bits.<br>Use constants `COLOR_BITS16` or `COLOR_BITS24`<br>Some display controllers, like ILI9488, does not support 16-bit colors. |
 | rot | optional, default=`PORTRAIT`; Set the initial display orientation |
@@ -804,7 +804,8 @@ def tft_init(disp):
 tft = display.TFT()
 
 # Init display with GENERIC type, the display will not be initialized
-tft.init(tft.GENERIC, width=240, height=320, miso=19, mosi=23, clk=18, cs=14, dc=27, bgr=True, color_bits=16)
+# This, for example, works for M5Stack display
+tft.init(tft.GENERIC, width=240, height=320, miso=19, mosi=23, clk=18, cs=14, dc=27, bgr=True, color_bits=16, invrot=3)
 
 # Initialize the display
 tft_init(tft)

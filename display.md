@@ -104,6 +104,11 @@ _**Pins** have to be given as_ **pin numbers**, _**not** the machine.Pin objects
 | rot | optional, default=`PORTRAIT`; Set the initial display orientation |
 | splash | _optional_, default=True; If set to False do not display "MicroPython" string in RGB colors atfter initialization |
 
+### `tft.deinit()`
+
+De initialize the used spi device(s), free all used resources.
+
+
 ### `tft.pixel(x, y [,color])`
 
 Draw the pixel at position (x,y).<br>

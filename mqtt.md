@@ -86,10 +86,11 @@ Possible values are:<br>
 Note: Before issuing any other mqtt command it is recommended to check the mqtt status.
 <br>
 
-## mqtt.subscribe(topic)
+## mqtt.subscribe(topic [,qos])
 
 Subscribe to the topic, wait max 2 seconds.<br>
-Argument **topic** is string, the topic name.
+Argument **topic** is string, the topic name.<br>
+Optional argument **qos** sets the subscribe QoS level. Default is `0`.
 
 Returns **True** if successfully subscribed, **False** if not.
 <br>
@@ -102,10 +103,11 @@ Argument **topic** is string, the topic name.
 Returns **True** if successfully subscribed, **False** if not.
 <br>
 
-## mqtt.publish(topic, msg)
+## mqtt.publish(topic, msg [,qos])
 
 Publish message to the topic.<br>
-Argument **topic** is string, thetopic name; **msg** is string, the topic message
+Argument **topic** is string, the topic name; **msg** is string, the topic message.<br>
+Optional argument **qos** sets the publish QoS level. Default is `0`.
 
 Returns **True** if successfully subscribed, **False** if not.
 <br>

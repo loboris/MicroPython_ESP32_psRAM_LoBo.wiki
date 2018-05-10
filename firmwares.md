@@ -20,12 +20,25 @@ Available firmwares:
 All firmwares are configured with 1 MB SPIFFS file system.<br>
 Telnet server, FTP server, mDNS and Mqtt are enabled.
 
-To flash, use **esptool.py**.
+To flash, use **esptool.py**.<br>
+If you don't have it installed, install it using `pip`:<br>
+`pip install esptool` or `pip3 install esptool`
 
-You can use the `flash.sh` script, run it in its directory.
+You can use the `flash.sh` script to flash the firmware:<br>
 
-**Edit the** `flash.sh` **and set the correct usb port for your board.**
-<br><br>
+Change you working directory to the selected firmware directory and run:
+
+```
+../flash.sh -p <your_comm_port> -b <baud_rate>
+```
+
+`-p` & `-b` options are optional, default port is `/dev/ttyUSB0`, default baud rate is `460800`.
+
+***
+
+> **From May 10 2018 (ver `ESP32_LoBo_v3.2.15`)<br>firmwares built with psRAM support will also run on boards without psRAM!**
+
+***
 
 ## Download links to the latest firmwares:
 

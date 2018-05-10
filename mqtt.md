@@ -20,7 +20,7 @@ You may  try to set `→ Component config → mbedTLS → TLS maximum message co
 
 ## Create mqtt instance object:
 
-### mqtt = network.mqtt(name, server [, user, password, port, autoreconnect, clientid, cleansession, keepalive, qos, retain, secure, connected_cb, disconnected_cb, subscribed_cb, unsubscribed_cb, published_cb, data_cb])
+### mqtt = network.mqtt(name, server [optional_arguments])
 
 
 Creates the mqtt object and starts the mqtt client task.
@@ -30,7 +30,7 @@ Only the two first arguments are mandatory:
 | Argument | Function |
 | - | - |
 | **name** | string, mqtt identifier, used to identify the mqtt client object, for example in collback functions |
-| **server** | string, mqtt server (broker) ip address or domain name |
+| **server** | string, mqtt server (broker) ip address or domain name prefixed with mqtt protocol identifier<br>`mqtt://` non secure mqtt connection<br>`mqtts://` secure (SSL) mqtt connection<br>`ws://` non secure mqtt connection over Websocket<br>`wss://` secure (SSL) mqtt connection over Websocket<br> |
 
 Other arguments are **optional**, if entered they must be entered as **kw** arguments (**arg**=**value**):<br>
 
@@ -38,14 +38,16 @@ Other arguments are **optional**, if entered they must be entered as **kw** argu
 | - | - |
 | user | string, user name if requred by mqtt server, default: "" |
 | password | string, user password if requred by mqtt server, default: "" |
-| clientid | string, mqtt client id, it is recomended to enter some unique ID, default: "mpy_mqtt_client" |
-| secure | bool, if True, use secure connection, default: False |
-| port | int, server's mqtt port, default: 1883 if secure=False, 8883 if secure=True |
+| port | int, server's mqtt port, default: 1883 (_mqtt://_), 8883 (_mqtts://_), 80 (_ws://_), 433 (_wss://_) |
 | autoreconnect | bool, if True, reconnect to server if disconnected for some reason, default: False |
+| clientid | string, mqtt client id, it is recomended to enter some unique ID, default: "mpy_mqtt_client" |
 | cleansession | bool, if True, do not use mqtt persistent session feature, default: False |
 | keepalive | int, Keep Alive interval in seconds, default: 120 |
-| qos | int, mqtt QoS level, default: 0 |
-| retain | bool, mqtt retain flag, default 0 |
+| lwt_topic | string, LWT topic, default: None; max 32 characters |
+| lwt_msg | string, LWT message, default 'offline'; max 128 characters<br>only valid if `lwt_topic` is set |
+| lwt_retain | bool, LWT retain flag, default 0<br>only valid if `lwt_topic` is set |
+| lwt_qos | int, LWT QoS level, default 0<br>only valid if `lwt_topic` is set |
+| cert | Certificate file name |
 | connected_cb | callback function executed when mqtt is connected to the server; arguments: mqtt_name |
 | disconnected_cb | callback function executed when mqtt is disconnected to the server; arguments: mqtt_name |
 | subscribed_cb | callback function executed on succesful topic subscription; arguments: (mqtt_name, topic) |
@@ -54,14 +56,20 @@ Other arguments are **optional**, if entered they must be entered as **kw** argu
 | data_cb | callback function executed when new subscribed topic data arrives; arguments: (mqtt_name, topic_data_length, topic_data) |
 <br>
 
+> mqtt service **will not be started** after creating the mqtt instance.<br>
+> It must be started using **`mqtt.start()`** method,
+
+<br>
+
 # Methods
 
 <br>
 
-## mqtt.config([clientid, autoreconnect, cleansession, keepalive, qos, retain, secure, connected_cb, disconnected_cb, subscribed_cb, unsubscribed_cb, published_cb, data_cb])
+## mqtt.config([optional_arguments])
 
 Reconfigure the mqtt client object.<br>
-All arguments are **optional**, if entered they must be entered as **kw** arguments (**arg**=**value**):
+All arguments are **optional**, if entered they must be entered as **kw** arguments (**arg**=**value**).<br>
+See the optional arguments table above.
 <br>
 
 ## mqtt.status()
@@ -70,10 +78,10 @@ Returns the status of mqtt client task.
 
 The status is returned as tuple: (num_stat, description).<br>
 Possible values are:<br>
-(0, "Disconnected")<br>
-(1, "Connected")<br>
-(2, "Stopping")<br>
-(3, "Stopped")<br>
+`(0, "Unknown")` not yet initialized, service not started<br>
+`(1, "Initialized")` service started, not connected<br>
+`(2, "Connected")` connected to mqtt server<br>
+`(3, "Wait timeout")` timeout waiting for connection<br>
 
 Note: Before issuing any other mqtt command it is recommended to check the mqtt status.
 <br>
@@ -118,7 +126,7 @@ Stop the mqtt client task. Free resources and destroy the mqtt object
 
 <br>
 
-# Example
+## Example
 
 ```python
 
@@ -137,10 +145,17 @@ def pubcb(pub):
 def datacb(msg):
     print("[{}] Data arrived from topic: {}, Message:\n".format(msg[0], msg[1]), msg[2])
 
-mqtt = network.mqtt("loboris", "loboris.eu", user="wifimcu", password="wifimculobo", cleansession=True, connected_cb=conncb, disconnected_cb=disconncb, subscribed_cb=subscb, published_cb=pubcb, data_cb=datacb)
+mqtt = network.mqtt("loboris", "mqtt://loboris.eu", user="wifimcu", password="wifimculobo", cleansession=True, connected_cb=conncb, disconnected_cb=disconncb, subscribed_cb=subscb, published_cb=pubcb, data_cb=datacb)
 
 # secure connection requires more memory and may not work
-# mqtts = network.mqtt("eclipse", "iot.eclipse.org", secure=True, cleansession=True, connected_cb=conncb, disconnected_cb=disconncb, subscribed_cb=subscb, published_cb=pubcb, data_cb=datacb)
+# mqtts = network.mqtt("eclipse", "mqtts://iot.eclipse.org", cleansession=True, data_cb=datacb)
+
+# mqtt over Websocket can also be used
+# mqttws = network.mqtt("eclipse", "ws://iot.eclipse.org:80", cleansession=True, data_cb=datacb)
+# mqttwss = network.mqtt("eclipse", "wss://iot.eclipse.org:80", cleansession=True, data_cb=datacb)
+
+# Start the mqtt
+mqtt.start()
 
 '''
 # Wait until status is: (1, 'Connected')
@@ -150,3 +165,52 @@ mqtt.publish('test', 'Hi from Micropython')
 
 '''
 ```
+
+<br>
+
+## Example connecting to ThingSpeak
+
+```python
+import network
+
+def datacb(msg):
+    print("[{}] Data arrived from topic: {}, Message:\n".format(msg[0], msg[1]), msg[2])
+
+thing = network.mqtt("thingspeak", "mqtt://mqtt.thingspeak.com", user="anyName", password="ThingSpeakMQTTid", cleansession=True, data_cb=datacb)
+# or secure connection
+#thing = network.mqtt("thingspeak", "mqtts://mqtt.thingspeak.com", user="anyName", password="ThingSpeakMQTTid", cleansession=True, data_cb=datacb)
+
+thingspeakChannelId = "123456"                           # enter Thingspeak Channel ID
+thingspeakChannelWriteApiKey = "ThingspeakWriteAPIKey"   # EDIT - enter Thingspeak Write API Key
+thingspeakFieldNo = 1
+thingSpeakChanelFormat = "json"
+
+pubchan = "channels/{:s}/publish/{:s}".format(thingspeakChannelId, thingspeakChannelWriteApiKey)
+pubfield =  "channels/{:s}/publish/fields/field{}/{:s}".format(thingspeakChannelId, thingspeakFieldNo, thingspeakChannelWriteApiKey)
+subchan = "channels/{:s}/subscribe/{:s}/{:s}".format(thingspeakChannelId, thingSpeakChanelFormat, thingspeakChannelWriteApiKey)
+subfield = "channels/{:s}/subscribe/fields/field{}/{:s}".format(thingspeakChannelId, thingspeakFieldNo, thingspeakChannelWriteApiKey)
+
+thing.start()
+tmo = 0
+while thing.status()[0] != 2:
+    utime.sleep_ms(100)
+    tmo += 1
+    if tmo > 80:
+        print("Not connected")
+        break
+
+# subscribe to channel
+thing.subscribe(subchan)
+
+# subscribe to field
+thing.subscribe(subfield)
+
+# publish to channel
+# Payload can include any of those fields separated b< ';':
+# "field1=value;field2=value;...;field8=value;latitude=value;longitude=value;elevation=value;status=value"
+thing.publish(pubchan, "field1=25.2;status=On line")
+
+# Publish to field
+thing.publish(pubfield, "24.5")
+```
+

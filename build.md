@@ -74,16 +74,18 @@ Usage:
 
 ### Options
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Function |
+| Option | Function |
 | - | - |
-| **-jn**                            | use multicore build, runs much faster. Replace **n** with the number of cores on your system |
-| **-v** or **--verbose**        | verbose output |
-| **-f8** or **--flashsize8**    | build for 8MB Flash |
-| **-f16** or **--flashsize16**  | build for 16MB Flash |
-| **-fs N** or **--fssize=N**    | force file system size to **N** KB; **default**: fit the Flash size |
-| **-a N** or **--appsize=N**    | force application size to **N** KB; **default**: auto detect needed size; the actual size will be 128 KB smaller then the declared size |
+| **-jn** | use multicore build, runs much faster. Replace **n** with the number of cores on your system |
+| **-v** <br> **--verbose**        | verbose output |
+| **-f8** <br> **--flashsize8**    | build for 8MB Flash |
+| **-f16** <br> **--flashsize16**  | build for 16MB Flash |
+| **-fs N** <br> **--fssize=N**    | force file system size to **N** KB; **default**: fit the Flash size |
+| **-a N** <br> **--appsize=N**    | force application size to **N** KB; **default**: auto detect needed size; the actual size will be 128 KB smaller then the declared size |
 | **--force2p**                      | force 2 partition layout on 16MB Flash when OTA is used |
 | **--force3p**                      | force 3 partition layout on 8MB Flash when OTA is used |
+| **-p** _commport_ <br> **--port=**_commport_ | overwritte configured comm port, use the specified instead |
+| **-b** _baud_rate_ <br> **--bdrate=**_baud_rate_ | overwritte configured baud rate, use the specified instead |
 
 ### Commands
 
@@ -119,6 +121,14 @@ In menuconfig select<br>
 It is recommended to select<br>
 `→ Component config → ESP32-specific → SPI RAM config → Make RAM allocatable using heap_caps_malloc`<br>
 but other options will also work.
+<br>
+
+> <br>**From May 10 2018 (ver `ESP32_LoBo_v3.2.15`) firmwares built with psRAM support will also run on boards without psRAM!**
+> You must set (in **menuconfig**)<br>
+> ` Component config → ESP32-specific → SPI RAM config → Ignore PSRAM when not found`<br>
+> for this feature to work.
+
+<br>
 
 ---
 

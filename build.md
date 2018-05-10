@@ -123,7 +123,7 @@ It is recommended to select<br>
 but other options will also work.
 <br>
 
-> <br>**From May 10 2018 (ver `ESP32_LoBo_v3.2.15`) firmwares built with psRAM support will also run on boards without psRAM!**
+> <br>**From May 10 2018 (ver `ESP32_LoBo_v3.2.15`) firmwares built with psRAM support will also run on boards without psRAM!**<br>
 > You must set (in **menuconfig**)<br>
 > ` Component config → ESP32-specific → SPI RAM config → Ignore PSRAM when not found`<br>
 > for this feature to work.

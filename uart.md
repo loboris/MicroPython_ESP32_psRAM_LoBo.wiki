@@ -26,7 +26,7 @@ Other arguments are optional and have the same meaning as in `uart.init()` metho
 <br><br>
 
 
-## uart.init(baudrate, bits, parity, stop, tx, rx, rts, cts, timeout, buffer_size, lineend)
+## uart.init([args])
 
 All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 

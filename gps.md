@@ -10,7 +10,7 @@
 
 ***
 
-Using this class you can read and parse NMEA sentences from the GPS receiver connected to the UART port<br>
+_**Using this class you can read and parse NMEA sentences from the GPS receiver connected to the UART port.**_<br>
 
 Reading and parsing NMEA sentences can be performed in a **service task**, the GPS data are analyzed in **background** and you can acces the collected data at any time.
 
@@ -20,7 +20,7 @@ _**The collected data are returned as 9-item tuple:**_<br>
 
 If not using the **GPS service**, GPS data (NMEA sentences) can be read and parsed directly, using the provided methods.
 
-_**The parsed dada are returned as tuple containing items depending on NMEA sentence type:**_
+_**The parsed data are returned as tuple containing items depending on NMEA sentence type:**_
 
 **RMC** sentence type:<br>
 `('RMC', valid, time_tuple, latitude, longitude, speed_kn, course)`<br>
@@ -29,7 +29,7 @@ If not valid, only `('RMC', False)` is returned.
 **GGA** sentence type:<br>
 `('GGA', time_tuple, latitude, longitude, altitude, n_satellites, quality, dop)`<br>
 If `n_satelites=0` or `quality=0`, only `('GGA', n_satellites, quality)` is returned.<br>
-Note: _for this sentence type, only the time in the `time_tuple` is valid._
+**Note:** _for this sentence type, only the time in the `time_tuple` is valid._
 
 **GLL** sentence type:<br>
 `('GLL', valid, time_tuple, latitude, longitude)`<br>
@@ -52,7 +52,7 @@ _**Parsing more NMEA types will be added in the future.**_
 ## gps = machine.GPS(uart_obj, [,args])
 
 Creates the GPS instance.<br>
-`uart_obj` is mandatory, the UART instance object used to comunicate with the GPs receiver<br>
+`uart_obj` is mandatory, the UART instance object used to comunicate with the GPS receiver<br>
 Other arguments are optional and have the same meaning as in `gps.init()` method.
 
 ```python
@@ -74,13 +74,13 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | Argument | Description |
 | - | - |
 | timeout | Default timeout for gps operations in ms; default: `1500` |
-| crc | boolean, check or not the checksum in nmea sentences; default: `True` |
-| service | boolean, start or stop the GPS service task; default: `False` |
+| crc | boolean, check or not the **checksum** in **nmea** sentences; default: `True` |
+| service | boolean, start or stop the **GPS service task**; default: `False` |
 <br>
 
 ## gps.parse(nmea_sent)
 
-Parses the given nmea sentence string, returns the gps response tuple.<br>
+Parses the given nmea sentence string (`nmea_sent`), returns the **gps response tuple** (see above).<br>
 The sentence string must end with `'\r\n'`<br>
 ```python
 >>> ss="$GPRMC,130255.00,A,4548.79997,N,01601.46621,E,0.496,,010518,,,A*73\r\n"
@@ -90,7 +90,7 @@ The sentence string must end with `'\r\n'`<br>
 
 ## gps.read([timeout [,type]])
 
-Read the sentence (as string) from the GPS receiver.<br>
+Reads the nmea sentence (as string) from the GPS receiver.<br>
 Without arguments returns the first sentence from the UART buffer (if any).
 If the `timeout` argument is given, waits for maximum of `timeout` ms for data from GPS receiver<br>
 If the `type` (string) argument is given, waits for and returns the first sentence of specified type.<br>
@@ -104,9 +104,9 @@ If the `type` (string) argument is given, waits for and returns the first senten
 
 ## gps.read_parse(type [,timeout])
 
-Read the sentence from the GPS receiver and parse it to the response tuple which is returned<br>
-The `type` (string) argument defines the sentense type to be read.<br>
-You can use the type `'GP'` to read any sentence type
+Reads the sentence from the GPS receiver and parses it to the response tuple which is returned.<br>
+The `type` (string) argument defines the sentence type to be read.<br>
+You can use the type `'GP'` to read any sentence type.<br>
 If the `timeout` argument is given, waits for maximum of `timeout` ms for data from GPS receiver<br>
 ```python
 >>> float_precision(6)
@@ -148,4 +148,13 @@ True
 ((2018, 5, 17, 13, 35, 30, 5, 137), 45.8133, 16.0249, 174.4, 6, 1, 0.613, 0.0, 1.7)
 >>> 
 ```
+<br>
 
+## gps.distance(lat_from, lon_from, lat_to. lon_to)
+
+Calcutates the distance (in km) between two coordinates.<br>
+```python
+>>> gps.distance(45.8133, 16.0249, 46.8133, 17.0249)
+135.139
+>>> 
+```

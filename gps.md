@@ -143,6 +143,9 @@ True
 >>> gps.getdata()
 ((2018, 5, 17, 13, 35, 30, 5, 137), 45.8133, 16.0249, 174.4, 6, 1, 0.613, 0.0, 1.7)
 >>> 
+>>> 
+>>> gps
+GPS(default_timeout=1500, use_crc=True, task_running=True, read_sentences=6276)
 ```
 <br>
 

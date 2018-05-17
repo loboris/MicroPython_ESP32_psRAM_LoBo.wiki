@@ -30,6 +30,16 @@ Returns 2-items tuple containing string description of **reset** and **wake-up**
 Returns bytearray (6 bytes) of unique ESP32 id.<br>
 Base MAC address which is factory-programmed by Espressif is used as unique_id.
 
+## machine.SetStackSize(value)
+
+Set the new MicroPython stack size.<br>
+The stack size is stored in the NVM and will be used on the next (and all consecutive) reboot.
+
+## machine.SetHeapSize(value)
+
+Set the new MicroPython heap size.<br>
+The heap size is stored in the NVM and will be used on the next (and all consecutive) reboot.
+
 ## machine.heap_info()
 
 Prints the detailed information about the ESP32 heap space outside the MicroPython heap.<br>

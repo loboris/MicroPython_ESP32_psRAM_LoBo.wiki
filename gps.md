@@ -123,12 +123,13 @@ Returns the state of the background service task (`True` or `False`).<br>
 ## gps.startservice()
 
 Start the background service task.<br>
-Returns `True` if started, `False` if not.<br
+Returns `True` if started, `False` if not.<br><br>
+**Note:** _**While the gps service task is running `gps.read()` and `gps.read_parse()` cannot be used.**_
 
 ## gps.stopservice()
 
 Stop the background service task.<br>
-Returns `True` if stopped, `False` if not.<br
+Returns `True` if stopped, `False` if not.<br>
 
 ## gps.get_data()
 

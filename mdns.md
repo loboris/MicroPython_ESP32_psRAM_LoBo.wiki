@@ -2,7 +2,7 @@
 
 Multicast DNS (mDNS) is the protocol that creates a device-uniqueidentifier to register as a hostname via a multicast service on local networks.
 
-Usage:
+**Usage:**
 
 ```python
 import network

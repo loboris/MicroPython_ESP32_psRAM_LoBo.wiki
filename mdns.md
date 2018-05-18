@@ -40,7 +40,7 @@ if sta_if.isconnected():
 **`name`** string, server host name<br>
 **`instance`** string, mDNS instance description<br>
 
-Returns `True` on success, `False` on fail.
+Raises an exception if not succesfully started.
 
 After the mdns is started, the MicroPython host will be visible in local network as **name.local**
 
@@ -49,8 +49,6 @@ After the mdns is started, the MicroPython host will be visible in local network
 ### `mdns.stop()`
 
 stop the mdns server, free the resources
-
-Returns `True` on success, `False` on fail.
 
 <br>
 
@@ -64,7 +62,8 @@ Add service to mdns server.
 **`instance`** string, service instance name<br>
 **`txdata`** *optional*, dictionary (max 8 items), describe the service characteristics
 
-Returns `True` on success, `False` on fail.
+Returns `True` on success, `False` on fail.<br>
+Raises an exception if mDNS server not started or wrong parameters are given.
 
 ```python
 >>> mdns.addService('_ftp', '_tcp', 21, "MicroPython", {"board": "ESP32", "service": "mPy FTP File transfer", "passive": "True"})
@@ -80,7 +79,8 @@ Remove the previously added service from mdns server.
 **`service`** string, service type<br>
 **`protocol`** string, protocol type<br>
 
-Returns `True` on success, `False` on fail.
+Returns `True` on success, `False` on fail.<br>
+Raises an exception if mDNS server not started or wrong parameters are given.
 
 <br>
 

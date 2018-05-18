@@ -18,12 +18,44 @@ while not sta_if.isconnected():
         break
 
 if sta_if.isconnected():
-    mdns = network.mDNS()
-    _ = mdns.start("mPy","MicroPython with mDNS")
-    _ = mdns.addService('_ftp', '_tcp', 21, "MicroPython", {"board": "ESP32", "service": "mPy FTP File transfer", "passive": "True"})
-    _ = mdns.addService('_telnet', '_tcp', 23, "MicroPython", {"board": "ESP32", "service": "mPy Telnet REPL"})
-    _ = mdns.addService('_http', '_tcp', 80, "MicroPython", {"board": "ESP32", "service": "mPy Web server"})
+    try:
+        mdns = network.mDNS()
+        mdns.start("mPy","MicroPython with mDNS")
+        _ = mdns.addService('_ftp', '_tcp', 21, "MicroPython", {"board": "ESP32", "service": "mPy FTP File transfer", "passive": "True"})
+        _ = mdns.addService('_telnet', '_tcp', 23, "MicroPython", {"board": "ESP32", "service": "mPy Telnet REPL"})
+        _ = mdns.addService('_http', '_tcp', 80, "MicroPython", {"board": "ESP32", "service": "mPy Web server"})
+    except:
+        print("mDNS not started")
 ```
+
+```
+boris@UbuntuMate:~$ avahi-browse -avtr
+Server version: avahi 0.6.32; Host name: UbuntuMate.local
+E Ifce Prot Name                                          Type                 Domain
+....
++   eth0 IPv4 MicroPython                                   Web Site             local
++   eth0 IPv4 MicroPython                                   Telnet Remote Terminal local
++   eth0 IPv4 MicroPython                                   FTP File Transfer    local
+=   eth0 IPv4 MicroPython                                   Web Site             local
+   hostname = [mPy.local]
+   address = [192.168.0.16]
+   port = [80]
+   txt = ["service=mPy Web server" "board=ESP32"]
+=   eth0 IPv4 MicroPython                                   Telnet Remote Terminal local
+   hostname = [mPy.local]
+   address = [192.168.0.16]
+   port = [23]
+   txt = ["service=mPy Telnet REPL" "board=ESP32"]
+=   eth0 IPv4 MicroPython                                   FTP File Transfer    local
+   hostname = [mPy.local]
+   address = [192.168.0.16]
+   port = [21]
+   txt = ["board=ESP32" "passive=True" "service=mPy FTP File transfer"]
+: Cache exhausted
+: All for now
+boris@UbuntuMate:~$ 
+```
+<br>
 
 ## Create mDNS instance
 

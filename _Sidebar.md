@@ -28,6 +28,7 @@
   * [[UART|uart]]
   * [[GPS|gps]]
   * [[I2C|i2c]]
+  * [[SPI|spi]]
   * [[Pin|pin]]
 * [[Display module|display]]
 * [[SSH Module|ssh]]
@@ -63,6 +64,7 @@
 [uart]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/uart
 [gps]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/gps
 [i2c]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/i2c
+[spi]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/spi
 [pin]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pin
 [display]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display
 [thread]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread

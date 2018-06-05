@@ -20,6 +20,7 @@
 * [[Machine module|machine]]
   * [[Neopixel|neopixel]]
   * [[ADC|adc]]
+  * [[DAC|dac]]
   * [[PWM|pwm]]
   * [[Onewire/DS18x20|onewire]]
   * [[RTC|rtc]]
@@ -54,6 +55,7 @@
 [machine]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/machine
 [neopixel]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/neopixel
 [adc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/adc
+[dac]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/dac
 [pwm]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pwm
 [onewire]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire
 [rtc]: https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc

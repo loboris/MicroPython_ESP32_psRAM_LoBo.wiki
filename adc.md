@@ -181,7 +181,7 @@ If the data array is not given, only the statictical data are available after th
 
 Read the ADC data in background using the ESP32 **I2S** peripheral.<br>
 Mostly used to capture the audio data to an array of file.<br>
-The ADC is configured to 12 bit and 11 DB attenuation by I2S, you may need an amplifier to get the required input range.
+The ADC is configured to 12 bit and 11 dB attenuation by I2S, you may need an amplifier to get the required input range.
 
 | Arg | Description |
 | - | - |

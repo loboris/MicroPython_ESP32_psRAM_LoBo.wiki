@@ -207,6 +207,7 @@ machine.loglevel("wifi", machine.LOG_DEBUG)
 
 [Neopixel](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/neopixel)<br>
 [ADC](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/adc)<br>
+[DAC](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/dac)<br>
 [PWM](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pwm)<br>
 [Onewire/DS18x20](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/onewire)<br>
 [RTC](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/rtc)<br>
@@ -214,6 +215,5 @@ machine.loglevel("wifi", machine.LOG_DEBUG)
 [UART](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/uart)<br>
 [I2C](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/i2c)<br>
 [Pin](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pin)<br>
-DAC<br>
 SPI<br>
 DHT<br>

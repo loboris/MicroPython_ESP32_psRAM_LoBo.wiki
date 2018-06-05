@@ -45,16 +45,18 @@ Functions are added to set the attenuation and to calibrate the ADC.<br><br>
 
 ## Create the adc instance object
 
-`adc = machine.ADC(pin [,unit=1])`
+<br>
 
-**pin** argument defines the gpio which will will be used as adc input.<br>
+### `adc = machine.ADC(pin [,unit=1])`
+
+**`pin`** argument defines the gpio which will will be used as adc input.<br>
 It can be given as **integer** pin number, or **machine.Pin(n)** object.<br>
 For ADC1 only GPIOs **32-39** can be used as ADC inputs.<br>
-For ADC2 gpios **4, 0, 2, 15, 13, 12, 14, 27, 25, 26** can be used as ADC inputs.<br>
-**Be very carefull not to use the pins used by ESP32, especially the bootstrapping pins**.<br>
+For ADC2 gpios **4, 0, 2, 15, 13, 12, 14, 27, 25, 26** can be used as ADC inputs.<br><br>
+**Be very carefull not to use the pins used by ESP32, especially the bootstrapping pins**.<br><br>
 Use `machine.ADC.HALL` constant to select ESP32 Hall sensor as input.<br>
 If Hall sensor is used, gpio#**36** and gpio#**39** cannot be used as adc inputs at the same time.<br><br>
-Optional **unit** argument select ESP32 ADC unit for this instance. Values `1` (ADC1, default) or `2` (ADC2) can be selected.<br><br>
+Optional **`unit`** argument select ESP32 ADC unit for this instance. Values `1` (ADC1, default) or `2` (ADC2) can be selected.<br><br>
 Initially, the attenuation is set to 0 dB, and resolution to 12 bits.
 
 ```python
@@ -68,12 +70,15 @@ ADC(Pin(25): unit=ADC2, chan=8, width=12 bits, atten=0dB (1.1V), Vref=1100 mV)
 >>> 
 ```
 
-## adc.deinit()
+<br>
+
+### `adc.deinit()`
 
 Deinitialize the adc, free the pin used.
 
+<br>
 
-## adc.atten(value)
+### `adc.atten(value)`
 
 Set the attenuation value.
 
@@ -90,8 +95,9 @@ ADC(Pin(34): unit=ADC1, chan=6, width=12 bits, atten=11dB (3.9V), Vref=1100 mV)
 >>> 
 ```
 
+<br>
 
-## adc.width(value)
+### `adc.width(value)`
 
 Configure ADC capture width..
 
@@ -108,8 +114,9 @@ ADC(Pin(34): unit=ADC1, chan=6, width=10 bits, atten=11dB (3.9V), Vref=1100 mV)
 >>> 
 ```
 
+<br>
 
-## machine.ADC.vref([vref=mv] [,] [vref_topin=pin])
+### `machine.ADC.vref([vref=mv] [,] [vref_topin=pin])`
 
 Get or set ADC refference voltage and/or reference output pin.
 
@@ -137,15 +144,78 @@ Returns tuple containing the current refference voltage in mV and selected outpu
 (1096, 0)
 ```
 
-## adc.read()
+<br>
+
+### `adc.read()`
 
 Read the ADC value as voltage (in **mV**)
 
 Calibrated read is used.<br>
 For hall sensor readings, the raw value is returned.
 
-## adc.readraw()
+<br>
 
-Read the raw ADC value as integer value in a range 0 ~ 2^width-1
+## Data collection
 
+<br>
+
+### `adc.collect(freq [,len=0] [,readmv=False] [,data=None] [,callback=None] [,wait=False])`
+
+Collect ADC data in background using the ESP32 timer interrupt.
+
+| Arg | Description |
+| - | - |
+| `freq` | the frequency at which the data is collected<br>valid range: 0.001 - 10000 Hz |
+| `readmv` | _optional_, default `False`; collect raw ADC value (`False`) or calibrated values in mV (`True`) |
+| `len` | _optional_, default: `0`; number of samples to collect<br>If not collecting to an array, must be > `0`<br>If collecting to an array, can be omited, if set, only the `len` samples will be collected |
+| `data` | _optional_, default: `None`; Collect data into a given **array** object<br>If the array is of type `'H'` or `'h'`, 16-bit values will be collected (the resolution depends on ADC width)<br>If the array is of type `'B'`, 8-bit values will be collected (the ADC value will be converted to 8-bit value) |
+| `callback` | _optional_, default: `None`; callback function to be executed after the collection is finished<br>Function prototype: `adc_cb_func(adc_obj)` |
+| `wait` | _optional_, default: `False`; wait until the collection is finished |
+
+During the data collection some statistical data are collected: minimum, maximum, average and rms.<br>
+If the data array is not given, only the statictical data are available after the collection.
+
+<br>
+
+### `adc.read_timed(data, freq [,nsamples=-1] [,8bit=True] [,data=None] [,wait=False] [,callback=None])`
+
+Read the ADC data in background using the ESP32 **I2S** peripheral.<br>
+Mostly used to capture the audio data to an array of file.<br>
+The ADC is configured to 12 bit and 11 DB attenuation by I2S, you may need an amplifier to get the required input range.
+
+| Arg | Description |
+| - | - |
+| `freq` | the frequency at which the data is collected<br>valid range: 5000 - 500000 Hz |
+| `data` | array object or filename>br>If an **array object** is given, read data into **array** object<br>If the array is of type `'H'` or `'h'`, 16-bit values will be saved (the resolution depends on ADC width)<br>If the array is of type `'B'`, 8-bit values will be saved (the ADC value will be converted to 8-bit value)<br>If the **filename** is given, the ADC data will be saved to file |
+| `8bit` | _optional_, default: `True`; only used if saving to file.<br>If `True`, save ADC values as 8-but values |
+| `wait` | _optional_, default: `False`; wait until the collection is finished |
+| `callback` | _optional_, default: `None`; callback function to be executed after the collection is finished<br>Function prototype: `adc_cb_func(adc_obj)` |
+
+**Warning**: Saving data to file on internal file system can be too slow and not all the data will be saved.<br>
+Saving data to the file on SD Card usually works without issues.
+
+<br>
+
+### `adc.stopcollect()`
+
+Stop previously started **collect** or **read_timed** operation running in background.
+
+<br>
+
+### `adc.progress()`
+
+Get the status of the previously started **collect** or **read_timed** operation.<br>
+Returns the 4-item tuple:<br>
+`(active, collected_len, total_len, elapsed_time)`<br>
+`active` True if operation is not yet finished, False if finished<br>
+`collected_len` number of collected values, less than `total_len` if not yet finished<br>
+`total_len` total number of values that will be collected<br>
+`elapsed_time` elapsed collection time in micro seconds<br>
+
+<br>
+
+### `adc.collected()`
+
+Returns the 4-item tuple of statistical data collected by `adc.collect()` function:<br>
+`(minimum, maximum, average, rms)`
 

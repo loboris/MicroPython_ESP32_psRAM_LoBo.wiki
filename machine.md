@@ -213,7 +213,7 @@ machine.loglevel("wifi", machine.LOG_DEBUG)
 [Timer](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/timer)<br>
 [UART](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/uart)<br>
 [I2C](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/i2c)<br>
-Pin<br>
+[Pin](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/pin)<br>
 DAC<br>
 SPI<br>
 DHT<br>

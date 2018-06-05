@@ -185,8 +185,9 @@ The ADC is configured to 12 bit and 11 dB attenuation by I2S, you may need an am
 
 | Arg | Description |
 | - | - |
-| `freq` | the frequency at which the data is collected<br>valid range: 5000 - 500000 Hz |
 | `data` | array object or filename>br>If an **array object** is given, read data into **array** object<br>If the array is of type `'H'` or `'h'`, 16-bit values will be saved (the resolution depends on ADC width)<br>If the array is of type `'B'`, 8-bit values will be saved (the ADC value will be converted to 8-bit value)<br>If the **filename** is given, the ADC data will be saved to file |
+| `freq` | the frequency at which the data is collected<br>valid range: 5000 - 500000 Hz |
+| `nsamples` | number of ADC samples to collect<br mandatory if saving to file<br>optional if saving to an array, if set, only the `nsamples` samples will be saved
 | `8bit` | _optional_, default: `True`; only used if saving to file.<br>If `True`, save ADC values as 8-but values |
 | `wait` | _optional_, default: `False`; wait until the collection is finished |
 | `callback` | _optional_, default: `None`; callback function to be executed after the collection is finished<br>Function prototype: `adc_cb_func(adc_obj)` |

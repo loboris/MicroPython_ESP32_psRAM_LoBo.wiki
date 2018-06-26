@@ -30,6 +30,44 @@ Returns 2-items tuple containing string description of **reset** and **wake-up**
 Returns bytearray (6 bytes) of unique ESP32 id.<br>
 Base MAC address which is factory-programmed by Espressif is used as unique_id.
 
+## machine.WDT([enable])
+
+Get WDT (watchdog timer) status, optionally evable/disable WDT<br>
+Set the optional argument `enable` to `True` to enable the watch dog, set it to `False` to disable the watch dog.<br>
+The watchdog timeout period is set in **menuconfig**:<br>
+`→ Component config → ESP32-specific → Task Watchdog timeout period (seconds)`<br>
+default value is is 15 seconds.
+
+## machine.resetWDT()
+
+Reset (feed) the watchdog timer.
+
+## machine.stdin_disable(pattern)
+
+Disable `stdin`, no characters will be processed from standard input until the `pattern` is matched.<br>
+Maximum pattern length is 15 bytes.<br>
+If the pattern contains characters > **\x7f**, the argument must be entered as bytearray (e.g., `b'\xff\xfe\x03\x41'`).<br>
+The pattern must be entered fast enough to arrive before the `stdin` timeout expires.
+```python
+>>> import machine
+>>> machine.stdin_disable("123abc")
+I (8855) [stdin]: Disabled, waiting for pattern [123abc]
+# no characters on stdin are accepted
+>>> I (25508) [stdin]: Pattern matched, enabled
+
+>>> 
+```
+
+## machine.stdin_get(len, timeout)
+
+Get string from `stdin`, wait maximum `timeout` ms<br>
+`None` is returned on timeout.<br>
+
+## machine.stdout_put(buf)
+
+Put the content of the `buf` object (string, bytearray, ...) to `stdout`.<br>
+Returns number of bytes put.<br>
+
 ## machine.SetStackSize(value)
 
 Set the new MicroPython stack size.<br>

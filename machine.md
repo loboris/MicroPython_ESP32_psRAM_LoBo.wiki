@@ -156,12 +156,14 @@ Type "help()" for more information.
 Returns random number between `0` and `limit`<br>
 If the optional `upper_limit` argument is given, returns random number between `limit` and `upper_limit`
 
-<br><br>
+<br>
 
 ## machine.internal_temp()
 
 Read the internal ESP32 temperature sensor<br>
 Returns tuple of raw value and the temperature in &deg;C<br>
+Returned temperature has in internal offset which may be different on each ESP32 chip.<br>
+Use this function only to measure the relative temperatures.<br>
 ```python
 >>> import machine
 >>> machine.internal_temp()

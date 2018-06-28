@@ -16,7 +16,7 @@ Master and slave modes can be used at the same time, on different I2C interfaces
 
 ## Create the I2C instance object
 
-### `i2c = machine.I2C(id, mode, speed, sda, scl, slave_addr, slave_bufflen)`
+### `i2c = machine.I2C(id, mode, speed, sda, scl, slave_addr, slave_bufflen, slave_rolen, slave_busy)`
 
 | Argument | Description |
 | - | - |

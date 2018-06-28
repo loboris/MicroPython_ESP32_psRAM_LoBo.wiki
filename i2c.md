@@ -1,5 +1,7 @@
 # **machine** Module
 
+### Update in progress...
+
 ## Class **I2C**
 
 ---
@@ -23,9 +25,10 @@ Master and slave modes can be used at the same time, on different I2C interfaces
 | `speed`<br>`freq` | I2C clock frequency in Hz<br>Default: 100000 |
 | `sda` | I2C **sda** pin; can be given as integer gpio number or Pin object |
 | `scl` | I2C **scl** pin; can be given as integer gpio number or Pin object |
-| `slave_address` | I2C slave address to be assigned to this i2c interface.<br>Only used if **SLAVE** mode is selected<br> 7-bit address, do not use reserved adresses `0x00-0x07` & `0x78-0x7F`
-<br>Default: 32 (0x20) |
-| `slave_bufflen` | Size of slave buffer used for master<->slave comunication in bytes;<br>Range: 256 - 4096<br>Default: 256<br>Only used if **SLAVE** mode is selected |
+| `slave_address` | I2C slave address to be assigned to this i2c interface.<br>Only used if **SLAVE** mode is selected<br> 7-bit address, do not use reserved adresses `0x00-0x07` & `0x78-0x7F`<br> Default: 32 (0x20) |
+| `slave_bufflen` | Size of slave buffer used for master<->slave comunication in bytes;<br>Range: 128 - 4096<br>Default: 256<br>For buffer sizes 128-256 bytes **8-bit** addressing is used<br>For buffer sizes >256 bytes **16-bit addressing** is used<br>Only used if **SLAVE** mode is selected |
+| `slave_rolen` | Size of **read-only** area at the end of the slave buffer in bytes;<br>Range: 1 - `slave_bufflen`/2<br>Default: 0<br>Master device can only read from that area<br>Only used if **SLAVE** mode is selected |
+| `slave_busy` | If set to `True`, the last byte of the slave buffer will be used as **status** register.<br>Bit #8 of that register will be set to `1` by the driver after the write transaction is finished, as indication to the master that the slave is busy processing request.<br>User program must reset this bit using `i2c.resetbusy()` function.<br>Default: `False`<br>Only used if **SLAVE** mode is selected |
 
 Only `sda` and `scl` are required, all the others are optional and will be set to the default values if not given.
 <br>

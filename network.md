@@ -57,7 +57,9 @@ Disconnects from the access point.<br>
 ### wlan.status(arg)
 
 Returns the status for the WiFi characteristic specified by `arg`.<br>
-For now only one `arg` can be used: `'stations'` for which a tuple of MAC addresses of the connected stations is returned if WiFi operates in **AP** or **APSTA** mode.<br>
+For now only one `arg` can be used: `'stations'` for which a list of connected stations information is returned.<br>
+Each station information is represented by 3-item tuple containing station's MAC address, IP address and rssi.<br>
+Only available if WiFi operates in **AP** or **APSTA** mode.<br>
 
 ### wlan.scan([hidden])
 

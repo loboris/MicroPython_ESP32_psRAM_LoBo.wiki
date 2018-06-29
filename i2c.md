@@ -261,6 +261,7 @@ s.callback(i2c_cb, s.CBTYPE_ADDR | s.CBTYPE_RXDATA | s.CBTYPE_TXDATA)
 #Set some data in slave buffer
 s.setdata("1234567890abcdefghij", 0)
 s.setdata("ABCDEFGHabcdefgh", 0x80)
+s.setdata("BUFFEREND", 0xF7)
 
 >>> m
 I2C (Port=0, Mode=MASTER, Speed=400000 Hz, sda=21, scl=22)
@@ -279,7 +280,31 @@ I2C (Port=1, Mode=SLAVE, Speed=100000 Hz, sda=25, scl=26, addr=32, buffer=256 B,
 >>> m.is_ready(32)
 True
 >>> 
->>> 
+# Master: write 14 bytes message to the slave at address 40
+#         8-bit addressing is used
+>>> m.writeto_mem(32, 40, "Hi from master")
+14
+>>> [I2C] Data received from master: addr=40, len=14, ovf=0, data: [b'Hi from master']
+
+# Master: read 10 bytes from the slave at address 0 in single transaction
+>>> m.readfrom_mem(32, 0x00, 10, stop=False)
+b'1234567890'
+>>> [I2C] Data sent to master: addr=0, len=10, ovf=0, data=b'1234567890'
+
+# Master: read 16 bytes from the slave at address 0x80
+>>> m.readfrom_mem(32, 0x80, 16)
+b'ABCDEFGHabcdefgh'
+>>> [I2C] Addres set: addr=128
+[I2C] Data sent to master: addr=128, len=16, ovf=0, data=b'ABCDEFGHabcdefgh'
+
+# Try to read behind the buffer size
+# requested number of bytes is returned, bytes behind the buffer end are filled with 0xFE
+# Overflow is reported by callback function
+>>> m.readfrom_mem(32, 0xF7, 16)
+b'BUFFEREND\xfe\xfe\xfe\xfe\xfe\xfe\xfe'
+>>> [I2C] Addres set: addr=247
+[I2C] Data sent to master: addr=247, len=9, ovf=7, data=b'BUFFEREND'
+
 ```
 
 ---

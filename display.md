@@ -120,6 +120,13 @@ If *color* is not given, current foreground color is used.
 Get the pixel color value at position (x,y).
 
 
+### `tft.readScreen(x, y, width, height [, buff])`
+
+Read the content of the rectangular screen area into buffer.<br>
+If the buffer object `buff` is not given, the new string object with the screen data wil be returned.<br>
+3 bytes per pixel are returned (R, G, B).
+
+
 ### `tft.line(x, y, x1, y1 [,color])`
 
 Draw the line from point (x,y) to point (x1,y1)<br>

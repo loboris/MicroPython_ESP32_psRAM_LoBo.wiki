@@ -1,7 +1,5 @@
 # **machine** Module
 
-### Update in progress...
-
 ## Class **I2C**
 
 ---
@@ -39,6 +37,12 @@ si2c = machine.I2C(1, mode=machine.I2C.SLAVE, sda=25, scl=26, slave_bufflen=512)
 ```
 <br><br>
 
+### `i2c.init(args)`
+
+Reinitialize an existing I2C object.<br>
+The arguments are the same as for creating a new i2c instance object.
+<br><br>
+
 ### `i2c.deinit()`
 
 Deinitialize the I2C object, free all used resources.
@@ -46,8 +50,15 @@ Deinitialize the I2C object, free all used resources.
 
 ### `i2c.scan()`
 
-Scan for i2c devices on I2C bus.<br>
+Scan for i2c devices on I2C bus. Does not scan reserved 7-bit addresses: `0x00-0x07` & `0x78-0x7F`<br>
 Returns the list of detected addresses.<br>
+Can only be used in **master** mode.
+<br><br>
+
+### `i2c.is_ready(addr)`
+
+Check if i2c device with address `addr` is present on i2c bus<br>
+Returns `True` if the device was detected, `False if not.<br>
 Can only be used in **master** mode.
 <br><br>
 
@@ -80,7 +91,7 @@ Can only be used in **master** mode.
 | `memaddr` | memory address to be wtitten before read |
 | `n` | number of bytes to read |
 | `adrlen` | optional; number of addres bytes to write, `1` - `4`<br>If not given, number of bytes to send is determined from the `memaddr` value |
-| `stop` | optional; Default: `True`<br>If `True`, **stop** signal is issued after address write<br>If `False`, **repeated start** signal is issued after address write |
+| `stop` | optional; Default: `True`<br>If `True`, **stop** signal is issued after address write. Two i2c transactions are actually used, one for writing the address and one for reading the data<br>If `False`, **repeated start** signal is issued after address write, the operation is performed in one i2c transaction |
 
 Write the address to the i2c device with address `addr`, then read `n` bytes from it.<br>
 Bytearray of read bytes is returned.<br>
@@ -95,7 +106,7 @@ Can only be used in **master** mode.
 | `memaddr` | memory address to be wtitten before read |
 | `buf` | Buffer object to read into |
 | `adrlen` | optional; number of addres bytes to write, `1` - `4`<br>If not given, number of bytes to send is determined from the `memaddr` value |
-| `stop` | optional; Default: `True`<br>If `True`, **stop** signal is issued after address write<br>If `False`, **repeated start** signal is issued after address write |
+| `stop` | optional; Default: `True`<br>If `True`, **stop** signal is issued after address write. Two i2c transactions are actually used, one for writing the address and one for reading the data<br>If `False`, **repeated start** signal is issued after address write, the operation is performed in one i2c transaction |
 
 Write the address to the i2c device with address `addr`, then read from itinto buffer object `buf`.<br>
 Size of `buf` bytes are read.<br>
@@ -119,30 +130,70 @@ Can only be used in **master** mode.
 
 ## **SLAVE** mode
 
-The I2C device can be configured to run in **slave** mode
+The I2C device can be configured to run in **slave** mode.
 
-The master <-> slave communication is performed via the **slave** bufer, size of which is configured on creating the I2C object.<br>
-The **master** can perform three kinds of operations with MicroPython I2C **slave**:
-* **read** from slave buffer issuing the following command sequence:
-  * **write** the 2-byte **address** & 2-byte **length** to MicroPython I2C slave. The address range and lenght must be set according to MicroPython I2C slave buffer size
-  * **read** length bytes from MicroPython I2C slave
-* **write** to the slave buffer issuing the following command sequence:
-  * **write** 2-byte **address** following with data to MicroPython I2C slave.<br>
-The address range must be from **`0x1000`** to **`0x1000` + slave_buffer_size - 1**<br>
-The `0x1000` address offset is used to distinguish the read and write operations.
-* send **command** with optional data to the slave
-  * The master can send any command in range `0x20` to `0xFF` to the MicroPython I2C slave.<br>
-This command (and optional data) can be anylized in callback function and some action taken
+In slave mode i2c device with 128-4096 memory is emulated, via the **slave buffer**.
+All master's read/write requests for data are handled by the driver's interrupt routine. The user only needs to provide the initial buffer content and, optionally, to handle the master's request from **callbacks**.
 
-The content of the _slave buffer_ san be **set** or **read** from MicroPython at any time.
+Master can read from or write to the **ESP32 i2c device**, providing the memory (slave buffer) address to read from or write to.
 
-Separate **callback** functions can be defined for **read**, **write** and **command** events.
+For buffer sizes 128-256 bytes, **8-bit addressing** is used, for buffer sizes >256 bytes, **16-bit addressing** is used.
+
+**_Typical master write sequence is as follows:_**
+
+_For slave buffer size <= 256 8-bit addressing is used_
+```
+_____________________________________________________________________________________
+| start | slave_addr + wr_bit + ack | buff_addr + ack | write n bytes + ack  | stop |
+--------|---------------------------|-----------------|----------------------|------|
+```
+_For slave buffer size > 256 16-bit addressing is used_
+```
+_____________________________________________________________________________________________________________
+| start | slave_addr + wr_bit + ack | buff_addr_hi + ack | buff_addr_lo + ack | write n bytes + ack  | stop |
+--------|---------------------------|--------------------|--------------------|----------------------|------|
+```
+
+**_Typical master read sequence is as follows:_**
+
+_For slave buffer size <= 256 8-bit addressing is used_
+```
+_________________________________________________________________________________________________________________________________________________
+| start | slave_addr + wr_bit + ack | buff_addr + ack | start | slave_addr + rd_bit + ack | read n-1 bytes + ack | read n-th byte + nack | stop |
+--------|---------------------------|-----------------|-------|---------------------------|----------------------|-----------------------|------|
+```
+_For slave buffer size > 256 16-bit addressing is used_
+```
+_________________________________________________________________________________________________________________________________________________________________________
+| start | slave_addr + wr_bit + ack | buff_addr_hi + ack | buff_addr_lo + ack | start | slave_addr + rd_bit + ack | read n-1 bytes + ack | read n-th byte + nack | stop |
+--------|---------------------------|--------------------|--------------------|-------|---------------------------|---------  -----------|-----------------------|------|
+```
+
+Optional **read only** area at the end of the slave buffer can be set. Master can only read from that area, writing to it by the master will be ignored.
+
+If `slave_busy` is set to `True` when the slave i2c object is initialized, the **last** byte of the slave buffer will be used as **status** byte.<br>
+Bit #7 of the status byte will be set to `1` by the driver when master **sends** some data, indicating the slave is busy processing the request.<br>
+Master should **read** the status register to detect when the slave has precessed the request.<br>
+The application (callback function) should reset the busy bit after processing the request using `resetbusy()` function.<br>
+Bits `0-6` of the status register can be used as user defined flags.
+
+The functions to read and write data from/to the **slave buffer** at any time are provided: `setdata()` and `getdata()`.
+
+A callbacks are provided which receives notifications from the i2c driver about the slave events: **_address set_**, **_data sent to master_**, **_data received from master_**.
+Slave buffer address, number of bytes sent or received and overflow status are available to the slave callback to take some action on slave events.
+
+It is up to the user to organize the slave buffer in a way most appropriate for the application.
+Writting to some addresses can, for example, be treated by the **slave** as commands with optional arguments and some action taken.
+
+Read only area can contain the slave ID, revision number, sensor data etc.
+
 <br><br>
 
 ### `i2c.setdata(buf, addr)`
 
 Set the content of the **slave buffer** at address `addr` from buffer object `buf`<br>
-Can only be used in **slave** mode.
+Can only be used in **slave** mode.<br>
+Returns `True` on success, `False` if failed.
 <br><br>
 
 ### `i2c.getdata(addr, length)`
@@ -152,33 +203,31 @@ Bytearray of read bytes is returned.<br>
 Can only be used in **slave** mode.
 <br><br>
 
-### `i2c.slavewrite(buf)`
+### `i2c.resetbusy()`
 
-Write the content of the buffer object `buf` to the I2C slave **transimt buffer**<br>
-The **master** must be ready to **read** that data.<br>
-Can be used, for example, from **command** callback function as a response to some **master** command.<br>
+Reset the busy bit of the **status** byte (if used)<br>
 Can only be used in **slave** mode.
+<br><br>
 
-### `i2c.callback(type, func)`
+### `i2c.callback(func, type)`
 
 Register the **callback** function for **slave** events.
 
 The `type` argument can be:
-* `machine.I2C.CB_READ` the function is executed when **master** reads the data from the slave buffer
-* `machine.I2C.CB_WRITE` the function is executed when **master** writtes the data to the slave buffer
-* `machine.I2C.CB_DATA` the function is executed when **master** sends the command with optional data to the slave
+* `machine.I2C.CBTYPE_NONE` no callback enabled
+* `machine.I2C.CBTYPE_ADDR` execute callback when **master** sets the **slave buffer** address
+* `machine.I2C.CBTYPE_RXDATA` execute callback when **master** reads data from **slave buffer**
+* `machine.I2C.CBTYPE_TXDATA` execute callback when **master** writes data to **slave buffer**
 
-**read** & **write** callback functions receives the **tupple** argument:<br>
-`(type, address, length, data)`<br>
-`type` is `0` for read operation and `1` for write operation<br>
-`data` is bytearray with data sent or received to/from **master**
+Multiple callback types can **or**-ed together.
 
-**data** callback receives the **tupple** argument:
-`(cmd, trans_len, data_len, data)`<br>
-`cmd` is the command received from **master** in range 0x20 - 0xFF<br>
-`trans_len` is the total length of the i2c transaction
-`data_len` is the length of the received data
-`data` is bytearray of data received from **master**, or `None` if only command is received.
+The callback functions receives the 5-item **tupple** argument:<br>
+`(cb_type, address, length, overflow, data)`<br>
+`cb_type` the callback type<br>
+`address` the address in the **slave buffer**<br>
+`length` number of bytes read or written by **master**<br>
+`overflow` number of bytes **master** has atempted to read or write past the **slave buffer** size<br>
+`data` bytearray with data sent or received to/from **master**
 
 Can only be used in **slave** mode.
 
@@ -190,70 +239,46 @@ Example:
 import machine
 
 def i2c_cb(res):
-    t = res[0] # i2c slave event type
-    if t == 0:
-        print("READ: addr={}, len={}, data={}".format(res[1], res[2], res[3]))
-    elif t == 1:
-        print("WRITE: addr={}, len={}, data={}".format(res[1], res[2], res[3]))
+    cbtype = res[0] # i2c slave cllback type
+    if cbtype == machine.I2C.CBTYPE_TXDATA:
+        print("[I2C] Data sent to master: addr={}, len={}, ovf={}, data={}".format(res[1], res[2], res[3], res[4]))
+    elif cbtype == machine.I2C.CBTYPE_RXDATA:
+        print("[I2C] Data received from master: addr={}, len={}, ovf={}, data: [{}]".format(res[1], res[2], res[3], res[4]))
+    elif cbtype == machine.I2C.CBTYPE_ADDR:
+        print("[I2C] Addres set: addr={}".format(res[1]))
+    else:
+        print("Unknown CB type, received: {}".format(res))
 
-def data_cb(res):
-    print("DATA received: cmd={}, trans_len={}, data_len={}, data={}".format(res[0], res[1], res[2], res[3]))
+# Create two i2c instance objects, master and slave
+m = machine.I2C(0, sda=21, scl=22, speed=400000)
+# no buffer length is specified, default 256 bytes buffer will be used
+# with 8-bit addressing
+s = machine.I2C(1, mode=machine.I2C.SLAVE, sda=25, scl=26)
 
-m = machine.I2C(0, sda=21, scl=22)
-s = machine.I2C(1, mode=machine.I2C.SLAVE, sda=25, scl=26, slave_bufflen=512)
+# Enable all slave callbacks
+s.callback(i2c_cb, s.CBTYPE_ADDR | s.CBTYPE_RXDATA | s.CBTYPE_TXDATA)
 
-s.callback(s.CB_READ, i2c_cb)
-s.callback(s.CB_WRITE, i2c_cb)
-s.callback(s.CB_DATA, data_cb)
+#Set some data in slave buffer
+s.setdata("1234567890abcdefghij", 0)
+s.setdata("ABCDEFGHabcdefgh", 0x80)
 
 >>> m
-I2C (Port=0, Mode=MASTER, Speed=100000 Hz, sda=21, scl=22)
+I2C (Port=0, Mode=MASTER, Speed=400000 Hz, sda=21, scl=22)
 >>> s
-I2C (Port=1, Mode=SLAVE, Speed=100000 Hz, sda=25, scl=26, addr=32, buffer=512 B)
-     ReadCB=True, WriteCB=True, DataCB=True
-     I2C task minimum free stack: 432
+I2C (Port=1, Mode=SLAVE, Speed=100000 Hz, sda=25, scl=26, addr=32, buffer=256 B, read-only=0 B)
+     Callback=True (7)
+     I2C task minimum free stack: 320
 >>> 
 
 # Master: scan the I2C bus
 >>> m.scan()
 [32]
+>>> [I2C] Addres set: addr=0
 >>> 
-
-# Master: write 8 bytes to the slave at address 0x0000
-#         0x1000 offset is used to signal the write operation
->>> m.writeto_mem(32, 0x1000, "12345678")
-8
->>> WRITE: addr=0, len=8, data=b'12345678'
+# Check if devide 32 is ready
+>>> m.is_ready(32)
+True
 >>> 
-
-# Master: read 8 bytes from the slave at address 0x0000
->>> m.readfrom_mem(32, 0x08, 8, adrlen=4)
-b'12345678'
->>> READ: addr=0, len=8, data=b'12345678'
->>> 
-
-# Master: write command and data to slave 
->>> m.writeto(32, "\x7CHi, ESP32 i2c slave, please act according to command 0x7C.")
-59
->>> DATA received: cmd=124, trans_len=59, data_len=58, data=b'Hi, ESP32 i2c slave, please act according to mommand 0x7C.'
->>> 
-
-# Slave: send data directly to master
->>> s.slavewrite("Hi from MicroPython I2C slave")
-29
->>> m.readfrom(32, 29)
-b'Hi from MicroPython I2C slave'
->>> 
-
-# Slave: Set the slave buffer content at address 0x0080
->>> s.setdata("ABCDEFGH", 0x80)
->>> s.getdata(0x80, 8)
-b'ABCDEFGH'
-# Master: read 8 bytes from the slave at address 0x0080
->>> m.readfrom_mem(32, 0x00800008, 8, adrlen=4)
-b'ABCDEFGH'
->>> READ: addr=128, len=8, data=b'ABCDEFGH'
-
 >>> 
 ```
 

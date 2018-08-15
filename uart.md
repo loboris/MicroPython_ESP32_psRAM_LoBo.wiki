@@ -40,7 +40,7 @@ All arguments are optional and must be entered as **kw** arguments (arg=`value`)
 | rx | RX pin; no defaults |
 | cts | CTS pin; default: `not used` |
 | rts | RTS pin; default: `not used` |
-| timeout | Timeout for uart read operations; default: `0` |
+| timeout | Timeout for uart read operations in milliseconds; default: `0` |
 | buffer_size | Size of the receive buffer in bytes. Range: 512 - 8192; default `512`<br>Used only when creating the UART instance, ignored in `init()` |
 | lineend | line end string for `readln()` method, 2 character max; default: `'\r\n'`<br>Usually set to `'\r\n'`, `'\n\r'`, `'\r'` or `'\n'`, but other values can be used for special purposes.<br>If the `lineend` contains characters > \x7f, the argument must be entered as bytearray (e.g., `b'\xff\xfe'`) |
 | inverted | Set the inverted pins<br>Tx, Rx, CTS and RTC can be inverted<br>use constants `INV_RX`, `INV_TX`, `INV_CTS`, `INV_RTS`<br>Several constants can be combined with **or** operator. |

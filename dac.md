@@ -100,7 +100,7 @@ The data from array or file obtained witg `machine.ADC.read_timed()` can be used
 ### `dac.wavplay(wavfile, [,correct])`
 
 Plays the WAV file on dac pin<br>
-Only PCM, 8-bit mono WAV files with sample rate > 22000 can be played<br>
+Only PCM, 8-bit mono WAV files with sample rate >= 22000 can be played<br>
 
 If the optional argument `correct` is given, the sample rate is corrected by `correct` factor.<br>
 The allowed range is: -8.0 - +8.0 (float values can be entered).

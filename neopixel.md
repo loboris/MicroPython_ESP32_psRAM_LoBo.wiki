@@ -29,12 +29,12 @@ Before using the neopixel, the **machine** module must be imported and the insta
 
 **pin** can be given as pin number or machine.Pin object.<br>
 **pixels** is the number of the pixels, 1 ~ 1024<br>
-**type**  Neopixel type: 0 (*machine.Neopixel.RGB*) for RGB LEDs, or 1 (*machine.Neopixel.RGBQ*) for RGBW LEDs
+**type**  Neopixel type: 0 (*machine.Neopixel.TYPE_RGB*) for RGB LEDs, or 1 (*machine.Neopixel.TYPE_RGBW*) for RGBW LEDs
 
 ```python
 import machine
 np = machine.Neopixel(22, 115, 0)
-npw = machine.Neopixel(machine.Pin(25), 24, machine.Neopixel.RGBW)
+npw = machine.Neopixel(machine.Pin(25), 24, machine.Neopixel.TYPE_RGBW)
 ```
 
 #### Colors

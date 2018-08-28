@@ -29,7 +29,7 @@ Before using the neopixel, the **machine** module must be imported and the insta
 
 **pin** can be given as pin number or machine.Pin object.<br>
 **pixels** is the number of the pixels, 1 ~ 1024<br>
-**type**  Neopixel type: 0 (*machine.Neopixel.TYPE_RGB*) for RGB LEDs, or 1 (*machine.Neopixel.TYPE_RGBW*) for RGBW LEDs
+**type**  Neopixel type: 0 (`machine.Neopixel.TYPE_RGB`) for RGB LEDs, or 1 (`machine.Neopixel.TYPE_RGBW`) for RGBW LEDs
 
 ```python
 import machine
@@ -58,10 +58,10 @@ Set the color of the pixe at position *pos*
 | Argument | Description |
 | - | - |
 | pos | required, pixel position; 1 ~ pix_num |
-| color | required, pixel color; use nuneric value or predifined color constant |
-| white | optional; default: 0; white level; only for RGBW Neopixels |
-| num | optional; default: 1; number of pixels to set to the same color, starting from *pos* |
-| update | optional, default: True; update the Neopixel strip. If False **np.show()** has to be used to update the strip |
+| color | required, pixel color; use numeric value or predifined color constant |
+| white | optional; default: `0`; white level; only for RGBW Neopixels |
+| num | optional; default: `1`; number of pixels to set to the same color, starting from *pos* |
+| update | optional, default: `True`; update the Neopixel strip. If `False` **np.show()** has to be used to update the strip |
 
 
 ### np.get( pos )
@@ -81,8 +81,8 @@ Set the color of the pixe at position *pos* using hue/saturation/brightness colo
 | hue | float: any number, the floor of this number is subtracted from it to create a fraction between 0 and 1. This fractional number is then multiplied by 360 to produce the hue angle in the HSB color model. |
 | saturation | float; 0 ~ 1.0 |
 | brightness | float; 0 ~ 1.0 |
-| num | optional; default: 1; number of pixels to set to the same color, starting from *pos* |
-| update | optional, default: True; update the Neopixel strip. If False **np.show()** has to be used to update the strip |
+| num | optional; default: `1`; number of pixels to set to the same color, starting from *pos* |
+| update | optional, default: `True`; update the Neopixel strip. If `False` **np.show()** has to be used to update the strip |
 
 
 ### np.brightness([brightness] [, update])
@@ -92,7 +92,7 @@ Brightnes factor is used to reduce the color level for **all** the pixels in the
 Alloved value is 1 to 255.
 
 If no argument is given, the current brightnes factor will be returned.
-If *update=True* the Neopixel strip will be updated immediately.
+If update=`True` (default), the Neopixel strip will be updated immediately.
 
 
 ### np.color_order([color_order])
@@ -109,7 +109,7 @@ Without arguments, returns the current color order.
 Various Neopixels types may require different timings for encoding the **1** and **0** bits in comunication protocol.
 When Neopixel object is created, the default timings for **WS2812** are used for **RGB** type and **SK6812** timings for **RGBW** type.
 
-The timings argument must be tuple with the following structure: ((T1H,T1L), (T0H, T0L), Treset).
+The timings argument must be tuple with the following structure: ((**T1H**,**T1L**), (**T0H**, **T0L**), **Treset)**.
 All times are given as ns (nano second) values.
 
 Without arguments, returns the current timings tuple.
@@ -129,7 +129,21 @@ Arguments
 | brightness | float; 0 ~ 1.0 |
 
 
-### np.RGBtoHSBt(color)
+### np.HSBtoRGBint(hue, saturation, brightness)
+
+Converts the components of a color, as specified by the HSB model, to an equivalent set of values for the default RGB model.
+Returns 24-bit integer value suitable to be used as color argiment
+
+Arguments
+
+| Argument | Description |
+| - | - |
+| hue | integer: 0 ~ 360 |
+| saturation | integer; 0 ~ 1000 |
+| brightness | integer; 0 ~ 1000 |
+
+
+### np.RGBtoHSB(color)
 
 Converts 24-bit integer value to the the components of a color, as specified by the HSB model.
 Returns tuple: (hue, saturation, brightness)

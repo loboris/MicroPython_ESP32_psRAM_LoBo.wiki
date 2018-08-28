@@ -82,19 +82,24 @@ External file system can be **mounted**/**unmounted** using the following functi
 
 **Before** mounting the SD Card, the sd card interface can be configured using the following method:
 
-`uos.sdconfig(mode [,clk, mosi, miso, cs])`
+### uos.sdconfig(mode [,clk, mosi, miso, cs] [,maxspeed] [,spihost])
 
 For `mode` argument use one of the constants `uos.SDMODE_1LINE`, `uos.SDMODE_4LINE` or `uos.SDMODE_SPI`
 
-If **SPI mode** is selected, `clk, mosi, miso, cs` arguments are mandatory.
+If **SPI mode** is selected, `clk, mosi, miso, cs` arguments are mandatory, optionally `spihost` can be set to `VSPI_HOST` (`2`, default) or `HSPI_HOST` (`1`).
 
-If this method is not executed, sd card interface will be configured according to the defaults configured via **menuconfig**
+_The default SPI speed is 20 MHz (this results in reported SD card speed of 25 MHz which is in fact number of bytes per second, the card reported speed is always 25 or 50 MHz)._
+_On some boards that speed is **to high** for reliable communication with the sd card (this is the case with Adafruit Feather wing)._<br>
+The different SPI speed can be selected using the `maxspeed` argument. Allowed values are `8 ~ 40`, the speed in MHz.<br>
+In **1LINE** and **4LINE** **SD mode** use `maxspeed=40` to enable SDCard Hi-speed mode (40MHz clock, 50 MB/s).
+
+If this method is not executed, sd card interface will be configured according to the defaults configured via **menuconfig**.<br><br>
 
 ```python
 # SD Card configuration for M5Stack
 uos.sdconfig(uos.SDMODE_SPI, clk=18, mosi=23, miso=19, cs=4)
 # SD Card configuration for Adafruit Feather wing
-uos.sdconfig(uos.SDMODE_SPI, clk=5, mosi=18, miso=19, cs=14)
+uos.sdconfig(uos.SDMODE_SPI, clk=5, mosi=18, miso=19, cs=14, maxspeed=16)
 >>> os.mountsd()
 ---------------------
  Mode: SPI

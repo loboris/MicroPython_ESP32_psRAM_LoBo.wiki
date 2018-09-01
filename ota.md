@@ -75,24 +75,26 @@ OTA Module can be used to update the MicroPython from **http server** or **updat
 ## Methods
 
 
-### ota.start(server [, port, file, restart, md5, forceFactory])
+### ota.start(url [, file, restart, md5, forceFactory, certificate])
 
-Perform the update from http server and optionally restart the system.
-
-Arguments (all **kw**):
+Perform the update from http/https server and optionally restart the system.
 
 | Argument     | Function |
 |     -        |     -    |
-| server       | http server domain or IP address |
+| url          | url of the firmware binnary.<br>https (SSL) protocol can be used for secure update.<br>Full url must be given, e.g. `htps://loboris.eu/ESP32/MicroPython.bin`. |
 | port         | optional; default: 80; http server port |
 | file         | optional; default: "/MicroPython.bin"; path to update file on server |
 | restart      | optional; default: False; restart the system after successful update |
 | md5          | optional; default: False; use **md5** file to validate the update.<br>The md5 file name must be the same as update file name + **.md5** extension. |
 | forceFactory | optional; default: False; force update of the **Factory** partition<br>Only possible if 3-partitions layout is used. |
+| certificate | optional; Name of the certificate file.<br>If https is used, server's certificate can be given to verify the server. |
+
+All arguments except `url` must be of **kw** type).
+
 
 ```python
 >>> import ota
->>> ota.start(server="loboris.eu", port=80, file="/ESP32/MicroPython.bin", md5=True)
+>>> ota.start(url="loboris.eu/ESP32/MicroPython.bin", md5=True)
 I (141279) OTA_UPDATE: Starting OTA update from 'MicroPython' to 'MicroPython_1' partition
 I (141350) OTA_UPDATE: Connected to http server, requesting '/ESP32/MicroPython.bin.md5'
 I (141401) OTA_UPDATE: Received remote MD5

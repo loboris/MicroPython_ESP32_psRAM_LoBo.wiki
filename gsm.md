@@ -71,7 +71,7 @@ All arguments are **KW** arguments.
 | password | optional, default="", password if required by the provider |
 | connect | optional, default=`False`, connect to the Internet after GSM initialization if set to True |
 | wait | optional, default=`False`, wait for operation to finish if set to True. If False, return immediately, connection status can be checked with *gsm.status()* |
-| roaming | optional, default=`False`, eneble connection in roaming if set to `True` |
+| roaming | optional, default=`False`, enable connection in roaming if set to `True` |
 
 
 ### gsm.stop()

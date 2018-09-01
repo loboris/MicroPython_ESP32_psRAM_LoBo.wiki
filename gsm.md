@@ -52,7 +52,7 @@ While GSM is connected to the Internet, WiFi can be used only in **AP mode**
 
 ---
 
-### gsm.start( tx=pinnum, rx=pinnum, apn="provider_apn" [rts=-1, cts=-1, user="", password="", connect=False, wait=False] )
+### gsm.start( tx=pinnum, rx=pinnum, apn="provider_apn" [rts=-1, cts=-1, user="", password="", connect=False, wait=False, roaming=False] )
 
 Start the GSM task, initialize GSM, optionaly start PPPoS and connect to the Internet.
 
@@ -69,8 +69,9 @@ All arguments are **KW** arguments.
 | cts | optional, default: not used, UART CTS input on ESP32, connected to the GSM RTS output |
 | user | optional, default="", user name if required by the provider |
 | password | optional, default="", password if required by the provider |
-| connect | optional, default=False, connect to the Internet after GSM initialization if set to True |
-| wait | optional, default=False, wait for operation to finish if set to True. If False, return immediately, connection status can be checked with *gsm.status()* |
+| connect | optional, default=`False`, connect to the Internet after GSM initialization if set to True |
+| wait | optional, default=`False`, wait for operation to finish if set to True. If False, return immediately, connection status can be checked with *gsm.status()* |
+| roaming | optional, default=`False`, eneble connection in roaming if set to `True` |
 
 
 ### gsm.stop()
@@ -80,14 +81,19 @@ Disconnect from the Internet if connected, stop the GSM task and free the memory
 
 ### gsm.status()
 
-Return the current GSM status as tuple of numeric and string values.
-
+Return the current GSM status as tuple of numeric and string values.<br>
 Possible return values:
 
 * **(98, Not started)** GSM task not started or initializing
 * **(0, Disconnected)** PPPoS started, disconnected from Internet
 * **(1, Connected)** PPPoS started, connected to Internet, network functions can be used
 * **(89, Idle)** GSM initialized, PPPoS not started, SMS and AT commands can be used
+
+
+### gsm.ifconfig(])
+
+Get gsm connection properties.<br>
+Returns the current network configuration as 3-item tuple `(ip_address, net_mask, gateway_ip)`.
 
 
 ### gsm.connect()
@@ -102,29 +108,29 @@ If in **Connected** state, disconnect from Internet and stop PPPoS.
 
 ### gsm.sendSMS(gsm_num, msg)
 
-Send SMS message **msg** to the gsm number **gsm_num**. The number has to be in the international format *<counry_code><number>*
+Send SMS message **msg** to the gsm number **gsm_num**.<br>
+The number has to be in the international format *<counry_code><number>*
 
-Returns **True** if message successfully sent, **False** if not.
+Returns `True` if message successfully sent, `False` if not.
 
 
 ### gsm.checkSMS(sort=gsm.SORT_NONE, status=gsm.SMS_ALL)
 
 Chech the number of received messages.
 
-Returns **tuple** of message indexes or *None* if no messages are found.
+Returns **tuple** of message indexes or `None` if no messages are found.<br>
+Returned indexes can be sorted by message time in ascending (`gsm.SORT_ASC`) or descending (`gsm.SORT_DESC`) order.
 
-Returned indexes can be sorted by message time in ascending (**gsm.SORT_ASC**) or descending (**gsm.SORT_DESC**) order.
-
-All, read or unread messages can be checked (**gsm.SMS_ALL**, **gsm.SMS_READ**, **gsm.SMS_UNREAD**).
+All, read or unread messages can be checked (`gsm.SMS_ALL`, `gsm.SMS_READ`, `gsm.SMS_UNREAD`).
 
 
-### gsm.readSMS(idx [,delete])
+### gsm.readSMS(idx [,delete=False])
 
 Read and return the message at index **idx** or *None* if no message is found at that index.
 
-If the optional argument **delete** is *True* delete the message after reading.
+If the optional argument **delete** is `True` delete the message after reading.
 
-The message is returned as tuple:
+The message is returned as 7-item tuple:
 
 | Position | Content | Note |
 | - | - | - |
@@ -139,7 +145,7 @@ The message is returned as tuple:
 
 ### gsm.deleteSMS(idx)
 
-Delete the message at index **idx**. Returns *True* on success or *False* if no message is found at that index.
+Delete the message at index **idx**. Returns `True` on success or `False` if no message is found at that index.
 
 
 ### gsm.sms_cb(function [,interval])

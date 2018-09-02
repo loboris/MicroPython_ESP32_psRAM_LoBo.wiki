@@ -575,5 +575,74 @@ Top level list of folders:
 
 >>> 
 ```
+Search messages containing 'test' in subject:
 
+```
+>>> res = curl.getmail('INBOX?SUBJECT test','loboris@gmail.com','mypassword')
+=== URL=[imaps://imap.gmail.com:993/INBOX?SUBJECT%20test]
+>>> print(res[2])
+* SEARCH 21 99 303 1748 1761 2444 2445 2446 2450 2498 2816 2956 2957 3308 3309 3432 3433 3648 3700 3703 3775 3776 3777 3817 3845 3846 4751 4928 5820 5821 5822 8263 8264 8265 8353 9509 9520 9843 9868
 
+>>> 
+```
+Get full message with UID 9863:
+```
+>>> res = curl.getmail('INBOX;UID=5820','loboris@gmail.com','mypassword')
+=== URL=[imaps://imap.gmail.com:993/INBOX;UID=5820]
+>>> print(res[2])
+Return-Path: <loboris@gmail.com>
+Received: from 37.244.129.249 ([37.244.129.249])
+        by mx.google.com with ESMTPSA id pe8sm1375452wic.3.2014.10.16.02.52.28
+        for <loboris@gmail.com>
+        (version=TLSv1 cipher=RC4-SHA bits=128/128);
+        Thu, 16 Oct 2014 02:52:31 -0700 (PDT)
+Message-ID: <543f955f.48dab40a.533d.7df1@mx.google.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="ASCII"
+Content-Transfer-Encoding: 7bit
+Content-class: urn:content-classes:message
+Subject: SIM900 Test
+Date: Sat, 01 Jan 2000 23:22:23 +0000
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+From: boris <loboris@gmail.com>
+To: boris <loboris@gmail.com>
+
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+>>> 
+```
+Get message body of the message with UID 9863:
+```
+>>> res = curl.getmail('INBOX;UID=5820;SECTION=1','loboris@gmail.com','mypassword')
+=== URL=[imaps://imap.gmail.com:993/INBOX;UID=5820;SECTION=1]
+>>> print(res[2])
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+>>> 
+>>> res = curl.getmail('INBOX;UID=5820;SECTION=TEXT','loboris@gmail.com','mypassword')
+=== URL=[imaps://imap.gmail.com:993/INBOX;UID=5820;SECTION=TEXT]
+>>> print(res[2])
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+>>> 
+```
+Get messages UIDs received since date:
+```
+>>> res = curl.getmail('INBOX?SINCE 31-aug-2018','loboris@gmail.com','mypassword')
+=== URL=[imaps://imap.gmail.com:993/INBOX?SINCE%2031-aug-2018]
+>>> print(res[2])
+* SEARCH 11564 11565 11566 11567 11568 11569 11570 11571 11572 11573 11574 11575
+
+>>> 
+```
+Get messages UIDs received before date:
+```
+>>> res = curl.getmail('INBOX?BEFORE 31-aug-2008','loboris@gmail.com','mypassword')
+=== URL=[imaps://imap.gmail.com:993/INBOX?BEFORE%2031-aug-2008]
+>>> print(res[2])
+* SEARCH 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109
+
+>>> 
+```

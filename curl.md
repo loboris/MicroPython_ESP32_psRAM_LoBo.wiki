@@ -522,3 +522,58 @@ Curl options(
 True
 >>> 
 ```
+<br>
+
+### curl.getmail(options, user, password [, server, port, file])
+
+Perform IMAP operation.<br>
+Raw response is returned, no parsing is done.<br>
+Arguments `server`, `port`, `file` are optional. They are **kw** arguments and must be entered in `arg=value` format.
+
+| Arg | Description |
+| - | - |
+| options | IMAP commands/options |
+| user | user name to login to IMAP server |
+| password | user's password |
+| server | Optional; Default: `imap.gmail.com`, IMAP server domain name or IP address.
+| port | Optional; Default: `993`, IMAP server port.
+| file | Optional; Default: `None`, get IMAP response to file.
+
+Returns 3-item tuple (result, header, response)
+<br>
+
+Top level list of folders:
+```
+>>> res = curl.getmail('','loboris@gmail.com','my_password')
+=== URL=[imaps://imap.gmail.com:993/]
+>>> print(res[2])
+* LIST (\HasNoChildren) "/" "CIRUS"
+* LIST (\HasNoChildren) "/" "Call log"
+* LIST (\HasNoChildren) "/" "Fritz"
+* LIST (\HasNoChildren) "/" "Harkom"
+* LIST (\HasNoChildren) "/" "Hidroing"
+* LIST (\HasNoChildren) "/" "Higra"
+* LIST (\HasNoChildren) "/" "INBOX"
+* LIST (\HasNoChildren) "/" "Info"
+* LIST (\HasNoChildren) "/" "Jana"
+* LIST (\HasNoChildren) "/" "Kupovina"
+* LIST (\HasNoChildren) "/" "Luka"
+* LIST (\HasNoChildren) "/" "Oblak"
+* LIST (\HasNoChildren) "/" "Poslovno"
+* LIST (\HasNoChildren) "/" "Programiranje"
+* LIST (\HasNoChildren) "/" "SMS"
+* LIST (\HasNoChildren) "/" "Sent"
+* LIST (\HasNoChildren) "/" "Software"
+* LIST (\HasNoChildren) "/" "Trash"
+* LIST (\HasChildren \Noselect) "/" "[Gmail]"
+* LIST (\HasNoChildren \Sent) "/" "[Gmail]/Poslana po&AWE-ta"
+* LIST (\Flagged \HasNoChildren) "/" "[Gmail]/Sa zvjezdicom"
+* LIST (\Drafts \HasNoChildren) "/" "[Gmail]/Skice"
+* LIST (\All \HasNoChildren) "/" "[Gmail]/Sva po&AWE-ta"
+* LIST (\HasNoChildren \Important) "/" "[Gmail]/Va&AX4-no"
+* LIST (\HasNoChildren) "/" "&AX0-ibrat"
+
+>>> 
+```
+
+

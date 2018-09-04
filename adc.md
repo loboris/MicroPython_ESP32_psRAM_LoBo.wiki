@@ -177,7 +177,7 @@ If the data array is not given, only the statictical data are available after th
 
 <br>
 
-### `adc.read_timed(data, freq [,nsamples=-1] [,8bit=True] [,data=None] [,wait=False] [,callback=None])`
+### `adc.read_timed(data, freq [,nsamples=-1] [,byte=True] [,data=None] [,wait=False] [,callback=None])`
 
 Read the ADC data in background using the ESP32 **I2S** peripheral.<br>
 Mostly used to capture the audio data to an array of file.<br>

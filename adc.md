@@ -165,7 +165,7 @@ Collect ADC data in background using the ESP32 timer interrupt.
 
 | Arg | Description |
 | - | - |
-| `freq` | the frequency at which the data is collected<br>valid range: 0.001 - 10000 Hz |
+| `freq` | the frequency at which the data is collected<br>valid range: 0.001 - 18000 Hz |
 | `readmv` | _optional_, default `False`; collect raw ADC value (`False`) or calibrated values in mV (`True`) |
 | `len` | _optional_, default: `0`; number of samples to collect<br>If not collecting to an array, must be > `0`<br>If collecting to an array, can be omited, if set, only the `len` samples will be collected |
 | `data` | _optional_, default: `None`; Collect data into a given **array** object<br>If the array is of type `'H'` or `'h'`, 16-bit values will be collected (the resolution depends on ADC width)<br>If the array is of type `'B'`, 8-bit values will be collected (the ADC value will be converted to 8-bit value) |

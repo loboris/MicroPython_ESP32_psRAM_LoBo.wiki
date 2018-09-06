@@ -99,8 +99,8 @@ The data from array or file obtained with `machine.ADC.read_timed()` can be used
 
 ### `dac.write_buffer(data, freq [,mode=machine.DAC.NORMAL] [,wait=False])`
 
-Output the values on dac pin from **array** using timer<br>
-The data in array or file must be 8-bit DAC values<br>
+Output the values on dac pin from an **array** using timer<br>
+The in the array must be 8-bit DAC values<br>
 The data from an array obtained with `machine.ADC.collect()` can be used.
 
 | Arg | Description |

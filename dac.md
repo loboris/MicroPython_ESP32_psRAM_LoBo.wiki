@@ -91,7 +91,7 @@ The data from array or file obtained with `machine.ADC.read_timed()` can be used
 | Arg | Description |
 | - | - |
 | `data` | array object or filename<br>If an **array object** is given, write data from **array** object<br>The array object can be **array** of type `'B'`, or `bytearray`<br>If the **filename** is given, the datafrom the file will be output |
-| `samplerate` | the sample rate at which the data will be output |
+| `samplerate` | the sample rate at which the data will be output<br>valid range: 5000 - 500000 Hz |
 | `mode` | _optional_, default: `machine.DAC.NORMAL`; if set to `machine.DAC.CIRCULAR` the data from array or file will be repeated indefinitely (or until stopped) |
 | `wait` | _optional_, default: `False`; if set to `True` waits for data output to finish |
 
@@ -106,7 +106,7 @@ The data from an array obtained with `machine.ADC.collect()` can be used.
 | Arg | Description |
 | - | - |
 | `data` | array object of type `'B'` |
-| `freq` | the frequency at which the data will be output |
+| `freq` | float; the frequency at which the data will be output<br>valid range: 0.001 - 18000 Hz |
 | `mode` | _optional_, default: `machine.DAC.NORMAL`; if set to `machine.DAC.CIRCULAR` the data from array will be repeated indefinitely (or until stopped).<br>Some 'cliks' can be expected when playing continuously if the first value differs from the last one. |
 | `wait` | _optional_, default: `False`; if set to `True` waits for data output to finish |
 

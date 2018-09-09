@@ -92,9 +92,11 @@ Get the name of the thread executing this method.<br>
 
 Get the thread ID of the main (REPL) thread.<br>
 Can be used to send notifications/messages to the main thread.<br>
-**The method must be called from the thread function**.
-<br><br>
 
+### `_thread.getMainID()`
+
+Same as `_thread.getReplID()`
+<br><br>
 
 ### `_thread.wait([timeout])`
 

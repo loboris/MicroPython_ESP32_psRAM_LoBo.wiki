@@ -19,7 +19,25 @@ Reset the ESP32
 
 ## machine.wake_reason()
 
-Returns 2-items tuple containing numeric representation of **reset** and **wake-up** reasons
+Returns 2-items tuple containing numeric representation of **reset** and **wake-up** reasons<br>
+`(reset_reason, wakeup_reason)`<br><br>
+Possible `reset_reason` values:<br>
+`0` - Power on reset<br>
+`1` - Hard reset<br>
+`2` - WDT reset<br>
+`3` - Deepsleep wake-up<br>
+`4` - Soft reset<br>
+`5` - Brownout reset<br>
+`6` - Soft reset<br>
+`7` - RTC WDT reset<br>
+`8` - Unknown reset reason<br><br>
+Possible `wakeup_reason` values:<br>
+`0` - no wake-up reason<br>
+`1` - EXT_0 wake-up<br>
+`2` - EXT_1 wake-up<br>
+`3` - Touchpad wake-up<br>
+`4` - RTC wake-up<br>
+`5` - ULP wake-up<br>
 
 ## machine.wake_description()
 

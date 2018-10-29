@@ -81,7 +81,7 @@ Usage:
 | **-f8** <br> **--flashsize8**    | build for 8MB Flash |
 | **-f16** <br> **--flashsize16**  | build for 16MB Flash |
 | **-fs N** <br> **--fssize=N**    | force file system size to **N** KB; **default**: fit the Flash size |
-| **-a N** <br> **--appsize=N**    | force application size to **N** KB; **default**: auto detect needed size; the actual size will be 128 KB smaller then the declared size |
+| **-a N** <br> **--appsize=N**    | force application size to **N** KB; **default**: auto detect needed size; the actual size will be 64 KB smaller then the declared size |
 | **--force2p**                      | force 2 partition layout on 16MB Flash when OTA is used |
 | **--force3p**                      | force 3 partition layout on 8MB Flash when OTA is used |
 | **-p** _commport_ <br> **--port=**_commport_ | overwritte configured comm port, use the specified instead |

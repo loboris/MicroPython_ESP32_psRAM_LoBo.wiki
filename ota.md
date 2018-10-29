@@ -94,7 +94,7 @@ All arguments except `url` must be of **kw** type).
 
 ```python
 >>> import ota
->>> ota.start(url="loboris.eu/ESP32/MicroPython.bin", md5=True)
+>>> ota.start(url="http://loboris.eu/ESP32/MicroPython.bin", md5=True)
 I (141279) OTA_UPDATE: Starting OTA update from 'MicroPython' to 'MicroPython_1' partition
 I (141350) OTA_UPDATE: Connected to http server, requesting '/ESP32/MicroPython.bin.md5'
 I (141401) OTA_UPDATE: Received remote MD5

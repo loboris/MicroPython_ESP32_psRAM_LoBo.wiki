@@ -96,7 +96,7 @@ Return **`True`** on success, **`False`** if failed.
 ## rtc.read(pos)
 
 Read integer (32-bit) from the position **`pos`** in RTC memory.<br>
-Return an integer if one has been written to the position, or `None` otherwise..
+Returns `None` if no value has not been written to the RTC integer memory yet or the RTC memory was corrupted (bad CRC), otherwise returns the integer written to the position or `0` (default value).
 
 
 ## rtc.write_string(text)
@@ -108,5 +108,5 @@ Return **`True`** on success, **`False`** if failed.
 ## rtc.read_string()
 
 Read the string from RTC memory.<br>
-Return a string if one has been written, or `None` otherwise.
+Returns `None` if no string has been written to the RTC string memory yet or the RTC memory was corrupted (bad CRC), otherwise returns the string written.
 

@@ -31,12 +31,19 @@ To compile with ESP-IDF you need to get the following packages:
 git clone https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo.git
 ```
 
-> _You may want to use **--depth** clone option to limit the git history to only the latest commit._<br>
-> _The download will be much smaller and faster._
-> 
-> ```bash
-> git clone --depth 1 https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo.git
-> ```
+_You may want to use **--depth** clone option to limit the git history to only the latest commit._<br>
+_The download will be much smaller and faster._
+
+```bash
+git clone --depth 1 https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo.git
+```
+<br>
+
+You can also download the repository as a zip file (using `Clone or download` button on the first repository page) and unpack it to some directory.
+You will not be able to use `git pull` to update the repository, but otherwise the building process is the same.
+<br><br>
+
+## Build the MicroPython firmware
 <br>
 
 *Xtensa toolchains and esp-idf are provided as tar archives. They will be automatically unpacked on* **first run** *of* **BUILD.sh** *script*

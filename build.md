@@ -39,7 +39,7 @@ git clone --depth 1 https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo.git
 ```
 <br>
 
-You can also download the repository as a zip file (using `Clone or download` button on the first repository page) and unpack it to some directory.
+You can also download the repository as a zip file (using `Clone or download` button on the first repository page) and unpack it to some directory.<br>
 You will not be able to use `git pull` to update the repository, but otherwise the building process is the same.
 <br><br>
 
@@ -89,18 +89,18 @@ Usage:
 
 ### Options
 
-| Option | Function |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Function |
 | - | - |
-| **-jn** | use multicore build, runs much faster. Replace **n** with the number of cores on your system |
-| **-v** <br> **--verbose**        | verbose output |
-| **-f8** <br> **--flashsize8**    | build for 8MB Flash |
-| **-f16** <br> **--flashsize16**  | build for 16MB Flash |
-| **-fs N** <br> **--fssize=N**    | force file system size to **N** KB; **default**: fit the Flash size |
-| **-a N** <br> **--appsize=N**    | force application size to **N** KB; **default**: auto detect needed size; the actual size will be 64 KB smaller then the declared size |
-| **--force2p**                      | force 2 partition layout on 16MB Flash when OTA is used |
-| **--force3p**                      | force 3 partition layout on 8MB Flash when OTA is used |
-| **-p** _commport_ <br> **--port=**_commport_ | overwritte configured comm port, use the specified instead |
-| **-b** _baud_rate_ <br> **--bdrate=**_baud_rate_ | overwritte configured baud rate, use the specified instead |
+| `-jn` | use multicore build, runs much faster. Replace **n** with the number of cores on your system |
+| `-v`<br>`--verbose` | verbose output |
+| `-f8`<br>`--flashsize8` | build for 8MB Flash |
+| `-f16`<br>`--flashsize16` | build for 16MB Flash |
+| `-fs N`<br>`--fssize=N` | force file system size to **N** KB; **default**: fit the Flash size |
+| `-a N`<br>`--appsize=N` | force application size to **N** KB; **default**: auto detect needed size; the actual size will be 64 KB smaller then the declared size |
+| `--force2p` | force 2 partition layout on 16MB Flash when OTA is used |
+| `--force3p` | force 3 partition layout on 8MB Flash when OTA is used |
+| `-p commport`<br>`--port=commport` | overwritte configured comm port, use the specified instead |
+| `-b baud_rate`<br>`--bdrate=baud_rate` | overwritte configured baud rate, use the specified instead |
 
 ### Commands
 

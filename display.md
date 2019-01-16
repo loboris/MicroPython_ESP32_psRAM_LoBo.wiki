@@ -294,7 +294,6 @@ _Only uncompressed RGB 24-bit with no color space information BMP images can be 
 
 > _WARNING_: Displaying images from SDCard connected in **SPI mode** will be very slow. In such a case, it is recommended to copy the image files to the internal file system.
 
-<br>
 ### `tft.setwin(x, y, x1, y1)`
 
 Set active display window to screen rectangle (x,y) - (x1,y1)
